@@ -1,10 +1,8 @@
-import { useState, useEffect, useReducer } from "react";
-import { useContext } from "react";
 import { QuoteContext } from "@/components/providers/QuoteProvider";
-import { ContactErrorState } from "@/lib/definitions";
-import { ContactsAction } from "@/lib/definitions";
-import { QuoteDataAction } from "@/lib/definitions";
+import { ContactErrorState, ContactsAction, QuoteDataAction } from "@/lib/definitions";
+import { stepperSteps } from "@/lib/placeholderdata";
 import { useRouter } from "next/navigation";
+import { useContext, useReducer, useState } from "react";
 
 const initialErrors = {
   emailError: "",
@@ -15,6 +13,7 @@ const initialErrors = {
 // { type: 'RESET_PHONE', field: 'phoneError', value: '' }
 // { type: 'SUBMIT_ERROR', field: 'submitError', value: 'Failed to submit Quote'}
 // { type: 'RESET_SUBMIT', field: 'submitError', value: ''}
+// {type: 'SUBMIT_ERROR', field: 'submitError', value: 'Could not retrieve api_url from environment variable'}
 const contactsReducer = (state: ContactErrorState, action: ContactsAction) => {
   switch (action.type) {
     case "SUBMIT_ERROR":
@@ -77,13 +76,12 @@ export const useSubmitQuote = (
   email: string,
   phone: string,
   priority: string,
-  POST_URL: string,
+  handleActiveStep: (state: number) => void
 ) => {
   const { dispatchQuoteDataState, quoteDataState } = useContext(QuoteContext);
 
   const router = useRouter();
 
-  const [submitQuote, setSubmitQuote] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -160,7 +158,7 @@ export const useSubmitQuote = (
     dispatchErrors(action);
   };
 
-  const contactComplete = (e: MouseEvent<HTMLButtonElement>) => {
+  const contactComplete = async(e: MouseEvent<HTMLButtonElement>) => {
     // Validate input data
     const validInputs = validateContactInputs(email, phone);
 
@@ -168,60 +166,72 @@ export const useSubmitQuote = (
       setIsDisabled(true);
       return;
     }
-    //   Logic if validation passes
-
-    const data = {
+    // Logic if validation passes
+    // enable loading spinner
+    setLoading(true);
+    // explicitly save contact details data
+    const contactDetails = {
       email: email,
       pickupDate: priority,
       phone: phone,
-    };
+    }
+
+    const quoteToSubmit = {
+      ...quoteDataState,
+      contactDetails: contactDetails
+    }
+
     // Update global state
     saveContactData({
       type: "SET_CONTACTDATA",
       field: "contactDetails",
-      value: data,
+      value: contactDetails,
     });
-    //  Mark form as complete
 
-    // Show loading spinner
-    setLoading(true);
-    // Mark form as complete
-    // trigger effect function
 
-    setTimeout(() => {
-      setSubmitQuote(true);
-      setLoading(false);
-    }, 5000);
-  };
+    try {
+      // POST quoteToSubmit to db.json
+      const apiUrl = process.env.NEXT_PUBLIC_QUOTE_URL
 
-  useEffect(() => {
-    if (!submitQuote) {
-      return;
+      if (!apiUrl) {
+        throw new Error('Could not retrieve API_URL');
+      }
+
+      const response = await fetch(apiUrl,{
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(quoteToSubmit)
+      });
+
+
+      if (!response.ok) {
+        // Failed to POST data to quoteData collection in db.json
+        throw new Error(`Quote submission failed ${response.status}`)
+      }
+
+      const savedQuote = await response.json();
+
+      // update active step
+      handleActiveStep(stepperSteps.FOURTH);
+
+      const quoteId = encodeURIComponent(savedQuote.id)
+      
+      router.push(`/dashboard?quoteId=${quoteId}`)
+
+    } catch (error) {
+      setContactErrors({
+        type: 'SUBMIT_ERROR',
+        field: 'submitError',
+        value: 'Error submitting Quote'
+      })
+    } finally {
+      setLoading(false)
     }
 
-    const sendQuote = async () => {
-      try {
-        // POST data
-        await fetch(POST_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(quoteDataState),
-        });
-        // Show offer
-        router.push("/dashboard");
-      } catch (error) {
-        setContactErrors({
-          type: "SUBMIT_ERROR",
-          field: "submitError",
-          value: "Error submitting Quote",
-        });
-      }
-    };
+  };
 
-    sendQuote();
-  }, [submitQuote]);
 
   return {
     contactComplete,
@@ -230,5 +240,6 @@ export const useSubmitQuote = (
     clearInputErrors,
     contactErrors,
     loading,
+    quoteDataState
   };
 };
