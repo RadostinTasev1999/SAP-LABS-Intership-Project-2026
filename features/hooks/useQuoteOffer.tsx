@@ -6,7 +6,7 @@ import { useState, useEffect, ChangeEvent } from "react";
 const emailRegExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phoneRegExp = /^\(\d{3}\) \d{3}-\d{4}$/;
 
-export const useQuoteOffer = (DB_URL: string) => {
+export const useQuoteOffer = () => {
   // create state to hold inputted destination data
   const [destinationState, setDestinationState] = useState({
     pickupLocation: "",
@@ -19,8 +19,7 @@ export const useQuoteOffer = (DB_URL: string) => {
     phoneContact: "",
     pickupDate: "",
   });
-  //  create state to hold calculated quote price
-  const [price, setPrice] = useState(null);
+  
   // create state to hold errors on data fetching failures
   const [errors, setErrors] = useState({ message: "" });
 
@@ -147,13 +146,20 @@ export const useQuoteOffer = (DB_URL: string) => {
 
   useEffect(() => {
     // function which gets the most recent quote data from DB
-    const getQuoteData = async (DB_URL: string) => {
+    const getQuoteData = async () => {
       try {
         // http://localhost:3000/quoteData
-        const response = await fetch(DB_URL);
+        const api_url = process.env.NEXT_PUBLIC_QUOTE_URL
+
+        if (!api_url) {
+          throw new Error('Could not retrieve API_URL from environment variable')
+        }
+
+        const response = await fetch(api_url);
         const result = await response.json();
 
         // console.log('Result is:', result)
+        console.log('Result is:', result.pop())
         const quoteData = result.pop();
         const destinationData = quoteData.destinationForm;
         setDestinationState({
@@ -176,11 +182,10 @@ export const useQuoteOffer = (DB_URL: string) => {
       }
     };
 
-    getQuoteData(DB_URL);
+    getQuoteData();
   }, []);
 
   return {
-    price,
     destinationState,
     contactDetails,
     showEdit,
