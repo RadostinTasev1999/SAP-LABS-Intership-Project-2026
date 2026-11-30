@@ -8,14 +8,14 @@ import { useCalculateOffer } from "@/features/hooks/quoteDashboard/useCalculateO
 
 export default function QuoteOfferCard({
   recordData,
-  updateRecord
+  updateRecordOffer
 }: QuoteCardData) {
 
   const pickupLocation = recordData?.destinationForm.pickupLocation;
   const deliveryLocation = recordData?.destinationForm.deliveryLocation
 
 
-  useCalculateOffer(updateRecord, pickupLocation, deliveryLocation)
+  useCalculateOffer(updateRecordOffer, pickupLocation, deliveryLocation)
 
     
 
@@ -39,7 +39,7 @@ export default function QuoteOfferCard({
         </span>
 
         <span className="inline-flex items-center gap-1 font-semibold text-xs">
-          <ApproximateEqualsIcon /> Miles
+          <ApproximateEqualsIcon />{recordData?.miles} Miles
         </span>
       </div>
 
@@ -68,7 +68,7 @@ export default function QuoteOfferCard({
                   id="best-price"
                   className="text-3xl font-extrabold tracking-tight text-slate-900"
                 >
-                  <b className="mr-1 text-3xl font-semibold">$</b>
+                  <b className="mr-1 text-3xl font-semibold">$</b>{recordData?.price}
                   
                 </div>
               </div>
