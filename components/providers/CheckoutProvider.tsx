@@ -43,7 +43,7 @@ type ContextProps = {
   vehiclePickupError: VehiclePickupErrorState;
   dispatchVehicleDeliveryError: Dispatch<VehicleDeliveryErrorAction>;
   vehicleDeliveryError: VehicleDeliveryErrorState;
-  hideBookingForm: (action: CheckoutReducerAction) => void;
+  updateCheckoutState: (action: CheckoutReducerAction) => void;
   showVehicleDeliveryForm: (action: CheckoutReducerAction) => void;
   revertStep: () => void;
 };
@@ -74,6 +74,13 @@ type PickupErrors = {
 // { type: 'SHOW_BOOKSHIPMENT', field: 'showBookshipment', value: true}
 // { type:'HIDE_BOOKSHIPMENT', field: 'showBookshipment', value: false}
 // { type: 'SHOW_DELIVERY', field: 'showVehicleDelivery', value: true}
+/*
+  {
+                        type: 'SHOW_THANKYOU',
+                        field: 'showThankYou',
+                        value: true
+                    }
+*/
 const checkoutReducer = (
   state: initialCheckoutState,
   action: CheckoutReducerAction,
@@ -88,6 +95,8 @@ const checkoutReducer = (
     HIDE_DELIVERY: { ...state, [action.field]: action.value },
     SHOW_BOOKSHIPMENT: { ...state, [action.field]: action.value },
     HIDE_BOOKSHIPMENT: { ...state, [action.field]: action.value },
+    SHOW_THANKYOU: { ...state, [action.field]: action.value },
+    HIDE_THANKYOU: { ...state, [action.field]: action.value }
   };
 
   const new_state = reducer[action.type];
@@ -266,6 +275,13 @@ const vehiclePickupReducer = (
 
 // { type: 'SET_BOOKING_DATA', field: 'bookShipmentForm', value: bookingData}
 // { type: 'SET_DELIVERY_DATA', field: 'vehicleDeliveryForm', value: value}
+/*
+  {
+      type: "SET_BOOKING_DATA",
+      field: "bookShipmentForm",
+      value: bookingData,
+    }
+*/
 const checkoutDataReducer = (
   state: InitialCheckoutDataProp,
   action: CheckoutDataAction,
@@ -285,6 +301,8 @@ const checkoutDataReducer = (
 export const CheckoutContext = createContext<ContextProps>();
 
 export function CheckoutProvider({ children }: React.PropsWithChildren) {
+
+
   const [step, setStep] = useState(1);
 
   const [checkoutState, dispatchCheckoutState] = useReducer(
@@ -461,7 +479,7 @@ export function CheckoutProvider({ children }: React.PropsWithChildren) {
   };
 
   // { type:'HIDE_BOOKSHIPMENT', field: 'showBookshipment', value: false}
-  const hideBookingForm = (action: CheckoutReducerAction) => {
+  const updateCheckoutState = (action: CheckoutReducerAction) => {
     dispatchCheckoutState(action);
   };
 
@@ -486,7 +504,7 @@ export function CheckoutProvider({ children }: React.PropsWithChildren) {
         vehiclePickupError,
         dispatchVehicleDeliveryError,
         vehicleDeliveryError,
-        hideBookingForm,
+        updateCheckoutState,
         showVehicleDeliveryForm,
         revertStep,
       }}
