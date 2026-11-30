@@ -14,6 +14,11 @@ export const useQuoteSummary = () => {
     // state for submit button
     const [isDisabled, setIsDisabled] = useState(false);
 
+    const updateButtonState = (state: boolean) => {
+
+        setIsDisabled(state)
+
+    }
 
     return {
         primaryCondition,
@@ -21,7 +26,8 @@ export const useQuoteSummary = () => {
         trailerOpen,
         trailerClosed,
         isDisabled,
-        setIsDisabled
+        setIsDisabled,
+        updateButtonState
     }
 
 }
