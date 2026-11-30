@@ -5,114 +5,54 @@ import MapMarkerDistanceIcon from "@/components/shared/icons/MapMarkerDistance";
 import PenIcon from "@/components/shared/icons/PenIcon";
 import SportCarIcon from "@/components/shared/icons/SportCarIcon";
 import TrailerIcon from "@/components/shared/icons/TrailerIcon";
-import { usePrimaryContact } from "@/features/hooks/quoteOffer/usePrimaryContact";
-import { useQuoteSummary } from "@/features/hooks/quoteOffer/useQuoteSummary";
-import { useValidate } from "@/features/hooks/quoteOffer/useValidate";
 import { QuoteCardData } from '@/lib/definitions';
-import { ChangeEvent, useState } from "react";
+import { useQuoteSummary } from "@/features/hooks/quoteDashboard/useQuoteSummary";
+import { useEventHandling } from "@/features/hooks/quoteDashboard/useEventHandling";
+import { useValidateInput } from "@/features/hooks/quoteDashboard/useValidateInput";
+
 
 export default function QuoteSideBar({
-  recordData
+  recordData,
+  updateRecordOffer,
+  updateRecordData
 }: QuoteCardData) {
-  
-  const { quoteSummary, setQuoteSummary, saveOffer } = useQuoteSummary();
-  const { showEdit, setShowEdit } = usePrimaryContact()
-  const { inputValidation, inputErrors, setInputErrors } = useValidate()
 
-  // state for managing save button state
-  const [isDisabled, setIsDisabled] = useState(false);
+  const { inputValidation, inputErrors } = useValidateInput()
+
+  const {
+        primaryCondition,
+        secondaryCondition,
+        trailerOpen,
+        trailerClosed,
+        isDisabled,
+        setIsDisabled
+  } = useQuoteSummary();
+
+  const {
+        showEdit,
+        setShowEdit,
+        handleEdit,
+        handleRadioChange,
+        handleInputChange
+  } = useEventHandling(updateRecordOffer,updateRecordData)
 
   const saveEdit = (e: MouseEvent<HTMLButtonElement>) => {
 
-    // validate inputs
-    const { isValid } = inputValidation(quoteSummary.primaryContact, quoteSummary.contactPhone)
-   
-    if (!isValid) {
-      setIsDisabled(true);
-      return;
+        // implement input validation
+        const email = recordData?.contactDetails.email;
+        const phone = recordData?.contactDetails.phone;
+
+        const validation = inputValidation(email!, phone!)
+
+        if (!validation) {
+          setIsDisabled(true);
+          return;
+        }
+
+        setShowEdit(false);
     }
-
-    // Logic if validation passes
-    setShowEdit(false);
-
-  }
-
-  const handleEdit = (e: MouseEvent<HTMLButtonElement>) => {
-
-    // show edit inputs
-      setShowEdit(true)
-
-  }
   
-  const vehicleCondition = {
-    operable: 'running',
-    inoperable: 'inoperable'
-  }
-
-  const carrierType = {
-    open: 'open',
-    enclosed: 'enclosed'
-  }
-
-  const handleRadioChange = (e: ChangeEvent<HTMLInputElement>) => {
-
-    const field = e.target.name;
-
-    switch (field) {
-      case 'vehicle_condition_primary':
-        // update condition state
-        setQuoteSummary((state) => ({...state, condition: vehicleCondition.operable}))
-          break;
-      case 'vehicle_condition_secondary':
-        // update condition state
-        setQuoteSummary((state) => ({...state, condition: vehicleCondition.inoperable}))
-        break;
-      case'trailer-open':
-        // update carrierType state
-        setQuoteSummary((state) => ({...state, carrierType: carrierType.open}))
-        break;
-      case 'trailer-enclosed':
-        // update carrierType state
-        setQuoteSummary((state) => ({...state, carrierType: carrierType.enclosed}))
-        break;
-    
-      default:
-        break;
-    }
-  }
-
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-
-    const field = e.target.name;
-
-    switch (field) {
-      case 'email':
-        // update quoteSummary state
-        setQuoteSummary((state) => ({...state, primaryContact: e.target.value}))
-        // clear field errors
-        setInputErrors((state) => ({...state, emailError: ''}));
-        // enable submit button
-        setIsDisabled(false);
-        break;
-
-      case 'phone':
-      // update quoteSummary state
-      setQuoteSummary((state) => ({...state, contactPhone: e.target.value}))
-      // clear field errors
-      setInputErrors((state) => ({...state, phoneError: ''}))
-      // enable submit button
-      setIsDisabled(false);
-        break;
-    
-      default:
-        break;
-    }
-
-  }
-
-
   
-
   // ! TODO -> render data from quoteSummary in JSX
 
   return (
@@ -147,8 +87,8 @@ export default function QuoteSideBar({
                     type="radio"
                     name="vehicle_condition_primary"
                     id="vehicle_operable_primary"
-                    value={vehicleCondition.operable}
-                    checked={quoteSummary.condition === vehicleCondition.operable}
+                    value={primaryCondition}
+                    checked={recordData?.vehicleDetails.condition === primaryCondition}
                     onChange={handleRadioChange}
                     className="h-4 w-4 border-gray-300 text-blue-600 accent-blue-600 focus:ring-blue-500"
                   />
@@ -163,8 +103,8 @@ export default function QuoteSideBar({
                     type="radio"
                     name="vehicle_condition_secondary"
                     id="vehicle_inoperable_secondary"
-                    value={vehicleCondition.inoperable}
-                    checked={quoteSummary.condition === vehicleCondition.inoperable}
+                    value={secondaryCondition}
+                    checked={recordData?.vehicleDetails.condition === secondaryCondition}
                     onChange={handleRadioChange}
                     className="h-4 w-4 border-gray-300 text-blue-600 accent-blue-600 focue:ring-blue-500"
                   />
@@ -196,8 +136,8 @@ export default function QuoteSideBar({
                   type="radio"
                   name="trailer-open"
                   id="trailer-type1"
-                  value={carrierType.open}
-                  checked={quoteSummary.carrierType === carrierType.open}
+                  value={trailerOpen}
+                  checked={recordData?.destinationForm.transportType === trailerOpen}
                   onChange={handleRadioChange}
                   className="h-4 w-4 border-gray-300 text-blue-600 accent-blue-600 focus:ring-blue-500"
                 />
@@ -212,8 +152,8 @@ export default function QuoteSideBar({
                   type="radio"
                   name="trailer-enclosed"
                   id="trailer-type2"
-                  value={carrierType.enclosed}
-                  checked={quoteSummary.carrierType === carrierType.enclosed}
+                  value={trailerClosed}
+                  checked={recordData?.destinationForm.transportType === trailerClosed}
                   onChange={handleRadioChange}
                   className="h-4 w-4 border-gray-300 text-blue-600 accent-blue-600 focus:ring-blue-500"
                 />
@@ -296,7 +236,7 @@ export default function QuoteSideBar({
                     id="contact-email"
                     name="email"
                     placeholder="Email address"
-                    value={quoteSummary.primaryContact}
+                    value={recordData?.contactDetails.email}
                     onChange={handleInputChange}
                     className="w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   />
@@ -314,7 +254,7 @@ export default function QuoteSideBar({
                     id="contact-phone"
                     name="phone"
                     placeholder="Phone number"
-                    value={quoteSummary.contactPhone}
+                    value={recordData?.contactDetails.phone}
                     onChange={handleInputChange}
                     className="w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray 900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   />
@@ -362,3 +302,109 @@ export default function QuoteSideBar({
     </aside>
   );
 }
+
+
+/*
+  // const handleRadioChange = (e: ChangeEvent<HTMLInputElement>) => {
+
+  //   const field = e.target.name;
+
+  //   switch (field) {
+  //     case 'vehicle_condition_primary':
+  //       // update condition state
+  //       setQuoteSummary((state) => ({...state, condition: vehicleCondition.operable}))
+  //         break;
+  //     case 'vehicle_condition_secondary':
+  //       // update condition state
+  //       setQuoteSummary((state) => ({...state, condition: vehicleCondition.inoperable}))
+  //       break;
+  //     case'trailer-open':
+  //       // update carrierType state
+  //       setQuoteSummary((state) => ({...state, carrierType: carrierType.open}))
+  //       break;
+  //     case 'trailer-enclosed':
+  //       // update carrierType state
+  //       setQuoteSummary((state) => ({...state, carrierType: carrierType.enclosed}))
+  //       break;
+    
+  //     default:
+  //       break;
+  //   }
+  // }
+
+  // const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+
+  //   const field = e.target.name;
+
+  //   switch (field) {
+  //     case 'email':
+  //       // update quoteSummary state
+  //       setQuoteSummary((state) => ({...state, primaryContact: e.target.value}))
+  //       // clear field errors
+  //       setInputErrors((state) => ({...state, emailError: ''}));
+  //       // enable submit button
+  //       setIsDisabled(false);
+  //       break;
+
+  //     case 'phone':
+  //     // update quoteSummary state
+  //     setQuoteSummary((state) => ({...state, contactPhone: e.target.value}))
+  //     // clear field errors
+  //     setInputErrors((state) => ({...state, phoneError: ''}))
+  //     // enable submit button
+  //     setIsDisabled(false);
+  //       break;
+    
+  //     default:
+  //       break;
+  //   }
+
+  // }
+
+  -----------------------------------------------------------------
+
+  // const { quoteSummary, setQuoteSummary, saveOffer } = useQuoteSummary();
+  // const { showEdit, setShowEdit } = usePrimaryContact()
+  const { inputValidation, inputErrors, setInputErrors } = useValidate()
+
+  // state for managing save button state
+  const [isDisabled, setIsDisabled] = useState(false);
+
+  // const saveEdit = (e: MouseEvent<HTMLButtonElement>) => {
+
+  //   // validate inputs
+  //   const { isValid } = inputValidation(quoteSummary.primaryContact, quoteSummary.contactPhone)
+   
+  //   if (!isValid) {
+  //     setIsDisabled(true);
+  //     return;
+  //   }
+
+  //   // Logic if validation passes
+  //   setShowEdit(false);
+
+  // }
+
+  // const handleEdit = (e: MouseEvent<HTMLButtonElement>) => {
+
+  //   // show edit inputs
+  //     setShowEdit(true)
+
+  // }
+  
+  const vehicleCondition = {
+    operable: 'running',
+    inoperable: 'inoperable'
+  }
+
+  const carrierType = {
+    open: 'open',
+    enclosed: 'enclosed'
+  }
+
+  
+
+
+  
+
+*/
