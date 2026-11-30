@@ -1,7 +1,7 @@
 "use client";
 
 import { DashRing } from "@/components/shared/shadcn/dash-ring";
-import { useFetchPriorityList } from "@/features/hooks/useFetchPriorityList";
+import { useFetchPriorityList } from "@/features/hooks/quoteCalculator/useFetchPriorityList";
 import { Alert } from "@mui/material";
 
 import ArrowRight from "@/components/shared/icons/ArrowRight";
@@ -10,7 +10,7 @@ import EmailInput from "./EmailInput";
 import PhoneInput from "./PhoneInput";
 import PriorityInput from "./PriorityInput";
 
-import { useSubmitQuote } from "@/features/hooks/useSubmitQuote";
+import { useSubmitQuote } from "@/features/hooks/quoteCalculator/useSubmitQuote";
 import { QuoteContactFormProp } from "@/lib/definitions";
 import { ChangeEvent, useState } from "react";
 
