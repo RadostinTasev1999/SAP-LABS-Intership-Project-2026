@@ -1,5 +1,6 @@
+import { ChangeEvent } from "react";
 import { JSX } from "react/jsx-runtime";
-import { ChangeEvent, Dispatch, MouseEventHandler } from "react";
+
 
 export type SvgProps = {
   className?: string;
@@ -1108,6 +1109,7 @@ type VehicleDetails = {
   year: number | null;
   make: string | null;
   model: string | null;
+  condition?: string
 };
 type ContactDetails = {
   email: string;
@@ -1138,3 +1140,49 @@ export type QuoteDataAction = {
   field: string;
   value: DestinationForm | VehicleDetails | ContactDetails;
 };
+
+// type definitions for Stepper component
+
+const FIRST = 'FIRST';
+const SECOND = 'SECOND';
+const THIRD = 'THIRD';
+
+export type StepKeys = typeof FIRST | typeof SECOND | typeof THIRD
+export type StepValues = number
+
+
+export type OfferDetailsProps = {
+    pickupLocation?: string,
+    deliveryLocation?: string,
+    miles?: number,
+    price?: number,
+    pickupDate?: string,
+    carrierType?: string,
+    serviceType?: 'string',
+    insuranceStatus?: 'string',
+    transitTime?: 'string'
+}
+
+export type QuoteCardData = {
+  recordData: QuoteRecordData | null,
+  updateRecordOffer?: (price: number, miles: string) => void
+  updateRecordData: (props:{field: string, inputValue: string}) => void
+}
+
+export type QuoteRecordData = {
+  destinationForm: DestinationForm,
+  vehicleDetails: VehicleDetails
+  contactDetails: ContactDetails
+  price?: number | null,
+  miles?: string,
+  id: string
+}
+
+
+export type QuoteContactFormProp = {
+  handleActiveStep: (state: number) => void
+}
+
+type DashboardErrorProp = {
+  errorMessage: string
+}
