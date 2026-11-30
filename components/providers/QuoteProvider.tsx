@@ -34,12 +34,7 @@ const initialQuoteData = {
 };
 
 // { type: 'SET_DESTINATION', field: 'destinationForm', value: data}
-
 // { type: 'SET_DESTINATION', field: 'destinationForm', value: data}
-// { type: 'SET_DESTINATION', field: 'destinationForm', value: data}
-// { type: 'SET_VEHICLEDATA', field: 'vehicleDetails', value: data}
-// {type: 'SET_CONTACTDATA', field: 'contactDetails', value: data}
-// { type: 'SET_CONTACTDATA', field: 'contactDetails', value: data}
 const quoteDataReducer = (state: QuoteDataState, action: QuoteDataAction) => {
   const reducer: Record<QuoteActionType, QuoteDataState> = {
     SET_DESTINATION: { ...state, [action.field]: action.value },
