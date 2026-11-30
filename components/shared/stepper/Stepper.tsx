@@ -2,18 +2,15 @@ import { StepperProps } from "@/lib/definitions";
 
 import {
   Stepper,
-  StepperContent,
   StepperIndicator,
   StepperItem,
   StepperNav,
-  StepperPanel,
   StepperSeparator,
   StepperTitle,
-  StepperTrigger,
+  StepperTrigger
 } from "@/components/shared/shadcn/stepper";
 
-import { CheckIcon } from "lucide-react";
-import { LoaderCircleIcon } from "lucide-react";
+import { CheckIcon, LoaderCircleIcon } from "lucide-react";
 
 export default function StepperComponent({
   activeStep,
