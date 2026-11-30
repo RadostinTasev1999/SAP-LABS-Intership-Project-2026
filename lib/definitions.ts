@@ -1007,6 +1007,8 @@ const SHOW_DELIVERY = "SHOW_DELIVERY";
 const HIDE_DELIVERY = "HIDE_DELIVERY";
 const SHOW_BOOKSHIPMENT = "SHOW_BOOKSHIPMENT";
 const HIDE_BOOKSHIPMENT = "HIDE_BOOKSHIPMENT";
+const SHOW_THANKYOU = "SHOW_THANKYOU"
+const HIDE_THANKYOU = "HIDE_THANKYOU"
 
 export type ActionType =
   | typeof SHOW_TRANSPORT
@@ -1016,7 +1018,9 @@ export type ActionType =
   | typeof SHOW_DELIVERY
   | typeof HIDE_DELIVERY
   | typeof SHOW_BOOKSHIPMENT
-  | typeof HIDE_BOOKSHIPMENT;
+  | typeof HIDE_BOOKSHIPMENT
+  | typeof SHOW_THANKYOU
+  | typeof HIDE_THANKYOU
 
 export type CheckoutReducerAction = {
   type: ActionType;
@@ -1166,7 +1170,8 @@ export type OfferDetailsProps = {
 export type QuoteCardData = {
   recordData: QuoteRecordData | null,
   updateRecordOffer?: (price: number, miles: string) => void
-  updateRecordData: (props:{field: string, inputValue: string}) => void
+  updateRecordData: (props:{field: string, inputValue: string}) => void,
+  confirmQuote: (e: MouseEvent<HTMLButtonElement>) => void
 }
 
 export type QuoteRecordData = {
@@ -1185,4 +1190,15 @@ export type QuoteContactFormProp = {
 
 type DashboardErrorProp = {
   errorMessage: string
+}
+
+const RESET_EMAIL = 'RESET_EMAIL'
+const RESET_PHONE = 'RESET_PHONE'
+
+export type ActionTypeInputError = typeof RESET_EMAIL | typeof RESET_PHONE;
+
+export type ResetInputAction = {
+  type: ActionTypeInputError,
+  field: string,
+  value: string
 }
