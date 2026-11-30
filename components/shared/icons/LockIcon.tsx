@@ -1,5 +1,5 @@
 type IconProps = {
-  className: string;
+  className?: string;
 };
 
 export default function LockIcon({ className }: IconProps) {
