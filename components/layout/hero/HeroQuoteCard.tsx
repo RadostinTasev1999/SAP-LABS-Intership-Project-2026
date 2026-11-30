@@ -12,8 +12,8 @@ import HeroQuoteHeading from "./HeroQuoteHeading";
 import HeroQuoteParagraph from "./HeroQuoteParagraph";
 import { HeroQuoteCardProps, QuoteStateAction } from "@/lib/definitions";
 
-import { useQuoteState } from "@/features/hooks/useQuoteState";
-import { useStepperState } from "@/features/hooks/useStepperState";
+import { useQuoteState } from "@/features/hooks/quoteCalculator/useQuoteState";
+import { useStepperState } from "@/features/hooks/quoteCalculator/useStepperState";
 
 
 const steps = [
