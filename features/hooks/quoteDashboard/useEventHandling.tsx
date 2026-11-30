@@ -1,6 +1,12 @@
 import { ChangeEvent, useState } from "react"
+import { ResetInputAction } from '@/lib/definitions'
 
-export const useEventHandling = (updateRecordOffer: () => void, updateRecordData: (props: {field: string, inputValue: string}) => void) => {
+export const useEventHandling = (
+    updateRecordOffer: () => void,
+    updateRecordData: (props: {field: string, inputValue: string}) => void,
+    clearInputErrors: (action: ResetInputAction) => void,
+    updateButtonState: (state: boolean) => void
+    ) => {
 
     // state for conditionally showind edit input fields
     const [showEdit, setShowEdit] = useState(false);
@@ -76,20 +82,6 @@ export const useEventHandling = (updateRecordOffer: () => void, updateRecordData
         const input_field = e.target.name;
         const input_value = e.target.value
 
-        console.log(
-            {
-                field: input_field,
-                inputValue: input_value
-            }
-        )
-
-        /*
-            {
-                "field": "phone",
-                "inputValue": "(555) 321-2232s"
-            }
-        */
-
         switch (input_field) {
             case 'email':
                 // update record state
@@ -99,7 +91,10 @@ export const useEventHandling = (updateRecordOffer: () => void, updateRecordData
                         inputValue: input_value 
                     }
                 )
-                
+                // clear field errors
+                clearInputErrors({type: 'RESET_EMAIL', field: 'emailError', value: ''})
+                // enable submit button
+                updateButtonState(false)
                 break;
 
             case 'phone':
@@ -110,6 +105,10 @@ export const useEventHandling = (updateRecordOffer: () => void, updateRecordData
                         inputValue: input_value
                     }
                 )
+                // clear input errors
+                clearInputErrors({ type: 'RESET_PHONE', field: 'phoneError', value: ''})
+                // enable submit button
+                updateButtonState(false)
                 break;
         
             default:
