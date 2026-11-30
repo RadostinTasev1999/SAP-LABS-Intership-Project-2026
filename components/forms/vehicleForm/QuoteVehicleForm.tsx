@@ -14,9 +14,9 @@ import { useContext } from "react";
 
 import { ChangeEvent, useState } from "react";
 
-import { useFetchMakes } from "@/features/hooks/useFetchMakes";
-import { useFetchModels } from "@/features/hooks/useFetchModels";
-import { useFetchYears } from "@/features/hooks/useFetchYears";
+import { useFetchMakes } from "@/features/hooks/quoteCalculator/useFetchMakes";
+import { useFetchModels } from "@/features/hooks/quoteCalculator/useFetchModels";
+import { useFetchYears } from "@/features/hooks/quoteCalculator/useFetchYears";
 
 
 export default function QuoteVehicleForm({
