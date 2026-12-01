@@ -115,8 +115,8 @@ export const appHeaderProps = {
     },
   ],
   desktopCta: {
-    url: "/",
-    text: "Request a Quote",
+    url: "/admin",
+    text: "Admin Portal",
   },
   mobileDrawer: [
     {
