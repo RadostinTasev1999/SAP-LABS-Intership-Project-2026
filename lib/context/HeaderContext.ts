@@ -1,5 +1,5 @@
-import { useState, createContext, useContext } from "react";
 import { appHeaderProps } from "@/lib/placeholderdata";
+import { createContext, useContext } from "react";
 
 export const HeaderContext = createContext(appHeaderProps);
 
