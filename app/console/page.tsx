@@ -1,9 +1,14 @@
-import SideBar from "@/components/console/SideBar";
+import MainContainer from '@/components/console/Content/MainContainer'
 
 export default function Page() {
+
+
+  
   return (
     <>
-      <SideBar />
+      <div className="group/sidebar flex h-full">
+        <MainContainer />
+      </div>
     </>
   );
 }
