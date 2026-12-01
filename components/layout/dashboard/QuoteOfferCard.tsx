@@ -8,7 +8,8 @@ import { useCalculateOffer } from "@/features/hooks/quoteDashboard/useCalculateO
 
 export default function QuoteOfferCard({
   recordData,
-  updateRecordOffer
+  updateRecordOffer,
+  confirmQuote
 }: QuoteCardData) {
 
   const pickupLocation = recordData?.destinationForm.pickupLocation;
@@ -20,7 +21,7 @@ export default function QuoteOfferCard({
     
 
   return (
-    <div className="min-w-xs sm:col-span-2 sm:mx-auto my-[100px] sm:rounded-2xl backdrop-blur-xs sm:border sm:border-slate-300 bg-blue-100/80 p-7 sm:px-4 sm:py-[22px]">
+    <div className="w-full min-w-0 rounded-2xl border border-slate-300 bg-blue-100/80 p-5 backdrop-blur-xs sm:p-7">
       {/* Header */}
       <div className="mb-[14px] text-[11px] font-bold uppercase tracking-[1px]">
         Your Quote
@@ -141,7 +142,7 @@ export default function QuoteOfferCard({
       <button
         type="button"
         className="mt-2 w-full border-b border-slate-400 font-semibold text-green-600 sm:bg-green-600 sm:border sm:border-slate-300 sm:rounded-xl px-3.5 py-2.5 text-base sm:text-white hover:bg-green-500"
-        // onClick={handleOfferConfirm}
+        onClick={confirmQuote}
       >
         Continue to booking
       </button>
