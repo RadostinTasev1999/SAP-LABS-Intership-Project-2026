@@ -1202,3 +1202,26 @@ export type ResetInputAction = {
   field: string,
   value: string
 }
+
+export type LoginFormProps = {
+  credentials: AdminCredentials
+}
+
+type AdminCredentials = {
+  email: string,
+  password: string
+}
+
+type InitialPortalState = {
+    showDashboard: boolean,
+    showShipments: boolean,
+    showQuotes: boolean
+}
+
+export type SideBarProps = {
+  updatePortalState: (state: InitialPortalState) => void
+}
+
+export type SideBarNavProps = {
+  updatePortalState: (state: InitialPortalState) => void
+}
