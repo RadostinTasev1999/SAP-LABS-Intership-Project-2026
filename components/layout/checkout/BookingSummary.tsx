@@ -1,4 +1,20 @@
+'use client'
+
+import { useFetchSummary } from "@/features/hooks/orderCheckout/useFetchSummary";
+import { useSearchParams } from "next/navigation";
+import CheckedIcon from "@/components/shared/icons/CheckedIcon";
+
 export default function BookingSummary() {
+
+
+  const searchParams = useSearchParams();
+  const orderId = searchParams.get('quoteId');
+
+  const { orderSummary } = useFetchSummary(orderId!)
+
+  
+
+
   return (
     <>
       <div className="border-b border-gray-200 px-5 py-4">
@@ -12,7 +28,7 @@ export default function BookingSummary() {
         <div className="grid grid-cols-[40%_60%] items-center gap-2 py-4">
           <dt className="text-sm text-gray-500">Distance</dt>
 
-          <dd className="text-sm font-medium text-gray-900">2799 mi</dd>
+          <dd className="text-sm font-medium text-gray-900">{orderSummary.distance} mi</dd>
         </div>
         {/* First available date */}
         <div className="grid grid-cols-[40%_60%] items-center gap-2 py-4">
@@ -27,14 +43,7 @@ export default function BookingSummary() {
             </span>
           </dt>
           <dd className="flex items-center justify-between gap-2 text-sm font-medium text-gray-900">
-            <span>2026-11-15</span>
-            <button
-              type="button"
-              aria-label="Edit first available date"
-              className="shrink-0 text-gray-400 transition hover:text-blue-600"
-            >
-              ✎
-            </button>
+            <span>{orderSummary.pickupDate}</span>
           </dd>
         </div>
 
@@ -43,15 +52,7 @@ export default function BookingSummary() {
           <dt className="text-sm text-gray-500">Ship from</dt>
 
           <dd className="flex items-center justify-between gap-2 text-sm font-medium text-gray-900">
-            <span>Los Angeles, CA 10001</span>
-
-            <button
-              type="button"
-              aria-label="Edit pickup location"
-              className="shrink-0 text-gray-400 transition hover:text-blue-600"
-            >
-              ✎
-            </button>
+            <span>{orderSummary.shipFrom}</span>
           </dd>
         </div>
 
@@ -60,15 +61,7 @@ export default function BookingSummary() {
           <dt className="text-sm text-gray-500">Ship to</dt>
 
           <dd className="flex items-center justify-between gap-2 text-sm font-medium text-gray-900">
-            <span>Dallas, TX 10002</span>
-
-            <button
-              type="button"
-              aria-label="Edit delivery location"
-              className="shrink-0 text-gray-400 transition hover:text-blue-600"
-            >
-              ✎
-            </button>
+            <span>{orderSummary.shipTo}</span>
           </dd>
         </div>
 
@@ -87,21 +80,8 @@ export default function BookingSummary() {
           <dd>
             <fieldset>
               <legend className="sr-only">Select Transport type</legend>
-              <div className="flex flex-wrap items-center gap-3">
-                {["Open", "Enclosed"].map((type) => (
-                  <label
-                    key={type}
-                    className="flex cursor-pointer items-center gap-1.5 text-sm text-gray-700"
-                  >
-                    <input
-                      type="radio"
-                      name="transportType"
-                      value={type}
-                      className="h-4 w-4 accent-blue-600"
-                    />
-                    {type}
-                  </label>
-                ))}
+              <div>
+                <dd className="text-sm font-medium text-gray-900">{orderSummary.transportType}</dd>
               </div>
             </fieldset>
           </dd>
@@ -119,7 +99,7 @@ export default function BookingSummary() {
               ⓘ
             </span>
           </dt>
-          <dd className="text-sm font-medium text-gray-900">Door to Door</dd>
+          <dd className="text-sm font-medium text-gray-900">{orderSummary.serviceType}</dd>
         </div>
         {/* Insurance */}
         <div className="grid grid-cols-[40%_60%] items-center gap-2 py-4">
@@ -133,7 +113,7 @@ export default function BookingSummary() {
               ⓘ
             </span>
           </dt>
-          <dd className="text-sm font-medium text-gray-900">Included</dd>
+          <dd className="text-sm font-medium text-gray-900">{orderSummary.insurance}</dd>
         </div>
 
         {/* Transit time */}
@@ -148,7 +128,7 @@ export default function BookingSummary() {
               ⓘ
             </span>
           </dt>
-          <dd className="text-sm font-medium text-gray-900">7-9 days</dd>
+          <dd className="text-sm font-medium text-gray-900">{orderSummary.transitTime}</dd>
         </div>
       </div>
     </>
