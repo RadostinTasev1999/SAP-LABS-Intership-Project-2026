@@ -16,6 +16,7 @@ import { useQuoteState } from "@/features/hooks/quoteCalculator/useQuoteState";
 import { useStepperState } from "@/features/hooks/quoteCalculator/useStepperState";
 
 
+
 const steps = [
   {
     title: "Destination",
@@ -40,6 +41,7 @@ export default function HeroQuoteCard({
   submitBtn,
   renderOffer
 }: HeroQuoteCardProps) {
+
 
   const { quoteState, dispatchQuoteState } = useQuoteState();
   /*
@@ -160,6 +162,8 @@ const stepper_indicator: Record<StepKeys,StepValues> = {
   const showQuoteForm = (action: QuoteStateAction) => {
     dispatchQuoteState(action);
   };
+
+  
 
   return (
     <QuoteProvider>
