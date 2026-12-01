@@ -1,23 +1,32 @@
+import { CheckoutContext } from "@/components/providers/CheckoutProvider";
+import ChevronLeft from "@/components/shared/icons/ChevronLeft";
+import CreditCardIcon from "@/components/shared/icons/CreditCardIcon";
 import LockIcon from "@/components/shared/icons/LockIcon";
 import MasterCardIcon from "@/components/shared/icons/MasterCardIcon";
 import PayPalIcon from "@/components/shared/icons/PayPalIcon";
 import VisaIcon from "@/components/shared/icons/VisaIcon";
-import { ChangeEvent, useContext, useEffect, useState } from "react";
-import { CheckoutContext } from "@/components/providers/CheckoutProvider";
-import Image from "next/image";
+import { useBookOrder } from "@/features/hooks/orderCheckout/useBookOrder";
 import { CheckoutDataAction } from "@/lib/definitions";
-import ChevronLeft from "@/components/shared/icons/ChevronLeft";
-import CreditCardIcon from "@/components/shared/icons/CreditCardIcon";
-import React from "react";
+import Image from "next/image";
+import React, { ChangeEvent, useContext, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 export default function BookshipmentForm() {
+
+  const searchParams = useSearchParams();
+  const orderId = searchParams.get('quoteId');
+
+  
   const {
     checkoutData,
     dispatchCheckoutData,
-    hideBookingForm,
+    updateCheckoutState,
     showVehicleDeliveryForm,
     revertStep,
+    handleNextStep
   } = useContext(CheckoutContext);
+
+  const { setIsBooked } = useBookOrder(checkoutData, orderId!, updateCheckoutState, handleNextStep)
 
   const [selectedTab, setSelectedTab] = useState("card_button");
   const pickupAddress = checkoutData.vehiclePickupForm.streetAddress;
@@ -39,6 +48,8 @@ export default function BookshipmentForm() {
     state: "",
     zipCode: "",
   });
+
+  
 
   const handleRadioClick = (e: MouseEvent<HTMLInputElement>) => {
     const field = e.target.name;
@@ -82,12 +93,16 @@ export default function BookshipmentForm() {
     e: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLSelectElement>,
   ) => {
     const field = e.target.name;
+    const value = e.target.value;
     console.log("Field is:", field);
 
     switch (field) {
       case "cardNumber":
-        // update input state
-        setCardNumber(e.target.value);
+
+      const digits = value.replace(/\D/g,"").slice(0,19)
+      const formattedNumber = digits.match(/.{1,4}/g)?.join(" ") || "";
+      
+      setCardNumber(formattedNumber)
 
         break;
 
@@ -98,8 +113,16 @@ export default function BookshipmentForm() {
         break;
 
       case "expDate":
+        // Keep only numeric characters
+        let inputValue = e.target.value.replace(/\D/g, "");
+        // limit to 4 digits
+        inputValue = inputValue.slice(0,4)
+        // Automatically insert
+        if (inputValue.length > 2) {
+          inputValue = inputValue.slice(0,2) + "/" + inputValue.slice(2)
+        }
         // update input state
-        setExpDate(e.target.value);
+        setExpDate(inputValue);
 
         break;
 
@@ -172,7 +195,8 @@ export default function BookshipmentForm() {
       Object.assign(bookingData, { billingAddress: billingAddress });
     }
 
-    console.log("Booking Data is:", bookingData);
+    // Update booking order state
+    setIsBooked(true)
     // Save input states in global state
     saveBookShipmentData({
       type: "SET_BOOKING_DATA",
@@ -233,10 +257,6 @@ export default function BookshipmentForm() {
         break;
     }
   };
-
-  useEffect(() => {
-    console.log("Selected tab is:", selectedTab);
-  }, [selectedTab]);
 
   return (
     <section
@@ -336,7 +356,7 @@ export default function BookshipmentForm() {
                     maxLength={19}
                     value={cardNumber}
                     onChange={handleInputChange}
-                    placeholder="Credit Card Number"
+                    placeholder="1234 5678 9012 3456"
                     className="block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 pr-11"
                   />
                   <LockIcon className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -369,7 +389,7 @@ export default function BookshipmentForm() {
                 {/* Expiration date */}
                 <div>
                   <label
-                    htmlFor="expDate"
+                    htmlFor="expirationDate"
                     className="mb-2 block text-sm font-medium text-slate-700"
                   >
                     Expiration date
@@ -378,8 +398,10 @@ export default function BookshipmentForm() {
                   <input
                     type="text"
                     name="expDate"
-                    id="expDate"
+                    id="expirationDate"
                     autoComplete="cc-exp"
+                    inputMode="numeric"
+                    maxLength={5}
                     value={expDate}
                     onChange={handleInputChange}
                     placeholder="MM / YY"
@@ -430,7 +452,7 @@ export default function BookshipmentForm() {
                     id="cardCode"
                     autoComplete="cc-csc"
                     inputMode="numeric"
-                    maxLength={4}
+                    maxLength={3}
                     value={cvv}
                     onChange={handleInputChange}
                     placeholder="CVV"
