@@ -17,7 +17,7 @@ export default function QuoteSideBar({
   updateRecordData
 }: QuoteCardData) {
 
-  const { inputValidation, inputErrors } = useValidateInput()
+  const { inputValidation, inputErrors, clearInputErrors } = useValidateInput()
 
   const {
         primaryCondition,
@@ -25,7 +25,8 @@ export default function QuoteSideBar({
         trailerOpen,
         trailerClosed,
         isDisabled,
-        setIsDisabled
+        setIsDisabled,
+        updateButtonState
   } = useQuoteSummary();
 
   const {
@@ -34,7 +35,7 @@ export default function QuoteSideBar({
         handleEdit,
         handleRadioChange,
         handleInputChange
-  } = useEventHandling(updateRecordOffer,updateRecordData)
+  } = useEventHandling(updateRecordOffer,updateRecordData, clearInputErrors,updateButtonState)
 
   const saveEdit = (e: MouseEvent<HTMLButtonElement>) => {
 
@@ -56,8 +57,8 @@ export default function QuoteSideBar({
   // ! TODO -> render data from quoteSummary in JSX
 
   return (
-    <aside className="w-full min-w-xs lg:w-[360px] sm:col-span-2 mx-auto my-auto sm:my-[100px]">
-      <div className="sm:rounded-xl backdrop-blur-sm bg-blue-100/70 p-5">
+    <aside className="w-full min-w-0">
+      <div className="rounded-2xl border border-slate-300 bg-blue-100/70 p-5 backdrop-blur-sm sm:p-6">
         {/* Sidebar heading */}
         <div className="mb-5 border-b border-gray-700 pb-3">
           <span className="text-lg font-semibold text-slate-900">
