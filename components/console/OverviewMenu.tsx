@@ -1,6 +1,12 @@
-import Link from "next/link";
+'use client'
+
+import { useContext } from "react";
+import PortalContext from "@/lib/context/AdminContext";
 
 export default function OverviewMenu() {
+
+  const { updatePortalState } = useContext(PortalContext)
+
   return (
     <section className="p-2">
       <h2 className="h-8 px-2 text-xs font-medium uppercase text-gray-500">
@@ -28,9 +34,14 @@ export default function OverviewMenu() {
             <rect width="7" height="5" x="3" y="16" rx="1" />
           </g>
         </svg>
-        <Link href="#" className="">
-          Dashboard
-        </Link>
+        <button
+          type="button"
+          name="dashboard_button"
+          onClick={updatePortalState}
+          >
+            Dashboard
+
+        </button>
       </div>
     </section>
   );
