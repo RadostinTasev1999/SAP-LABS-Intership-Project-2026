@@ -560,3 +560,279 @@ export const quoteRecordData = {
   miles: "",
   id: ""
 }
+
+export const portalDashboardData = {
+  header: {
+    heading: 'Overview',
+    text: 'For the entire service'
+  },
+  statistics: [
+    {
+      id: 1,
+      stat: 6,
+      text: 'Total quotes'
+    },
+    {
+      id: 2,
+      stat: 3,
+      text: 'Booked Shipments'
+    },
+    {
+      id: 3,
+      stat: 2,
+      text: 'Quotes Calculated Today'
+    },
+    {
+      id: 4,
+      stat: 1,
+      text: 'Orders Booked Today'
+    }
+  ],
+  tableData: {
+    heading: 'Recent Bookings',
+    link: 'View all',
+    tableHead: [
+      {
+        id:1,
+        col: 'Customer',
+      },
+      {
+        id:2,
+        col: 'Vehicle / Route'
+      },
+      {
+        id:3,
+        col: 'Status'
+      },
+      {
+        id:4,
+        col: 'Deadline'
+      }
+    ]
+    ,
+    tableBody: [
+      {
+        id: 1,
+        row: {
+          name: 'Georgi Ivanov',
+          vehicle: '2020 BMW 3 Series',
+          transportRoute: 'Los Angeles → Phoenix',
+          status: 'Awaiting pickup',
+          deadline: '3 days overdue'
+        }
+      },
+      {
+        id: 2,
+        row: {
+          name: 'Georgi Ivanov',
+          vehicle: '2020 BMW 3 Series',
+          status: 'Awaiting pickup',
+          deadline: '3 days overdue'
+        }
+      },
+      {
+        id: 3,
+        row: {
+          name: 'Georgi Ivanov',
+          vehicle: '2020 BMW 3 Series',
+          status: 'Awaiting pickup',
+          deadline: '3 days overdue'
+        }
+      },
+      {
+        id: 4,
+        row: {
+          name: 'Georgi Ivanov',
+          vehicle: '2020 BMW 3 Series',
+          status: 'Awaiting pickup',
+          deadline: '3 days overdue'
+        }
+      }
+    ]  
+  }
+}
+
+export const portalShipmentsData = {
+  header: {
+    heading: 'Booked Shipments',
+    text: ''
+  },
+  statistics: [
+    {
+      id: 1,
+      stat: 128,
+      text: 'Total Bookings'
+    },
+    {
+      id: 2,
+      stat: 10,
+      text: 'Pending'
+    },
+    {
+      id: 3,
+      stat: 5,
+      text: 'Confirmed'
+    }
+  ],
+  tableData: {
+    heading: 'Booked Orders',
+    link: 'View all',
+    tableHead: [
+      {
+        id: 1,
+        col: 'ORDER ID',
+      },
+      {
+        id: 2,
+        col: 'CUSTOMER'
+      },
+      {
+        id: 3,
+        col: 'VEHICLE'
+      },
+      {
+        id: 4,
+        col: 'TOTAL'
+      }
+    ]
+    ,
+    tableBody: [
+      {
+        id: 1,
+        row: {
+          orderId: 'FIO3Hc0xQtU',
+          customer: 'Georgi Ivanov',
+          vehicle: '2020 BMW 3 Series',
+          total: '$ 1 890',
+        }
+      },
+      {
+        id: 2,
+        row: {
+          orderId: 'FIO3Hc0xQtU',
+          customer: 'Georgi Ivanov',
+          vehicle: '2020 BMW 3 Series',
+          total: '$ 1 890',
+        }
+      },
+      {
+        id: 3,
+        row: {
+          orderId: 'FIO3Hc0xQtU',
+          customer: 'Georgi Ivanov',
+          vehicle: '2020 BMW 3 Series',
+          total: '$ 1 890',
+        }
+      },
+      {
+        id: 4,
+        row: {
+          orderId: 'FIO3Hc0xQtU',
+          customer: 'Georgi Ivanov',
+          vehicle: '2020 BMW 3 Series',
+          total: '$ 1 890',
+        }
+      }
+    ]
+  }
+}
+
+export const portalQuotesData = {
+  header: {
+    heading: 'Calculated Quotes',
+    text: 'Overview of submitted quotes'
+  },
+  statistics: [
+    {
+      id: 1,
+      stat: 128,
+      text: 'Total calculations'
+    },
+    {
+      id: 2,
+      stat: 10,
+      text: 'Confirmed'
+    },
+    {
+      id: 3,
+      stat: 5,
+      text: 'Booked'
+    }
+  ],
+  tableData: {
+    heading: 'Calculated Quotes',
+    link: 'View all',
+    tableHead: [
+      {
+        id: 1,
+        col: 'QUOTE ID',
+      },
+      {
+        id: 3,
+        col: 'Email'
+      },
+      {
+        id: 4,
+        col: 'Pickup Location'
+      },
+      {
+        id: 5,
+        col: 'Delivery Location'
+      },
+      {
+        id: 6,
+        col: 'VEHICLE'
+      },
+      {
+        id: 6,
+        col: 'PRICE'
+      }
+    ],
+    tableBody: [
+      {
+        id: 1,
+        row: {
+          quoteId: '4vbi3DaCVsM',
+          email: 'georgiivanov@gmail.com',
+          pickupLocation: 'Dallas, TX 75201',
+          deliveryLocation: 'Seattle, WA 98101',
+          vehicle: '2020 BMW 3 Series',
+          price: '$ 1 890' 
+        }
+      },
+      {
+        id: 2,
+        row: {
+          quoteId: '4vbi3DaCVsM',
+          email: 'georgiivanov@gmail.com',
+          pickupLocation: 'Dallas, TX 75201',
+          deliveryLocation: 'Seattle, WA 98101',
+          vehicle: '2020 BMW 3 Series',
+          price: '$ 1 890' 
+        }
+      },
+      {
+        id: 3,
+        row: {
+          quoteId: '4vbi3DaCVsM',
+          email: 'georgiivanov@gmail.com',
+          pickupLocation: 'Dallas, TX 75201',
+          deliveryLocation: 'Seattle, WA 98101',
+          vehicle: '2020 BMW 3 Series',
+          price: '$ 1 890' 
+        }
+      },
+      {
+        id: 4,
+        row: {
+          quoteId: '4vbi3DaCVsM',
+          email: 'georgiivanov@gmail.com',
+          pickupLocation: 'Dallas, TX 75201',
+          deliveryLocation: 'Seattle, WA 98101',
+          vehicle: '2020 BMW 3 Series',
+          price: '$ 1 890' 
+        }
+      }
+    ]
+  }
+}
