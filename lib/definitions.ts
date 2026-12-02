@@ -1,6 +1,6 @@
 import { ChangeEvent } from "react";
 import { JSX } from "react/jsx-runtime";
-
+import { InitialPortalState } from "@/features/hooks/adminPortal/usePortalState";
 
 export type SvgProps = {
   className?: string;
@@ -1225,3 +1225,106 @@ export type SideBarProps = {
 export type SideBarNavProps = {
   updatePortalState: (state: InitialPortalState) => void
 }
+
+export type PortaldData = {
+  header: PortalHeader,
+  statistics: PortalStatistics,
+  tableData: PortalTableData
+}
+
+type PortalHeader = {
+  heading: string,
+  text: string
+}
+
+type PortalStatistics = {
+  id: number,
+  stat: number,
+  text: string
+}[]
+
+type PortalTableData = {
+  heading: string,
+  link: string,
+  tableHead: PortalTableHead,
+  tableBody: PortalTableBody
+}
+
+type PortalTableHead = {
+      id: number,
+      col: string
+}[]
+
+type PortalTableBody = {
+  id: number,
+  row: DashboardTableRow | ShipmentTableRow | QuoteTableRow
+}[]
+
+type QuoteTableRow = {
+  quoteId: string,
+  email: string,
+  pickupLocation: string,
+  deliveryLocation: string,
+  vehicle: string,
+  price: string
+}
+
+type ShipmentTableRow = {
+  orderId: string,
+  customer: string,
+  vehicle: string,
+  total: string,
+}
+
+type DashboardTableRow = {
+  name: string,
+  vehicle: string,
+  transportRoute?: string,
+  status: string,
+  deadline: string
+}
+
+export type CardProps = {
+  statistic: number,
+  text: string,
+  id: number
+}
+
+export type TableHeadProps = {
+  id: number,
+  text: string
+}
+
+export type TableRowProps = {
+  dashboardRow?: TableRow,
+  shipmentsRow?: ShipmentTableRow,
+  quotesRow: QuoteTableRow,
+  portalState: InitialPortalState
+}
+
+// type QuoteTableRow = {
+//     quoteId: string,
+//     email: string,
+//     pickupLocation: string,
+//     deliveryLocation: string,
+//     vehicle: string,
+//     price: string
+// }
+
+
+type TableRow = {
+  name: string,
+  vehicle: string,
+  transportRoute?: string,
+  status: string,
+  deadline: string
+}
+
+/*
+  row: {
+          name: 'Georgi Ivanov',
+          vehicle: '2020 BMW 3 Series',
+          status: 'Awaiting pickup',
+          deadline: '3 days overdue'
+        }
+*/
