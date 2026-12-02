@@ -5,7 +5,7 @@ import SideBarFooter from "./SideBarFooter";
 export default function SideBar() {
 
   return ( 
-    <aside className="flex w-64 flex-col border-r border-slate-400 bg-slate-50">
+    <aside className="h-screen flex w-64 flex-col border-r border-slate-400 bg-slate-50">
       {/* Header */}
       <SideBarHeader />
 
