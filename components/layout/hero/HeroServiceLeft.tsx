@@ -1,23 +1,16 @@
-import HeroServiceHeading from "./HeroServiceHeading";
-import HeroServiceDescription from "./HeroServiceDescription";
 import HeroServiceButton from "./HeroServiceButton";
+import HeroServiceDescription from "./HeroServiceDescription";
+import HeroServiceHeading from "./HeroServiceHeading";
 
-import { HeroServiceLeftProps } from "@/lib/definitions";
 
-export default function HeroServiceLeft({
-  heading,
-  description,
-  url,
-  link,
-  Icon,
-}: HeroServiceLeftProps) {
+export default function HeroServiceLeft() {
   return (
     <div className="md:col-span-1 lg:col-span-6 flex flex-col gap-6">
-      <HeroServiceHeading heading={heading} />
+      <HeroServiceHeading />
       {/*  */}
-      <HeroServiceDescription description={description} />
+      <HeroServiceDescription />
       {/* Additional information link */}
-      <HeroServiceButton url={url} link={link} Icon={Icon} />
+      <HeroServiceButton />
     </div>
   );
 }
