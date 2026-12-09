@@ -1,6 +1,6 @@
-import { ChangeEvent } from "react";
-import { JSX } from "react/jsx-runtime";
 import { InitialPortalState } from "@/features/hooks/adminPortal/usePortalState";
+import React, { ChangeEvent, ReactNode } from "react";
+import { JSX } from "react/jsx-runtime";
 
 export type SvgProps = {
   className?: string;
@@ -25,34 +25,24 @@ export type NavListItemProps = {
   dropDownDouble?: DropDownDoubleMenu;
 };
 
-export type DesktopCtaProps = {
-  url?: string;
-  text?: string;
-};
 
 export type MobileDrawerProps = {
   onMobileClose: () => void;
 };
 
-export type NavWrapperProps = {
-  appHeaderProps: AppHeaderData;
-  route: string;
-};
+
 
 type DesktopCta = {
   url: string;
   text: string;
 };
 
-type AppHeaderData = {
+export type AppHeaderData = {
   desktopNav: DesktopNav;
   desktopCta: DesktopCta;
   mobileDrawer: MobileDrawer;
 };
 
-export type MobileNavProps = {
-  mobileDrawer: MobileDrawer;
-};
 
 type MobileDrawer = {
   id: number;
@@ -124,23 +114,14 @@ export type MobileDetailItemProps = {
   list?: MobileListItems;
 };
 
-export type AppHeroProps = {
-  appHeroProps: AppHeroData;
-  heroLayoutCardData: HeroLayoutCardData;
-  renderOffer: () => void;
-};
 
-export type HeroLayoutCardType = {
-  heroLayoutCardData: HeroLayoutCardData;
-};
-
-type HeroLayoutCardData = {
+export type HeroLayoutCardData = {
   id: number;
-  icon: React.FC;
+  icon: RecordKeyType;
   title: string;
   description: string;
   link: string;
-  linkIcon: React.FC;
+  linkIcon: string;
 }[];
 
 export type HeroCardTypes = {
@@ -151,7 +132,7 @@ export type HeroCardTypes = {
   LinkIcon: JSX.Element;
 };
 
-type AppHeroData = {
+export type AppHeroData = {
   badgeText: string;
   badgeType: string;
   headingOne: string;
@@ -250,6 +231,7 @@ export type QuotePickupInputProps = {
   showResult: boolean;
   hideResult: (e?: React.MouseEvent<HTMLInputElement>, field?: string) => void;
   destinationErrors: ErrorState;
+  updateOriginState: (newState: string) => void
 };
 
 type DestinationResult = {
@@ -297,14 +279,6 @@ export type QuoteStateAction = {
   value: boolean;
 };
 
-export type Action = {
-  type: string;
-  field?: string;
-  value?: string | boolean;
-  email: string;
-  priority: string;
-  phone: string;
-};
 
 export type DestinationAction = {
   type: string;
@@ -329,14 +303,11 @@ export type HeroSecNoteProp = {
   securityNote: LabelProps;
 };
 
-export type AppFooterProps = {
-  footerGridData: FooterGridData;
-  footerBottomData: FooterBottomData;
-};
 
 export type FooterBottomData = {
-  footerRights: FooterRightsProp;
   footerInfo: FooterInfo;
+  footerRights: FooterRightsProp;
+  
 };
 
 export type FooterInfoProp = {
@@ -355,10 +326,11 @@ export type FooterRightsProp = {
 export type FooterGridData = {
   footerGridOne: FooterGridOne;
   footerGridCols: FooterGridCols;
+  
 };
 
 type FooterGridOne = {
-  logo: React.FC;
+  logo: string;
   description: string;
   social: FooterGridSocial;
 };
@@ -398,47 +370,6 @@ export type FooterRightsData = {
   footerRights: string;
 };
 
-export type HeroLayoutTopProps = {
-  badgeText: string;
-  badgeType: string;
-  headingPrimary: string;
-  emphasis: string;
-  headingSecondary: string;
-  description: string;
-  btnPrimary: BtnTypes;
-  btnSecondary: BtnTypes;
-  quoteHeading: string;
-  quoteParagraph: string;
-  pickupZip: InputTypes;
-  deliveryZip: InputTypes;
-  transportType: TransportRadioProps;
-  submitBtn: BottomFormTypes;
-  securityNote: BottomFormTypes;
-  renderOffer: () => void;
-};
-
-type BtnTypes = {
-  label: string;
-  icon: string;
-  url: string;
-};
-
-type InputTypes = {
-  id: string;
-  label: string;
-  placeholder: string;
-  name: string;
-};
-
-type BottomFormTypes = {
-  label: string;
-  icon: string;
-};
-
-export type HeroTimelineProps = {
-  timelineHeading: TimelineHeading;
-  timelineSteps: TimelineSteps;
-};
 
 export type TimelineHeading = {
   badge: string;
@@ -450,7 +381,7 @@ export type HeroTimelineStepsProp = {
   timelineSteps: TimelineSteps;
 };
 
-type TimelineSteps = {
+export type TimelineSteps = {
   id: number;
   count: string;
   heading: string;
@@ -472,23 +403,15 @@ export type HeroTimelineContentProps = {
   text: string;
 };
 
-export type HeroAboutProps = {
-  heroAboutData: HeroAboutData;
-};
 
-type HeroAboutData = {
-  sectionHeader: SectionHeader;
-  valueCards: ValueCards;
-};
-
-type SectionHeader = {
+export type SectionHeader = {
   heading: string;
   text: string;
 };
 
-type ValueCards = {
+export type ValueCards = {
   id: number;
-  icon: React.FC;
+  icon: RecordKeys;
   heading: string;
   text: string;
 }[];
@@ -507,17 +430,12 @@ export type AboutValuesCardProps = {
   text: string;
 };
 
-export type HeroServiceInfoProps = {
-  heroServiceIntro: HeroServiceIntro;
-  heroServiceDetails: HeroServiceDetails;
-};
-
-type HeroServiceIntro = {
+export type HeroServiceIntro = {
   heading: string;
   description: Description;
   url: string;
   link: string;
-  icon: React.FC<SvgProps>;
+  icon: RecordKeysType;
 };
 
 type Description = {
@@ -525,71 +443,33 @@ type Description = {
   text: string;
 }[];
 
-export type HeroServiceDescriptionProp = {
-  description: Description;
-};
-
-type HeroServiceDetails = {
-  divider: React.FC;
-  plusIcon: React.FC;
+export type HeroServiceDetails = {
+  divider: RecordKeysType;
+  plusIcon: RecordKeysType;
   detailsItems: DetailsItems;
 };
 
 type DetailsItems = {
   id: number;
-  icon: React.FC<IconProps>;
+  icon: RecordKeysType;
   heading: string;
   description: string;
 }[];
 
-export type HeroServiceLeftProps = {
-  heading: string;
-  description: Description;
-  url: string;
-  link: string;
-  Icon: JSX.Element;
-};
-
-export type HeroServiceHeadingProp = {
-  heading: string;
-};
-
-export type HeroServiceBtnProps = {
-  url: string;
-  link: string;
-  Icon: JSX.Element;
-};
-
-export type HeroServiceRightProps = {
-  Divider: JSX.Element;
-  PlusIcon: JSX.Element;
-  detailsItems: DetailsItems;
-};
-
 export type HeroServiceDetailProps = {
-  Icon: JSX.Element;
+  Icon: ReactNode;
   heading: string;
   description: string;
-  PlusIcon: JSX.Element;
-};
-
-export type DetailsItemsHeadingProp = {
-  heading: string;
+  PlusIcon: ReactNode;
 };
 
 export type DetailsItemHeadingProps = {
-  Icon: JSX.Element;
+  Icon: ReactNode;
   heading: string;
 };
 
 export type DetailsDescriptionProp = {
   description: string;
-};
-
-export type DropDownContainerProps = {
-  dropDownHeadingOne?: string;
-  dropDownHeadingTwo?: string;
-  dropDownMenu: DropDownMenu;
 };
 
 export type DropDownSingleProp = {
@@ -615,17 +495,6 @@ export type DropDownDoubleItemProp = {
   text: string;
 };
 
-export type HeroQuoteCardProps = {
-  quoteHeading: string;
-  quoteParagraph: string;
-  pickupZip: InputProps;
-  deliveryZip: InputProps;
-  transportType: TransportRadioProps;
-  submitBtn: LabelProps;
-  securityNote: LabelProps;
-  renderOffer: () => void;
-};
-
 export type QuoteDeliveryInputProps = {
   deliveryZip: InputProps;
   delivery: string;
@@ -637,22 +506,6 @@ export type QuoteDeliveryInputProps = {
   destinationErrors: ErrorState;
 };
 
-export type SearchDestinationAreaProp = {
-  originResult: DestinationResult;
-};
-
-export type DestinationFormState = {
-  origin: string;
-  delivery: string;
-  transport: string;
-  year: string;
-  make: string;
-  model: string;
-  isDriving: boolean;
-  email: string;
-  priority: string;
-  phone?: string;
-};
 
 export type QuoteFormState = {
   showDestinationForm: boolean;
@@ -666,67 +519,10 @@ export type QuoteVehicleProps = {
   handleActiveStep: (state: number) => void;
 };
 
-type Fields = {
-  name: string;
-  type: string;
-}[];
-
-type OptionsConfig = {
-  YEARS_STATIC: YEARS_STATIC;
-  MAKE_REMOTE: MAKE_REMOTE;
-  MODEL_REMOTE_DYNAMIC: MODEL_REMOTE_DYNAMIC;
-};
-
-type YEARS_STATIC = {
-  type: string;
-  options: Options;
-};
-
-type MAKE_REMOTE = {
-  type: string;
-  path: string;
-  labelKey: string;
-  valueKey: string;
-};
-
-type MODEL_REMOTE_DYNAMIC = {
-  type: string;
-  dependencies: string[];
-  path: string;
-  labelKey: string;
-  valueKey: string;
-};
-
-type Options = {
-  label: string;
-  value: string;
-}[];
 
 export type PriorityItemsProp = {
   value: string;
 };
-
-export type VehicleState = {
-  id: string;
-  year: string;
-  make: string;
-  model: string;
-}[];
-
-type Year = {
-  id: string;
-  year: string;
-}[];
-
-type Make = {
-  id: string;
-  make: string;
-}[];
-
-type Model = {
-  id: string;
-  model: string;
-}[];
 
 export type VehicleSelectInputProps = {
   years: VehicleYears;
@@ -760,18 +556,6 @@ type VehicleMakes = {
 
 type VehicleDataError = {
   message: string;
-};
-
-export type VehicleElement = {
-  id: string;
-  year: number;
-  make: string;
-  model: string;
-};
-
-export type QuoteContactProps = {
-  handleActiveStep: (state: number) => void;
-  renderOffer: () => void;
 };
 
 export type EmailInputProps = {
@@ -838,57 +622,6 @@ type StepsArr = {
   title: string;
 }[];
 
-export type QuoteSideBarProps = {
-  handleEdit: () => void;
-  edit: boolean;
-};
-
-export type QuoteValuesState = {
-  origin: string;
-  delivery: string;
-  transport: string;
-  year: string;
-  make: string;
-  model: string;
-  isDriving: boolean;
-  email: string;
-  priority: string;
-  phone: string;
-};
-
-export type QuoteValuesAction = {
-  type: string;
-  origin: string;
-  delivery: string;
-  transport: string;
-  year: string;
-  make: string;
-  model: string;
-  isDriving: boolean;
-  email: string;
-  priority: string;
-  phone: string;
-};
-
-export type QuoteDBValues = {
-  origin: string;
-  delivery: string;
-  transport: string;
-  year: string;
-  make: string;
-  model: string;
-  isDriving: boolean;
-  email: string;
-  priority: string;
-  phone: string;
-}[];
-
-export type QuoteResultState = {
-  success: boolean;
-  message: string;
-  quote: Quote | null;
-};
-
 type Quote = {
   price: number;
   distance: number;
@@ -910,43 +643,6 @@ type QuoteDelivery = {
   zip: number;
   city: string;
   state: string;
-};
-
-export type QuoteResultAction = {
-  type: string;
-  success: boolean;
-  message?: string;
-  quote?: Quote;
-};
-
-export type QuoteOfferCardProps = {
-  price?: number;
-  origin?: QuoteOrigin;
-  destination?: QuoteDelivery;
-  distance?: number;
-  handleConfirm: () => void;
-};
-
-const RADIO_STATE = "";
-const NAME = "";
-const EMAIL = "";
-const PHONE = "";
-const COMPANY = "";
-
-export type CheckOutTransportValue =
-  | typeof RADIO_STATE
-  | typeof NAME
-  | typeof EMAIL
-  | typeof PHONE
-  | typeof COMPANY;
-
-// { radioState, name, email, phone, company }
-type CheckoutTransportValue = {
-  radioState: string;
-  name: string;
-  email: string;
-  phone: string;
-  company: string;
 };
 
 export type InitialCheckoutDataProp = {
@@ -1085,13 +781,6 @@ export type DeliveryErrorActionType =
   | typeof CLEAR_ACCOMPANYING_NAME_ERROR
   | typeof CLEAR_ACCOMPANYING_PHONE_ERROR;
 
-type VehicleDeliveryErrorState = {
-  streetAddressError: string;
-  addressDetailsError: string;
-  accompanyingNameError: string;
-  accompanyingPhoneError: string;
-};
-
 export type VehicleDeliveryErrorAction = {
   type: DeliveryErrorActionType;
   field: string;
@@ -1154,19 +843,6 @@ const THIRD = 'THIRD';
 export type StepKeys = typeof FIRST | typeof SECOND | typeof THIRD
 export type StepValues = number
 
-
-export type OfferDetailsProps = {
-    pickupLocation?: string,
-    deliveryLocation?: string,
-    miles?: number,
-    price?: number,
-    pickupDate?: string,
-    carrierType?: string,
-    serviceType?: 'string',
-    insuranceStatus?: 'string',
-    transitTime?: 'string'
-}
-
 export type QuoteCardData = {
   recordData: QuoteRecordData | null,
   updateRecordOffer?: (price: number, miles: string) => void
@@ -1188,10 +864,6 @@ export type QuoteContactFormProp = {
   handleActiveStep: (state: number) => void
 }
 
-type DashboardErrorProp = {
-  errorMessage: string
-}
-
 const RESET_EMAIL = 'RESET_EMAIL'
 const RESET_PHONE = 'RESET_PHONE'
 
@@ -1203,27 +875,10 @@ export type ResetInputAction = {
   value: string
 }
 
-export type LoginFormProps = {
-  credentials: AdminCredentials
-}
-
-type AdminCredentials = {
-  email: string,
-  password: string
-}
-
 type InitialPortalState = {
     showDashboard: boolean,
     showShipments: boolean,
     showQuotes: boolean
-}
-
-export type SideBarProps = {
-  updatePortalState: (state: InitialPortalState) => void
-}
-
-export type SideBarNavProps = {
-  updatePortalState: (state: InitialPortalState) => void
 }
 
 export type PortaldData = {
@@ -1320,11 +975,42 @@ type TableRow = {
   deadline: string
 }
 
-/*
-  row: {
-          name: 'Georgi Ivanov',
-          vehicle: '2020 BMW 3 Series',
-          status: 'Awaiting pickup',
-          deadline: '3 days overdue'
-        }
-*/
+const CheckBadge = 'CheckBadge'
+const RouteIcon = 'RouteIcon'
+const TruckIcon = 'TruckIcon'
+const MapPinCheck = 'MapPinCheck'
+const ClockIcon = 'ClockIcon'
+const MessageSquareIcon = 'MessageSquareIcon'
+const ChevronRight = 'ChevronRight'
+const DetailsDivider = 'DetailsDivider'
+const PlusIcon = 'PlusIcon'
+const SportCarIcon = 'SportCarIcon'
+const SteeringWheelIcon = 'SteeringWheelIcon'
+const MapMarkerDistanceIcon = 'MapMarkerDistanceIcon'
+
+export type RecordKeyType = typeof CheckBadge | typeof RouteIcon | typeof TruckIcon
+export type RecordValueType = React.FC
+
+// ----------------------------------------------------
+
+export type RecordKeys = typeof CheckBadge | typeof MapPinCheck | typeof ClockIcon | typeof TruckIcon | typeof MessageSquareIcon
+
+// -------------------------------------------------------------
+// RecordKeys for global types
+
+export type RecordKeysType = 
+  typeof CheckBadge |
+  typeof RouteIcon |
+  typeof TruckIcon |
+  typeof MapPinCheck |
+  typeof ClockIcon |
+  typeof MessageSquareIcon |
+  typeof ChevronRight |
+  typeof DetailsDivider |
+  typeof PlusIcon |
+  typeof SportCarIcon |
+  typeof SteeringWheelIcon |
+  typeof MapMarkerDistanceIcon
+
+
+export type RecordValues = React.FC
