@@ -276,21 +276,21 @@ export const appHeroProps = {
 
 export const footerGridData = {
   footerGridOne: {
-    logo: FooterLogo,
+    logo: "FooterLogo",
     description:
       "Nationwide vehicle shipping powered by 17,000+ drivers and a vetted carrier network. A Haul OS company.",
     social: [
       {
         id: 1,
-        icon: LinkedInIcon,
+        icon: "LinkedInIcon",
       },
       {
         id: 2,
-        icon: FacebookIcon,
+        icon: "FacebookIcon",
       },
       {
         id: 3,
-        icon: TwitterIcon,
+        icon: "TwitterIcon",
       },
     ],
   },
@@ -387,27 +387,27 @@ export const footerBottomData = {
 export const heroLayoutCardData = [
   {
     id: 1,
-    icon: CheckBadge,
+    icon: 'CheckBadge',
     title: "Ship your car safe & secure",
     description: `Get a quote through our state-of-the-art car shipping cost calculator, and we'll connect you with an experienced, reputable driver.`,
     link: "Get Quote",
-    linkIcon: ChevronRight,
+    linkIcon: 'ChevronRight',
   },
   {
     id: 2,
-    icon: RouteIcon,
+    icon: 'RouteIcon',
     title: "No-hassle car transport",
     description: `We coordinate your door-to-door car shipping order from start to finish and manage your car transportation with care and respect.`,
     link: "Door-to-door Service",
-    linkIcon: ChevronRight,
+    linkIcon: 'ChevronRight',
   },
   {
     id: 3,
-    icon: TruckIcon,
+    icon: 'TruckIcon',
     title: "More than an auto transport company",
     description: `We offer resources for local car sellers, car dealerships, and clients looking to connect with moving companies.`,
     link: " Moving calculator",
-    linkIcon: ChevronRight,
+    linkIcon: 'ChevronRight',
   },
 ];
 
@@ -447,31 +447,31 @@ export const heroAboutData = {
   valueCards: [
     {
       id: 1,
-      icon: CheckBadge,
+      icon: "CheckBadge",
       heading: "Fully Insured",
       text: "Every carrier on our platform is required to carry cargo insurance on your vehicle, and we verify that coverage before they are assigned to your order.",
     },
     {
       id: 2,
-      icon: MapPinCheck,
+      icon: "MapPinCheck",
       heading: "Automated Updates",
       text: "Get automated SMS and email updates throughout the entire process, at every milestone from pickup to delivery. No guessing.",
     },
     {
       id: 3,
-      icon: ClockIcon,
+      icon: "ClockIcon",
       heading: "Flexible Deposit",
       text: "Secure your booking with a small deposit, not hundreds upfront like competitors. Balance is not due until after delivery.",
     },
     {
       id: 4,
-      icon: TruckIcon,
+      icon: "TruckIcon",
       heading: "17,000+ Drivers",
       text: "Every carrier on our platform is verified, insured, and rated. We match you with the best driver for your specific route.",
     },
     {
       id: 5,
-      icon: MessageSquareIcon,
+      icon: "MessageSquareIcon",
       heading: "Concierge Support",
       text: `Real humans, available by phone, text, and email. Your dedicated shipping advisor handles everything so you don't have to.`,
     },
