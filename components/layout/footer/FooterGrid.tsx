@@ -1,19 +1,26 @@
-import Link from "next/link";
-
+import { useFooterContext } from "@/lib/context/FooterContext";
 import FooterGridOne from "./FooterGridOne";
+import FooterLogo from "@/components/shared/logo/FooterLogo";
 import FooterGridCol from "./FooterGridCol";
 
-import { FooterGridData } from "@/lib/definitions";
+export default function FooterGrid() {
+  const footerContext = useFooterContext();
+  /*
+    footerContext = { footerData: null }
+  */
 
-export default function FooterGrid({
-  footerGridOne,
-  footerGridCols,
-}: FooterGridData) {
+  if (!footerContext?.footerData) {
+    return;
+  }
+
+  const { footerGridOne } = footerContext.footerData.footerGrid;
+  const { footerGridCols } = footerContext.footerData.footerGrid;
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-slate-800">
       {/* Brand & Social column (Span 2 on large screens) */}
       <FooterGridOne
-        Logo={<footerGridOne.logo />}
+        Logo={<FooterLogo />}
         description={footerGridOne.description}
         social={footerGridOne.social}
       />
