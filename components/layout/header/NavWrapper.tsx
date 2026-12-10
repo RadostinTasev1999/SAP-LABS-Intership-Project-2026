@@ -1,16 +1,19 @@
 "use client";
 
-import { useHeaderContext } from "@/lib/context/HeaderContext";
 import { HeaderContext } from "@/lib/context/HeaderContext";
 import { AnimatePresence } from "motion/react";
 
 import Header from "./Header";
 import MobileDrawer from "./MobileDrawer";
 
+import useFetchHeader from "@/features/hooks/homeHeader/useFetchHeader";
+
 import { useState } from "react";
 
 export default function NavWrapper() {
-  const appHeaderProps = useHeaderContext();
+
+  const { headerData } = useFetchHeader()
+
 
   const [showMenu, setShowMenu] = useState(false);
 
@@ -25,7 +28,7 @@ export default function NavWrapper() {
   };
 
   return (
-    <HeaderContext.Provider value={appHeaderProps}>
+    <HeaderContext.Provider value={{headerData}}>
       <Header onMobileOpen={onMobileOpen} />
 
       <AnimatePresence initial={false}>
