@@ -1,27 +1,25 @@
+'use client'
+
 import FooterGrid from "./FooterGrid";
 import FooterBottom from "./FooterBottom";
+import { useFetchFooterData } from "@/features/hooks/homeFooter/useFetchFooterData";
+import { FooterContext } from "@/lib/context/FooterContext";
 
-import { AppFooterProps } from "@/lib/definitions";
+export default function AppFooter() {
 
-export default function AppFooter({
-  footerGridData,
-  footerBottomData,
-}: AppFooterProps) {
+  const { footerData } = useFetchFooterData(); 
+  
   return (
+    <FooterContext.Provider value={{footerData}}> 
     <footer className="mt-auto text-slate-300 py-12 px-4 sm:px-6 lg:px-8 bg-slate-50">
       <div className="max-w-7xl mx-auto">
         {/* Main Footer Grid */}
-        <FooterGrid
-          footerGridOne={footerGridData.footerGridOne}
-          footerGridCols={footerGridData.footerGridCols}
-        />
+        <FooterGrid />
 
         {/* Bottom Footer Row */}
-        <FooterBottom
-          footerRights={footerBottomData.footerRights}
-          footerInfo={footerBottomData.footerInfo}
-        />
+        <FooterBottom />
       </div>
     </footer>
+    </FooterContext.Provider>
   );
 }
