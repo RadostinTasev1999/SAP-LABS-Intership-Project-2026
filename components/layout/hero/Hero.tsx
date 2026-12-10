@@ -1,34 +1,23 @@
-import HeroLayoutTop from "./HeroLayoutTop";
+"use client"
+
 import HeroLayoutCards from "./HeroLayoutCards";
+import HeroLayoutTop from "./HeroLayoutTop";
 
-import { AppHeroProps } from "@/lib/definitions";
+import { useFetchHomePage } from "@/features/hooks/landingPage/useFetchHomepage";
+import { LandingpageContext } from "@/lib/context/LandingPageContext";
 
-export default function AppHero({
-  appHeroProps,
-  heroLayoutCardData,
-}: AppHeroProps) {
+export default function AppHero() {
+
+  const { pageData } = useFetchHomePage();
+  
   return (
+    <LandingpageContext.Provider value={{ pageData }}>
     <section className="relative overflow-hidden py-6 mt-[96px]">
       {/* Heading & Quote Form */}
-      <HeroLayoutTop
-        badgeText={appHeroProps.badgeText}
-        badgeType={appHeroProps.badgeType}
-        headingPrimary={appHeroProps.headingOne}
-        emphasis={appHeroProps.emphasis}
-        headingSecondary={appHeroProps.headingTwo}
-        description={appHeroProps.description}
-        btnPrimary={appHeroProps.btnPrimary}
-        btnSecondary={appHeroProps.btnSecondary}
-        quoteHeading={appHeroProps.quoteHeading}
-        quoteParagraph={appHeroProps.quoteParagraph}
-        pickupZip={appHeroProps.pickupZip}
-        deliveryZip={appHeroProps.deliveryZip}
-        transportType={appHeroProps.transportType}
-        submitBtn={appHeroProps.submitBtn}
-        securityNote={appHeroProps.securityNote}
-      />
+      <HeroLayoutTop />
       {/* Company Service Info Cards */}
-      <HeroLayoutCards heroLayoutCardData={heroLayoutCardData} />
+      <HeroLayoutCards />
     </section>
+    </LandingpageContext.Provider>
   );
 }
