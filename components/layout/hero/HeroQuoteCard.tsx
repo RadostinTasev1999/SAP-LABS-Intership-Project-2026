@@ -1,20 +1,20 @@
 "use client";
 
-import {StepKeys, StepValues} from '@/lib/definitions'
 import { QuoteProvider } from "@/components/providers/QuoteProvider";
+import { StepKeys, StepValues } from '@/lib/definitions';
 import React from "react";
 
 import StepperComponent from '@/components/shared/stepper/Stepper';
+import { QuoteStateAction } from "@/lib/definitions";
 import QuoteContactForm from "../../forms/contactForm/ContactForm";
 import QuoteDestinationForm from "../../forms/destinationForm/QuoteDestinationForm";
 import QuoteVehicleForm from "../../forms/vehicleForm/QuoteVehicleForm";
 import HeroQuoteHeading from "./HeroQuoteHeading";
 import HeroQuoteParagraph from "./HeroQuoteParagraph";
-import { HeroQuoteCardProps, QuoteStateAction } from "@/lib/definitions";
 
 import { useQuoteState } from "@/features/hooks/quoteCalculator/useQuoteState";
 import { useStepperState } from "@/features/hooks/quoteCalculator/useStepperState";
-
+ import { useLandingpageContext } from "@/lib/context/LandingPageContext";
 
 
 const steps = [
@@ -29,29 +29,25 @@ const steps = [
   },
 ];
 
-
-
-
-export default function HeroQuoteCard({
-  quoteHeading,
-  quoteParagraph,
-  pickupZip,
-  deliveryZip,
-  transportType,
-  submitBtn,
-  renderOffer
-}: HeroQuoteCardProps) {
-
+export default function HeroQuoteCard() {
 
   const { quoteState, dispatchQuoteState } = useQuoteState();
   /*
     {
-    showDestinationForm: boolean;
-    showVehicleForm: boolean;
-    showContactForm: boolean;
+    showDestinationForm: true,
+    showVehicleForm: false,
+    showContactForm: false,
 }
   */
-  const { activeStep, setActiveStep} = useStepperState();
+  const { activeStep, setActiveStep} = useStepperState(); // 1
+  
+  const landingPageContext = useLandingpageContext();
+
+  if (!landingPageContext?.pageData) {
+    return;
+  }
+
+  const { heroData } = landingPageContext.pageData
 
 
 const stepper_indicator: Record<StepKeys,StepValues> = {
@@ -170,15 +166,15 @@ const stepper_indicator: Record<StepKeys,StepValues> = {
       <div className="w-full p-6 sm:p-9">
         {quoteState.showDestinationForm && (
           <React.Fragment>
-            <HeroQuoteHeading quoteHeading={quoteHeading} />
+            <HeroQuoteHeading quoteHeading={heroData.quoteHeading} /> 
 
-            <HeroQuoteParagraph quoteParagraph={quoteParagraph} />
+            <HeroQuoteParagraph quoteParagraph={heroData.quoteParagraph} />
 
             <QuoteDestinationForm
-              pickupZip={pickupZip}
-              deliveryZip={deliveryZip}
-              transportType={transportType}
-              submitBtn={submitBtn}
+              pickupZip={heroData.pickupZip}
+              deliveryZip={heroData.deliveryZip}
+              transportType={heroData.transportType}
+              submitBtn={heroData.submitBtn}
               handleActiveStep={handleActiveStep}
               hideQuoteForm={hideQuoteForm}
               showQuoteForm={showQuoteForm}
@@ -195,8 +191,6 @@ const stepper_indicator: Record<StepKeys,StepValues> = {
         {quoteState.showContactForm && (
           <QuoteContactForm
             handleActiveStep={handleActiveStep}
-            renderOffer={renderOffer}
-
           />
         )}
 
