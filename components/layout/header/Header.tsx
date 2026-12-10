@@ -1,16 +1,15 @@
 "use client";
 
-import { motion, useScroll, useMotionValueEvent } from "motion/react";
-import { useState, useEffect } from "react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { useState } from "react";
 
 import { AppHeaderProps } from "@/lib/definitions";
 
-import HeaderLogo from "./HeaderLogo";
-import DesktopNav from "./DesktopNav";
-import DesktopCta from "./DesktopCta";
-import MobileHamburger from "./MobileHamburger";
-import MobileLogo from "./MobileLogo";
 import { usePathname } from "next/navigation";
+import DesktopCta from "./DesktopCta";
+import DesktopNav from "./DesktopNav";
+import HeaderLogo from "./HeaderLogo";
+import MobileHamburger from "./MobileHamburger";
 
 export default function AppHeader({ onMobileOpen }: AppHeaderProps) {
   const pathname = usePathname();
@@ -29,10 +28,6 @@ export default function AppHeader({ onMobileOpen }: AppHeaderProps) {
       setHidden(false);
     }
   });
-
-  useEffect(() => {
-    console.log("Pathname is:", pathname);
-  }, []);
 
   return (
     <motion.header
@@ -63,8 +58,6 @@ export default function AppHeader({ onMobileOpen }: AppHeaderProps) {
 
               {/* Mobile view */}
               <MobileHamburger onMobileOpen={onMobileOpen} />
-
-              <MobileLogo />
             </>
           )}
 
