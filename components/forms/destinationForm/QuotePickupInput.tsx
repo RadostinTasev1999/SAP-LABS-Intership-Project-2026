@@ -1,27 +1,24 @@
 "use client";
 
 import { QuotePickupInputProps } from "@/lib/definitions";
-
-import { useEffect } from "react";
+import { useFetchPickupList } from "@/features/hooks/quoteCalculator/destinationForm/useFetchPickupList";
 
 export default function QuotePickupInput({
   pickupZip,
   origin,
   handleOriginChange,
-  fetchData,
+  updateOriginState,
   originResult,
   handleSelectOrigin,
   showResult,
   hideResult,
   destinationErrors,
 }: QuotePickupInputProps) {
-  useEffect(() => {
-    if (!showResult) {
-      return;
-    }
 
-    fetchData(pickupZip.name);
-  }, [origin]);
+
+  useFetchPickupList(showResult, origin, updateOriginState)
+
+
 
   return (
     <div className="relative">
