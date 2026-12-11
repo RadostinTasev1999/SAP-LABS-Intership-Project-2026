@@ -14,8 +14,6 @@ import { useSubmitQuote } from "@/features/hooks/quoteCalculator/useSubmitQuote"
 import { QuoteContactFormProp } from "@/lib/definitions";
 import { ChangeEvent, useState } from "react";
 
-const API_URL = "http://localhost:3000/priorityList";
-
 
 export default function QuoteContactForm({
   handleActiveStep
@@ -23,7 +21,7 @@ export default function QuoteContactForm({
   
   const [email, setEmail] = useState("");
   const [priority, setPriority] = useState("As soon as possible");
-  const { priorityList } = useFetchPriorityList(API_URL);
+  const { priorityList } = useFetchPriorityList();
   const [phone, setPhone] = useState("");
 
   const {
