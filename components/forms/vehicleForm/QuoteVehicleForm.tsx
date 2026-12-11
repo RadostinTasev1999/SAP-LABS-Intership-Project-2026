@@ -1,6 +1,7 @@
 "use client";
 
 import { stepperSteps } from "@/lib/placeholderdata";
+import { vehicleSelectProps } from "@/features/shared/utils/utils";
 import { QuoteDataAction } from "@/lib/definitions";
 
 import ArrowRight from "@/components/shared/icons/ArrowRight";
@@ -17,6 +18,8 @@ import { ChangeEvent, useState } from "react";
 import { useFetchMakes } from "@/features/hooks/quoteCalculator/useFetchMakes";
 import { useFetchModels } from "@/features/hooks/quoteCalculator/useFetchModels";
 import { useFetchYears } from "@/features/hooks/quoteCalculator/useFetchYears";
+
+const { yearsProps, makeProps, modelProps } = vehicleSelectProps
 
 
 export default function QuoteVehicleForm({
@@ -37,7 +40,7 @@ export default function QuoteVehicleForm({
   const [selectedModel, setSelectedModel] = useState<string | null>(null);
   
   // vehicle years
-  const years = useFetchYears();
+  const { years } = useFetchYears();
 // vehicle makes
   const makes = useFetchMakes();
 
@@ -182,32 +185,31 @@ export default function QuoteVehicleForm({
 
         <VehicleSelectInput
           years={years}
-          label="Year"
-          id="years"
-          name="selectedYear"
-          defaultValue="Select Year"
+          label={yearsProps.label}
+          id={yearsProps.id}
+          name={yearsProps.name}
+          defaultValue={yearsProps.defaultValue}
           handleSelectChange={handleSelectChange}
         />
 
         {/* Col 2 Make */}
         <VehicleSelectInput
           makes={makes}
-          label="Make"
-          id="make"
-          name="selectedMake"
-          defaultValue="Select Make"
+          label={makeProps.label}
+          id={makeProps.id}
+          name={makeProps.name}
+          defaultValue={makeProps.defaultValue}
           handleSelectChange={handleSelectChange}
         />
 
         {/* Col 3 Model */}
         <VehicleSelectInput
           models={models}
-          label="Model"
-          id="model"
-          name="selectedModel"
-          defaultValue="Select Model"
+          label={modelProps.label}
+          id={modelProps.id}
+          name={modelProps.name}
+          defaultValue={modelProps.defaultValue}
           handleSelectChange={handleSelectChange}
-          // handleSelectClick={handleSelectClick}
         />
 
         {/* button */}
