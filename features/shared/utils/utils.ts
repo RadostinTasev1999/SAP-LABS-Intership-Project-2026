@@ -57,3 +57,24 @@ export const getIcon = (icon: RecordKeysType): React.ReactNode => {
   return createElement(Icon)
 
 }
+
+export const vehicleSelectProps = {
+  yearsProps: {
+    label: 'Year',
+    id: 'years',
+    name: 'selectedYear',
+    defaultValue: 'Select Year'
+  },
+  makeProps: {
+    label: 'Make',
+    id: 'make',
+    name: 'selectedMake',
+    defaultValue: 'Select Make'
+  },
+  modelProps: {
+    label: 'Model',
+    id: 'model',
+    name: 'selectedModel',
+    defaultValue: 'Select Model'
+  }
+}
