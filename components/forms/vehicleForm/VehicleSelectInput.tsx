@@ -23,7 +23,7 @@ export default function VehicleSelectInput({
         className="mb-1.5 block text-[13px] font-semibold text-slate-800"
       >
         {label} <span className="text-[#BF211E]">*</span>
-      </label>
+      </label>          
       <select
         name={name}
         defaultValue={defaultValue}
@@ -33,8 +33,7 @@ export default function VehicleSelectInput({
         {/* Years option list */}
         {label === "Year" && <option value="Select Year">Select Year</option>}
         {label === "Year" &&
-          years.data.length !== 0 &&
-          years.data.map((year, index) => <option key={index}>{year}</option>)}
+          years.map((el, index) => <option key={index + 1}>{el.year}</option>)}
         {/* Make Option list */}
 
         {label === "Make" && <option value="Select Make">Select Make</option>}
@@ -70,11 +69,3 @@ export default function VehicleSelectInput({
     </div>
   );
 }
-
-/*
-  {
-        data: [],
-        loading: true,
-        errors: { message: '' }
-    }
-*/
