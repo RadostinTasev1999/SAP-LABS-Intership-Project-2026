@@ -1,24 +1,21 @@
+'use client'
+
 import { QuoteDeliveryInputProps } from "@/lib/definitions";
-import { li } from "motion/react-client";
-import { useEffect } from "react";
+import {useFetchDeliveryList} from '@/features/hooks/quoteCalculator/destinationForm/useFetchDeliveryList'
 
 export default function QuoteDeliveryInput({
   deliveryZip,
   delivery,
   handleDeliveryChange,
   deliveryResult,
-  fetchData,
   deliverySearch,
   handleSelectDelivery,
   destinationErrors,
+  updateDeliveryState
 }: QuoteDeliveryInputProps) {
-  useEffect(() => {
-    if (!deliverySearch) {
-      return;
-    }
 
-    fetchData(deliveryZip.name);
-  }, [delivery]);
+    useFetchDeliveryList(deliverySearch, delivery, updateDeliveryState)
+
 
   return (
     <div className="relative">
