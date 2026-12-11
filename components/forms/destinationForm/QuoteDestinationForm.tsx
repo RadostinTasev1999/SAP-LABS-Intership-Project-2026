@@ -1,11 +1,12 @@
 "use client";
 
-import { stepperSteps } from "@/lib/placeholderdata";
 import { QuoteContext } from "@/components/providers/QuoteProvider";
 import { DestinationAction, ErrorState, QuoteDataAction } from "@/lib/definitions";
-import { useContext, useEffect } from "react";
+import { stepperSteps } from "@/lib/placeholderdata";
+import { useContext } from "react";
 import QuoteDeliveryInput from "./QuoteDeliveryInput";
 import QuotePickupInput from "./QuotePickupInput";
+import { DestinationRecordState } from '@/lib/definitions'
 
 import { IconButton } from "@mui/material";
 import { styled } from "@mui/material/styles";
@@ -38,7 +39,6 @@ const LightTooltip = styled(({ className, ...props }: TooltipProps) => (
   },
 }));
 
-const API_URL = "http://localhost:3000/zips";
 
 const initialErrors = {
   originError: "",
@@ -92,7 +92,26 @@ const errorReducer = (state: ErrorState, action: DestinationAction) => {
 
 const locationRegExp = /^[A-Za-z0-9]+(?:[ .'-][A-Za-z0-9]+)*, [A-Z]{2} \d{5}$/;
 
+type OriginResultState = {
+  id: string,
+  city: string,
+  state: string,
+  zip: string
+}[]
 
+type OriginRecord = {
+  id: string,
+  city: string,
+  state: string,
+  zip: string
+}
+
+export type DestinationResultState = {
+  id: number,
+  city: string,
+  state: string,
+  zip: string
+}[]
 
 export default function QuoteDestinationForm({
   pickupZip,
@@ -105,12 +124,11 @@ export default function QuoteDestinationForm({
 }: QuoteDestinationProps) {
 
   const { dispatchQuoteDataState, quoteDataState } = useContext(QuoteContext);
- 
 
   const [origin, setOrigin] = useState("");
   const [delivery, setDelivery] = useState("");
-  const [originResult, setOriginResult] = useState([]);
-  const [deliveryResult, setDeliveryResult] = useState([]);
+  const [originResult, setOriginResult] = useState<OriginResultState>([]);
+  const [deliveryResult, setDeliveryResult] = useState<DestinationResultState>([]);
   const [showResult, setShowResult] = useState(false);
 
   const [deliverySearch, setDeliverySearch] = useState(false);
@@ -121,6 +139,16 @@ export default function QuoteDestinationForm({
     errorReducer,
     initialErrors,
   );
+
+  const updateOriginState = (newState: OriginResultState) => {
+
+    setOriginResult(newState)
+  }
+
+  const updateDeliveryState = (newState:DestinationResultState) => {
+
+    setDeliveryResult(newState)
+  }
 
   const validateDestinationInputs = (
     origin: string,
@@ -212,44 +240,7 @@ export default function QuoteDestinationForm({
 
   
 
-  const fetchData = (searchTerm: string) => {
-    switch (searchTerm) {
-      case "origin":
-        fetchLocation(origin, searchTerm);
-        break;
-
-      case "delivery":
-        fetchLocation(delivery, searchTerm);
-        break;
-
-      default:
-        break;
-    }
-  };
-
-  const fetchLocation = async (state: string, searchTerm: string) => {
-    const whereQuery = JSON.stringify({
-      or: [{ city: { contains: state } }, { zip: { contains: state } }],
-    });
-
-    const url = `${API_URL}?_where=${encodeURIComponent(whereQuery)}`;
-
-    // ?_where={"or":[{"city":${state}},{"zip":${state}}]}`
-    // "http://localhost:3000/zips?_where={"or":[{"city":${state}},{"zip":${state}}]}"
-
-    try {
-      const response = await fetch(url);
-      const result = await response.json();
-
-      if (searchTerm === "origin") {
-        setOriginResult(result);
-      } else if (searchTerm === "delivery") {
-        setDeliveryResult(result);
-      }
-    } catch (error) {}
-  };
-
-  const handleSelectOrigin = (data: SelectedLocation, field: string) => {
+  const handleSelectOrigin = (data: OriginRecord, field: string) => {
     console.log(`${data.city}, ${data.state} ${data.zip}`);
     // hide select list
     setShowResult(false);
@@ -298,7 +289,7 @@ export default function QuoteDestinationForm({
     setIsDisabled(false);
   };
 
-  const handleSelectDelivery = (data: SelectedLocation, field: string) => {
+  const handleSelectDelivery = (data: DestinationRecordState, field: string) => {
     // update delivery input state
     setDelivery(`${data.city}, ${data.state} ${data.zip}`);
     // hide delivery result list
@@ -316,18 +307,10 @@ export default function QuoteDestinationForm({
   };
 
   const handleRadioChange = (e: ChangeEvent<HTMLInputElement>) => {
-    console.log(
-      `Input ${e.target.name} with value ${e.target.value} has been clicked!`,
-    );
-    // setTransport(e.target.value);
+    
     setTransport(e.target.value);
   };
 
-  useEffect(() => {
-    
-    console.log('QuoteDataState is:', quoteDataState)
-    
-  }, [quoteDataState]);
 
   return (
     <div className="mt-6">
@@ -339,8 +322,8 @@ export default function QuoteDestinationForm({
           origin={origin}
           handleOriginChange={handleOriginChange}
           handleSelectOrigin={handleSelectOrigin}
-          fetchData={fetchData}
           originResult={originResult}
+          updateOriginState={updateOriginState}
           showResult={showResult}
           hideResult={hideResult}
           destinationErrors={destinationErrors}
@@ -352,10 +335,10 @@ export default function QuoteDestinationForm({
           delivery={delivery}
           handleDeliveryChange={handleDeliveryChange}
           deliveryResult={deliveryResult}
-          fetchData={fetchData}
           deliverySearch={deliverySearch}
           handleSelectDelivery={handleSelectDelivery}
           destinationErrors={destinationErrors}
+          updateDeliveryState={updateDeliveryState}
         />
       </div>
 
