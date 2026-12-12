@@ -7,13 +7,14 @@ export type PageDataType = {
     layoutCardData: HeroLayoutCardData
 }
 
-type ContextType = {
-    pageData: PageDataType | null
-}
 
-export const LandingpageContext = createContext<ContextType | null>(null);
+export const LandingpageContext = createContext<PageDataType | null>(null);
 
 export const useLandingpageContext = () => {
 
-    return useContext(LandingpageContext)
+    const context = useContext(LandingpageContext);
+    if (!context) {
+        throw new Error('Cannot read context outside of LandingpageContext.Provider')
+    }
+    return context
 }
