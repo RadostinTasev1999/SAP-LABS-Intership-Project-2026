@@ -1,15 +1,21 @@
+'use client'
+
 import AboutSectionHeader from "./AboutSectionHeader";
 import AboutValuesGrid from "./AboutValuesGrid";
-import { HeroAboutProps } from "@/lib/definitions";
+import { useAboutInfo } from "@/features/hooks/landingPage/useAboutInfo";
 
-export default function HeroAbout({ heroAboutData }: HeroAboutProps) {
+export default function HeroAbout() {
+
+  const { aboutData } = useAboutInfo();
+
+  
   return (
     <section className="mx-auto space-y-8 px-4 py-24 md:px-6 max-w-[1400px]">
       {/* Section Header */}
-      <AboutSectionHeader sectionHeader={heroAboutData.sectionHeader} />
+      <AboutSectionHeader sectionHeader={aboutData.sectionHeader} />
 
       {/* Values Grid */}
-      <AboutValuesGrid valueCards={heroAboutData.valueCards} />
+      <AboutValuesGrid valueCards={aboutData.valueCards} />
     </section>
   );
 }
