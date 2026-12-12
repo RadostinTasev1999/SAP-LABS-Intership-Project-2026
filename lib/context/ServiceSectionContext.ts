@@ -1,13 +1,10 @@
 'use client'
 
 import { createContext, useContext } from "react";
-import {ServiceInfoType} from '@/features/hooks/landingPage/useFetchServiceInfo'
+import { ServiceInfoType } from '@/features/hooks/landingPage/useFetchServiceInfo'
 
-type ServiceContextType = {
-    serviceInfo: ServiceInfoType
-}
 
-export const ServiceContext = createContext<ServiceContextType | null>(null);
+export const ServiceContext = createContext<ServiceInfoType | null>(null);
 
 export const useServiceContext = () => {
 
