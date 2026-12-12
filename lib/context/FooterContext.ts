@@ -3,7 +3,7 @@ import { FooterGridData } from "../definitions";
 import { FooterBottomData } from "../definitions";
 
 
-export type FooterResponseType = {
+export type FooterType = {
     footerGrid: FooterGridData,
     footerDetails: FooterBottomData,
 }
@@ -14,13 +14,15 @@ export type FooterResponseType = {
             }
 */
 
-type FooterContextType = {
-    footerData: FooterResponseType | null
-}
 
-export const FooterContext = createContext<FooterContextType | null>(null)
+export const FooterContext = createContext<FooterType | null>(null)
 
 export const useFooterContext = () => {
 
-    return useContext(FooterContext)
+    const context = useContext(FooterContext);
+    if (!context) {
+        throw new Error('FooterContext cannot be read outside of FooterContext.Provider')
+    }
+   
+    return context
 }
