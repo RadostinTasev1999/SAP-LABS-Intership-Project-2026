@@ -10,12 +10,10 @@ export default function HeroServiceInfo() {
   
   const { serviceInfo } = useFetchServiceInfo();
 
-  if (!serviceInfo) {
-    return;
-  }
+  const { serviceIntro, serviceDetails } = serviceInfo
 
   return (
-    <ServiceContext.Provider value={{ serviceInfo }}>
+    <ServiceContext.Provider value={{ serviceIntro, serviceDetails }}>
     <section id="hero-service-info" className="bg-white/90 py-12">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 md:grid-cols-2 lg:grid-cols-12">
         {/* Left column: Main content */}
