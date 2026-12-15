@@ -7,9 +7,7 @@ import HeroServiceDetail from "@/components/layout/hero/HeroServiceDetail";
 
 export default function HeroServiceRight() {
 
-  const { serviceInfo } = useServiceContext()
-
-  const { serviceDetails } = serviceInfo
+  const { serviceDetails } = useServiceContext()
 
   return (
     <div className="md:col-span-1 lg:col-span-6">
