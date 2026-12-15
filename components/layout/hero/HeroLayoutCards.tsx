@@ -11,13 +11,8 @@ import { RecordValueType } from "@/lib/definitions";
 import { useLandingpageContext } from "@/lib/context/LandingPageContext";
 
 export default function HeroLayoutCards() {
-  const landingPageContext = useLandingpageContext();
+  const { layoutCardData } = useLandingpageContext();
 
-  if (!landingPageContext?.pageData) {
-    return;
-  }
-
-  const { layoutCardData } = landingPageContext.pageData;
 
   const getIcon = (icon: RecordKeyType) => {
     // CheckBadge
