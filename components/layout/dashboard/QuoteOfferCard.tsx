@@ -12,9 +12,7 @@ export default function QuoteOfferCard({
   confirmQuote
 }: QuoteCardData) {
 
-  const pickupLocation = recordData?.destinationForm.pickupLocation;
-  const deliveryLocation = recordData?.destinationForm.deliveryLocation
-
+  const { pickupLocation, deliveryLocation, miles, price } = recordData
 
   useCalculateOffer(updateRecordOffer, pickupLocation, deliveryLocation)
 
@@ -30,17 +28,17 @@ export default function QuoteOfferCard({
       {/* Route information */}
       <div className="flex flex-wrap items-center gap-3 rounded-lg px-5 py-4 text-[13px] sm:px-4 sm:py-3.5">
         <span className="font-semibold">
-          📍{recordData?.destinationForm.pickupLocation}
+          📍{pickupLocation}
         </span>
 
         <span className="text-xl font-bold">→</span>
 
         <span className="font-semibold">
-          📍{recordData?.destinationForm.deliveryLocation}
+          📍{deliveryLocation}
         </span>
 
         <span className="inline-flex items-center gap-1 font-semibold text-xs">
-          <ApproximateEqualsIcon />{recordData?.miles} Miles
+          <ApproximateEqualsIcon />{miles} Miles
         </span>
       </div>
 
@@ -69,7 +67,7 @@ export default function QuoteOfferCard({
                   id="best-price"
                   className="text-3xl font-extrabold tracking-tight text-slate-900"
                 >
-                  <b className="mr-1 text-3xl font-semibold">$</b>{recordData?.price}
+                  <b className="mr-1 text-3xl font-semibold">$</b>{price}
                   
                 </div>
               </div>
