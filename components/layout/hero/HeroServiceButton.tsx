@@ -4,9 +4,8 @@ import { getIcon } from "@/features/shared/utils/utils";
 
 export default function HeroServiceButton() {
 
-  const { serviceInfo } = useServiceContext();
+  const { serviceIntro } = useServiceContext();
 
-  const { serviceIntro } = serviceInfo;
 
 
   return (
