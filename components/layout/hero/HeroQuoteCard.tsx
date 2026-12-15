@@ -41,20 +41,14 @@ export default function HeroQuoteCard() {
   */
   const { activeStep, setActiveStep} = useStepperState(); // 1
   
-  const landingPageContext = useLandingpageContext();
-
-  if (!landingPageContext?.pageData) {
-    return;
-  }
-
-  const { heroData } = landingPageContext.pageData
+  const { heroData } = useLandingpageContext();
 
 
-const stepper_indicator: Record<StepKeys,StepValues> = {
-    FIRST: 1,
-    SECOND: 2,
-    THIRD: 3
-  }
+const stepper_indicator: Record<StepKeys, StepValues> = {
+  FIRST: 1,
+  SECOND: 2,
+  THIRD: 3,
+};
 
   const updateActiveStep = (STEP: string) => {
 
