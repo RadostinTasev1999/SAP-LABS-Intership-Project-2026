@@ -2,16 +2,18 @@
 
 import HeroLayoutCards from "./HeroLayoutCards";
 import HeroLayoutTop from "./HeroLayoutTop";
+import { useHomepage } from "@/features/hooks/landingPage/useHomepage";
 
-import { useFetchHomePage } from "@/features/hooks/landingPage/useFetchHomepage";
 import { LandingpageContext } from "@/lib/context/LandingPageContext";
 
 export default function AppHero() {
 
-  const { pageData } = useFetchHomePage();
+  const { pageData } = useHomepage();
+
+  const { heroData, layoutCardData } = pageData
   
   return (
-    <LandingpageContext.Provider value={{ pageData }}>
+    <LandingpageContext.Provider value={{ heroData, layoutCardData }}>
     <section className="relative overflow-hidden py-6 mt-[96px]">
       {/* Heading & Quote Form */}
       <HeroLayoutTop />
