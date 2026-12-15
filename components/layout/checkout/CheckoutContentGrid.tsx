@@ -23,7 +23,7 @@ export default function CheckoutContent() {
   */
 
   return (
-    <React.Fragment>
+    <>
       {
         checkoutState.showThankYou
           ?
@@ -43,7 +43,7 @@ export default function CheckoutContent() {
             </aside>
           </div>
       }
-    </React.Fragment>
+    </>
   );
 }
 // 
