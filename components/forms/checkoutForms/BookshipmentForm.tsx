@@ -5,17 +5,23 @@ import LockIcon from "@/components/shared/icons/LockIcon";
 import MasterCardIcon from "@/components/shared/icons/MasterCardIcon";
 import PayPalIcon from "@/components/shared/icons/PayPalIcon";
 import VisaIcon from "@/components/shared/icons/VisaIcon";
-import { useBookOrder } from "@/features/hooks/orderCheckout/useBookOrder";
+import { useFetchPrice } from "@/features/hooks/orderCheckout/useFetchPrice";
+import { useValidateCardInfo } from "@/features/hooks/orderCheckout/useValidateCardInfo";
 import { CheckoutDataAction } from "@/lib/definitions";
 import Image from "next/image";
-import React, { ChangeEvent, useContext, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import React, { ChangeEvent, useContext, useState } from "react";
+import { useBookShipment } from "@/features/hooks/orderCheckout/useBookShipment";
+
+const defaultTab = "card_button"
 
 export default function BookshipmentForm() {
 
   const searchParams = useSearchParams();
-  const orderId = searchParams.get('quoteId');
+  const orderId = searchParams.get('quoteId'); // 24
 
+  const { transportPrice } = useFetchPrice(orderId!); // null
+  const { bookOrder } = useBookShipment()
   
   const {
     checkoutData,
@@ -26,9 +32,7 @@ export default function BookshipmentForm() {
     handleNextStep
   } = useContext(CheckoutContext);
 
-  const { setIsBooked } = useBookOrder(checkoutData, orderId!, updateCheckoutState, handleNextStep)
-
-  const [selectedTab, setSelectedTab] = useState("card_button");
+  const [selectedTab, setSelectedTab] = useState(defaultTab);
   const pickupAddress = checkoutData.vehiclePickupForm.streetAddress;
   const deliveryAddress = checkoutData.vehicleDeliveryForm.streetAddress;
   const otherAddress = "other";
@@ -40,6 +44,15 @@ export default function BookshipmentForm() {
   const [cardHolder, setCardHolder] = useState("");
   const [expDate, setExpDate] = useState("");
   const [cvv, setCvv] = useState("");
+
+const {
+        isDisabled,
+        setIsDisabled,
+        inputErrors,
+        setInputErrors,
+        validateCheckoutData
+    } = useValidateCardInfo();
+
 
   const [billingAddressData, setBillingAddressData] = useState({
     street: "",
@@ -92,24 +105,40 @@ export default function BookshipmentForm() {
   const handleInputChange = (
     e: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLSelectElement>,
   ) => {
-    const field = e.target.name;
+    const field = e.target.name; // cardHolderName
     const value = e.target.value;
-    console.log("Field is:", field);
+    
 
     switch (field) {
       case "cardNumber":
 
       const digits = value.replace(/\D/g,"").slice(0,19)
       const formattedNumber = digits.match(/.{1,4}/g)?.join(" ") || "";
-      
+      // update state
       setCardNumber(formattedNumber)
-
+      // clear input errors
+      setInputErrors((state) => (
+        {
+          ...state,
+          cardNumberError: ""
+        }
+      ))
+      // enable submit button
+      setIsDisabled(false)
         break;
 
       case "cardHolderName":
         // update input state
         setCardHolder(e.target.value);
-
+        // clear input errors
+        setInputErrors((state) => (
+          {
+            ...state,
+            cardHolderError: ""
+          }
+        ))
+        // enable submit button
+        setIsDisabled(false)
         break;
 
       case "expDate":
@@ -123,13 +152,30 @@ export default function BookshipmentForm() {
         }
         // update input state
         setExpDate(inputValue);
+        // clear input errors
+        setInputErrors((state) => (
+          {
+            ...state,
+            expDateError: ""
+          }
+        ))
+        // enable submit button
+        setIsDisabled(false)
 
         break;
 
       case "cardCode":
         // update input state
         setCvv(e.target.value);
-
+        // clear input errors
+        setInputErrors((state) => (
+          {
+            ...state,
+            cvvError: ""
+          }
+        ));
+        // enable submit button
+        setIsDisabled(false)
         break;
 
       case "street":
@@ -178,7 +224,13 @@ export default function BookshipmentForm() {
 
   const processOrder = (e: MouseEvent<HTMLButtonElement>) => {
     // validate inputs
+    const validation = validateCheckoutData(cardNumber, cardHolder, expDate, cvv);
 
+    if (!validation) {
+      setIsDisabled(true);
+      return;
+    }
+    
     // Logic if validation passes
 
     const bookingData = {
@@ -195,14 +247,37 @@ export default function BookshipmentForm() {
       Object.assign(bookingData, { billingAddress: billingAddress });
     }
 
-    // Update booking order state
-    setIsBooked(true)
     // Save input states in global state
     saveBookShipmentData({
       type: "SET_BOOKING_DATA",
       field: "bookShipmentForm",
       value: bookingData,
     });
+    
+    const orderCheckoutData = {
+      ...checkoutData,
+      bookShipmentForm: bookingData
+    }
+    
+
+    // Create new record in DB
+      bookOrder(orderCheckoutData, orderId!)
+      // Hide Bookshipment form
+      updateCheckoutState({
+        type: "HIDE_BOOKSHIPMENT",
+        field: "showBookshipment",
+        value: false,
+      });
+
+      // Update next step
+      handleNextStep()
+
+      // Show Thank You page
+      updateCheckoutState({
+        type: "SHOW_THANKYOU",
+        field: "showThankYou",
+        value: true,
+      });
   };
 
   const saveBookShipmentData = (action: CheckoutDataAction) => {
@@ -233,7 +308,6 @@ export default function BookshipmentForm() {
   const handleTabClick = (e: MouseEvent<HTMLButtonElement>) => {
     const field = e.target.name;
 
-    console.log("Field is:", field);
     switch (field) {
       case "card_button":
         // check if button is already selected
@@ -360,6 +434,11 @@ export default function BookshipmentForm() {
                     className="block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 pr-11"
                   />
                   <LockIcon className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  {
+                    inputErrors.cardNumberError && (
+                      <p className="text-xs text-red-600 font-semibold">{inputErrors.cardNumberError}</p>
+                    )
+                  }
                 </div>
               </div>
 
@@ -384,6 +463,11 @@ export default function BookshipmentForm() {
                     placeholder="e.g. John Smith"
                     className="block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 pr-11"
                   />
+                  {
+                    inputErrors.cardHolderError && (
+                      <p className="text-xs text-red-600 font-semibold">{inputErrors.cardHolderError}</p>
+                    )
+                  }
                 </div>
 
                 {/* Expiration date */}
@@ -407,6 +491,11 @@ export default function BookshipmentForm() {
                     placeholder="MM / YY"
                     className="block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 pr-11"
                   />
+                  {
+                    inputErrors.expDateError && (
+                      <p className="text-xs text-red-600 font-semibold">{inputErrors.expDateError}</p>
+                    )
+                  }
                 </div>
 
                 {/* Security Code */}
@@ -458,6 +547,11 @@ export default function BookshipmentForm() {
                     placeholder="CVV"
                     className="block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 pr-11"
                   />
+                  {
+                    inputErrors.cvvError && (
+                      <p className="text-xs text-red-600 font-semibold">{inputErrors.cvvError}</p>
+                    )
+                  }
                 </div>
               </div>
             </div>
@@ -698,8 +792,9 @@ export default function BookshipmentForm() {
           )}
           <button
             type="button"
-            className="mt-6 w-full rounded-md bg-green-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-600"
+            className={`mt-6 w-full rounded-md px-4 py-2.5 text-sm font-semibold text-white transition ${isDisabled ? 'bg-slate-300 hover:bg-slate-400' : 'bg-green-500 hover:bg-green-600'}`}
             onClick={processOrder}
+            disabled={isDisabled}
           >
             Book Shipment
           </button>
@@ -710,7 +805,7 @@ export default function BookshipmentForm() {
           <div className="mt-6 space-y-5">
             <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
               <p className="mt-1 text-sm leading-6 text-slate-600">
-                Your PayPal account will be charged $1129.
+                Your PayPal account will be charged ${transportPrice}.
               </p>
             </div>
             <button
