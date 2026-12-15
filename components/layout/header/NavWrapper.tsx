@@ -5,15 +5,14 @@ import { AnimatePresence } from "motion/react";
 
 import Header from "./Header";
 import MobileDrawer from "./MobileDrawer";
-
-import useFetchHeader from "@/features/hooks/homeHeader/useFetchHeader";
-
+import useHeader from "@/features/hooks/homeHeader/useHeader";
 import { useState } from "react";
 
 export default function NavWrapper() {
 
-  const { headerData } = useFetchHeader()
+  const { headerData } = useHeader()
 
+  const { desktopCta, desktopNav, mobileDrawer } = headerData
 
   const [showMenu, setShowMenu] = useState(false);
 
@@ -28,7 +27,7 @@ export default function NavWrapper() {
   };
 
   return (
-    <HeaderContext.Provider value={{headerData}}>
+    <HeaderContext.Provider value={{ desktopCta, desktopNav, mobileDrawer }}>
       <Header onMobileOpen={onMobileOpen} />
 
       <AnimatePresence initial={false}>
