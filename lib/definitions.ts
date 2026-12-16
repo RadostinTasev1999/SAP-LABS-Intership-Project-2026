@@ -1,6 +1,7 @@
 import { InitialPortalState } from "@/features/hooks/adminPortal/usePortalState";
 import React, { ChangeEvent, ReactNode } from "react";
 import { JSX } from "react/jsx-runtime";
+import {DestinationResultState} from '@/components/forms/destinationForm/QuoteDestinationForm'
 
 export type SvgProps = {
   className?: string;
@@ -32,7 +33,7 @@ export type MobileDrawerProps = {
 
 
 
-type DesktopCta = {
+export type DesktopCta = {
   url: string;
   text: string;
 };
@@ -44,11 +45,11 @@ export type AppHeaderData = {
 };
 
 
-type MobileDrawer = {
+export type MobileDrawer = {
   id: number;
-  heading: string;
-  icon: string;
-  list: DrawerList;
+  heading?: string;
+  icon?: string;
+  list?: DrawerList;
   url?: string;
   text?: string;
 }[];
@@ -59,7 +60,7 @@ type DrawerList = {
   text: string;
 }[];
 
-type DesktopNav = {
+export type DesktopNav = {
   id: number;
   url: string;
   text: string;
@@ -226,7 +227,6 @@ export type QuotePickupInputProps = {
   origin: string;
   handleOriginChange: (event: ChangeEvent<HTMLInputElement>) => void;
   handleSelectOrigin: (data: SelectedLocation, field: string) => void;
-  fetchData: (searchTerm: string) => void;
   originResult: DestinationResult;
   showResult: boolean;
   hideResult: (e?: React.MouseEvent<HTMLInputElement>, field?: string) => void;
@@ -343,7 +343,7 @@ export type FooterGridOneProps = {
 
 type FooterGridSocial = {
   id: number;
-  icon: React.FC;
+  icon: string;
 }[];
 
 export type FooterGridColProps = {
@@ -495,15 +495,22 @@ export type DropDownDoubleItemProp = {
   text: string;
 };
 
+export type DestinationRecordState = {
+  id: number,
+  city: string,
+  state: string,
+  zip: string
+}
+
 export type QuoteDeliveryInputProps = {
   deliveryZip: InputProps;
   delivery: string;
   handleDeliveryChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  deliveryResult: DestinationResult;
-  fetchData: (searchTerm: string) => void;
+  deliveryResult: DestinationResultState;
   deliverySearch: boolean;
-  handleSelectDelivery: (el: SelectedLocation, field: string) => void;
+  handleSelectDelivery: (el: DestinationRecordState, field: string) => void;
   destinationErrors: ErrorState;
+  updateDeliveryState: (newState: DestinationResultState) => void
 };
 
 
@@ -525,7 +532,7 @@ export type PriorityItemsProp = {
 };
 
 export type VehicleSelectInputProps = {
-  years: VehicleYears;
+  years: QuoteYears
   makes: VehicleMakes;
   models?: VehicleModels;
   label: string;
@@ -543,10 +550,14 @@ type VehicleModels = {
 };
 
 type VehicleYears = {
-  data: number[];
+  data: QuoteYears;
   loading: boolean;
   error: VehicleDataError;
 };
+
+export type QuoteYears = {
+  year: number
+}[]
 
 type VehicleMakes = {
   data: string[];
@@ -578,28 +589,20 @@ export type PhoneInputProps = {
   contactErrors: ContactErrorState;
 };
 
+export type PriorityListType = {
+  id: string,
+  value: string
+}[]
+
 export type PriorityInputProps = {
   id: string;
   label: string;
   name: string;
   handleInputChange: (event: ChangeEvent) => void;
-  priorityList: PriorityList;
+  priorityList: PriorityListType;
   priority: string;
 };
 
-type PriorityList = {
-  data: PriorityListData;
-  error: PriorityListError;
-};
-
-type PriorityListData = {
-  id: string;
-  value: string;
-}[];
-
-type PriorityListError = {
-  message: string;
-};
 
 export type ErrorState = {
   originError: string;
@@ -649,7 +652,7 @@ export type InitialCheckoutDataProp = {
   transportForm: TransportForm;
   vehiclePickupForm: VehiclePickupForm;
   vehicleDeliveryForm: VehicleDeliveryForm;
-  bookShipmentForm: BookShipmentForm;
+  bookShipmentForm?: BookShipmentForm;
 };
 
 type TransportForm = {
@@ -844,18 +847,26 @@ export type StepKeys = typeof FIRST | typeof SECOND | typeof THIRD
 export type StepValues = number
 
 export type QuoteCardData = {
-  recordData: QuoteRecordData | null,
+  recordData: QuoteRecordData,
   updateRecordOffer?: (price: number, miles: string) => void
   updateRecordData: (props:{field: string, inputValue: string}) => void,
   confirmQuote: (e: MouseEvent<HTMLButtonElement>) => void
 }
 
+
 export type QuoteRecordData = {
-  destinationForm: DestinationForm,
-  vehicleDetails: VehicleDetails
-  contactDetails: ContactDetails
-  price?: number | null,
-  miles?: string,
+  pickupLocation: string,
+  deliveryLocation: string,
+  transportType: string,
+  year: number | null,
+  make: string,
+  model: string,
+  email: string,
+  pickupDate: string,
+  phone: string,
+  price: number | null,
+  miles: string,
+  condition: string
   id: string
 }
 
