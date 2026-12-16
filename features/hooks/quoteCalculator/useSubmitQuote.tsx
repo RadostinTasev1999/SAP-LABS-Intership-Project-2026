@@ -158,7 +158,7 @@ export const useSubmitQuote = (
     dispatchErrors(action);
   };
 
-  const contactComplete = async(e: MouseEvent<HTMLButtonElement>) => {
+  const contactComplete = async() => {
     // Validate input data
     const validInputs = validateContactInputs(email, phone);
 
@@ -171,15 +171,16 @@ export const useSubmitQuote = (
     setLoading(true);
     // explicitly save contact details data
     const contactDetails = {
-      email: email,
-      pickupDate: priority,
-      phone: phone,
+      email: email, // radostin@gmail.com
+      pickupDate: priority, // Within 30 days
+      phone: phone, // (555) 321-2232
     }
 
     const quoteToSubmit = {
       ...quoteDataState,
       contactDetails: contactDetails
     }
+
 
     // Update global state
     saveContactData({
@@ -191,13 +192,13 @@ export const useSubmitQuote = (
 
     try {
       // POST quoteToSubmit to db.json
-      const apiUrl = process.env.NEXT_PUBLIC_QUOTE_URL
+      const API_URL = process.env.NEXT_PUBLIC_QUOTE_SUBMIT
 
-      if (!apiUrl) {
+      if (!API_URL) {
         throw new Error('Could not retrieve API_URL');
       }
 
-      const response = await fetch(apiUrl,{
+      const response = await fetch(API_URL,{
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -215,10 +216,10 @@ export const useSubmitQuote = (
 
       // update active step
       handleActiveStep(stepperSteps.FOURTH);
-
-      const quoteId = encodeURIComponent(savedQuote.id)
       
-      router.push(`/dashboard?quoteId=${quoteId}`)
+      const quote_id = encodeURIComponent(savedQuote.id)
+      
+       router.push(`/dashboard?quoteId=${quote_id}`)
 
     } catch (error) {
       setContactErrors({
