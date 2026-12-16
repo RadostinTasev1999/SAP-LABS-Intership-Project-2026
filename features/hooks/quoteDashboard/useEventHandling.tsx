@@ -20,21 +20,16 @@ export const useEventHandling = (
     // event handler for onChange events
     const handleRadioChange = (e: ChangeEvent<HTMLInputElement>) => {
 
-        const field = e.target.name;
-        const inputValue = e.target.value
+        const field = e.target.name; // trailer-open
+        const inputValue = e.target.value // open
 
-        
-            console.log('Updated input:', {
-                        field: field,
-                        inputValue: inputValue
-                    })
         switch (field) {
             case 'vehicle_condition_secondary':
             //    update record state
             updateRecordData(
                 {
-                    field: field,
-                    inputValue: inputValue
+                    field: field, // vehicle_condition_secondary
+                    inputValue: inputValue // non-running
                 }
             )
                 break;
@@ -43,8 +38,8 @@ export const useEventHandling = (
             //    update record state
             updateRecordData(
                 {
-                    field: field,
-                    inputValue: inputValue
+                    field: field, // vehicle_condition_primary
+                    inputValue: inputValue // running
                 }
             )
                 break;
@@ -53,8 +48,8 @@ export const useEventHandling = (
                 // update record state
                 updateRecordData(
                     {
-                        field: field,
-                        inputValue: inputValue
+                        field: field, // trailer-open
+                        inputValue: inputValue // open
                     }
                 )
                 break;
@@ -63,8 +58,8 @@ export const useEventHandling = (
                 // update recordState
                 updateRecordData(
                     {
-                        field: field,
-                        inputValue: inputValue
+                        field: field, // trailer-enclosed
+                        inputValue: inputValue // enclosed
                     }
                 )
                 break;
@@ -79,16 +74,16 @@ export const useEventHandling = (
     const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
 
         
-        const input_field = e.target.name;
-        const input_value = e.target.value
+        const input_field = e.target.name; // phone
+        const input_value = e.target.value // input value
 
         switch (input_field) {
             case 'email':
                 // update record state
                 updateRecordData(
                     { 
-                        field: input_field,
-                        inputValue: input_value 
+                        field: input_field, // email
+                        inputValue: input_value // value
                     }
                 )
                 // clear field errors
@@ -101,7 +96,7 @@ export const useEventHandling = (
                 // update record state
                 updateRecordData(
                     {
-                        field: input_field,
+                        field: input_field, // phone
                         inputValue: input_value
                     }
                 )
