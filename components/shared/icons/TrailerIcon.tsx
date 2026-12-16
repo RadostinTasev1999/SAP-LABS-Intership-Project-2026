@@ -1,4 +1,8 @@
-export default function TrailerIcon() {
+import { SvgProps } from '@/lib/definitions'
+
+export default function TrailerIcon({
+  className = ""
+}: SvgProps) {
   return (
     <svg
       width="24"
@@ -10,6 +14,7 @@ export default function TrailerIcon() {
       stroke-linecap="round"
       stroke-linejoin="round"
       xmlns="http://www.w3.org/2000/svg"
+      className={className}
     >
       <path d="M17.5 14h4" />
       <path d="M4 6h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1 -1.5 1.5h-12a1.5 1.5 0 0 1 -1.5 -1.5v-7a1.5 1.5 0 0 1 1.5 -1.5Z" />
