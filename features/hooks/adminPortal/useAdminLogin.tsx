@@ -84,43 +84,74 @@ export const useAdminLogin = () => {
         if (!loginSuccess) {
             return;
         }
-
+        // Authentication logic
         const postCredentials = async() => {
 
             try {
-                const API_URL = process.env.NEXT_PUBLIC_ADMIN_CREDENTIALS
+                const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL
+                // http://localhost:3030
 
-                if (!API_URL) {
-                    throw new Error('Error retrieveing db collection url')
+                if (!BASE_URL) {
+                    throw new Error('Error retrieveing BASE_URL from environment variable')
                 }
-
-                const response = await fetch(API_URL,{
+                const API_URL = `${BASE_URL}/auth/login`
+                // http://localhost:3030/auth/login
+                const response = await fetch(API_URL, {
                     method: 'POST',
-                    headers: {'Content-Type':'application/json'},
+                    headers: { 'Content-Type':'application/json' },
                     body: JSON.stringify(credentials)
-                });
+                })
 
-                if (!response.ok) {
-                   throw new Error(`Error creating record in ${API_URL}`) 
+                if (response.ok) {
+                    // TODO
+                    
                 }
-                // reset input field state
-                setCredentials(
+                /*
                     {
-                        email: '',
-                        password: ''
+                        "email": "radostin@gmail.com",
+                        "password": "Radostin123123123"
                     }
-                )
-
-                const result = await response.json();
-                const record_id = result.id;
-                // route to /console
-                router.push(`/console?sessionId=${record_id}`);
-
+                */ 
 
 
             } catch (error) {
-                throw new Error(`Error posting admin credentials ${error}`)
+                
             }
+
+            // try {
+            //     const API_URL = process.env.NEXT_PUBLIC_ADMIN_CREDENTIALS
+
+            //     if (!API_URL) {
+            //         throw new Error('Error retrieveing db collection url')
+            //     }
+
+            //     const response = await fetch(API_URL,{
+            //         method: 'POST',
+            //         headers: {'Content-Type':'application/json'},
+            //         body: JSON.stringify(credentials)
+            //     });
+
+            //     if (!response.ok) {
+            //        throw new Error(`Error creating record in ${API_URL}`) 
+            //     }
+            //     // reset input field state
+            //     setCredentials(
+            //         {
+            //             email: '',
+            //             password: ''
+            //         }
+            //     )
+
+            //     const result = await response.json();
+            //     const record_id = result.id;
+            //     // route to /console
+            //     router.push(`/console?sessionId=${record_id}`);
+
+
+
+            // } catch (error) {
+            //     throw new Error(`Error posting admin credentials ${error}`)
+            // }
         }
 
         postCredentials()
