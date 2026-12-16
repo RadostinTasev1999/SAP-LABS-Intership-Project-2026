@@ -198,20 +198,7 @@ const initialCheckoutData = {
     accompanyingName: "",
     accompanyingPhone: "",
     showAccompanyingInputs: false,
-  },
-  bookShipmentForm: {
-    cardNumber: "",
-    fullNameCard: "",
-    expDate: "",
-    securityCode: "",
-    billingAddress: {
-      street: "",
-      apartment: "",
-      city: "",
-      state: "",
-      zipCode: "",
-    },
-  },
+  }
 };
 
 const initialDeliveryErrors = {
@@ -276,11 +263,19 @@ const vehiclePickupReducer = (
 // { type: 'SET_BOOKING_DATA', field: 'bookShipmentForm', value: bookingData}
 // { type: 'SET_DELIVERY_DATA', field: 'vehicleDeliveryForm', value: value}
 /*
-  {
+ {
       type: "SET_BOOKING_DATA",
       field: "bookShipmentForm",
       value: bookingData,
     }
+
+    {
+      cardNumber: cardNumber,
+      fullNameCard: cardHolder,
+      expDate: expDate,
+      securityCode: cvv,
+      billingAddress: "",
+    };
 */
 const checkoutDataReducer = (
   state: InitialCheckoutDataProp,
