@@ -19,15 +19,13 @@ import { useFetchMakes } from "@/features/hooks/quoteCalculator/useFetchMakes";
 import { useFetchModels } from "@/features/hooks/quoteCalculator/useFetchModels";
 import { useFetchYears } from "@/features/hooks/quoteCalculator/useFetchYears";
 
-const { yearsProps, makeProps, modelProps } = vehicleSelectProps
-
+const { yearsProps, makeProps, modelProps } = vehicleSelectProps;
 
 export default function QuoteVehicleForm({
   hideQuoteForm,
   showQuoteForm,
   handleActiveStep,
 }: QuoteVehicleProps) {
-
   const { handleVehicleErrors, dispatchQuoteDataState } =
     useContext(QuoteContext);
 
@@ -38,19 +36,24 @@ export default function QuoteVehicleForm({
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
   const [selectedMake, setSelectedMake] = useState<string | null>(null);
   const [selectedModel, setSelectedModel] = useState<string | null>(null);
-  
+
   // vehicle years
   const { years } = useFetchYears();
-// vehicle makes
+  // vehicle makes
   const makes = useFetchMakes();
+  /*
+    {
+    data: [],
+    loading: true,
+    error: { message: "" },
+  }
+  */
 
   // vehicle model
   const models = useFetchModels(selectedYear, selectedMake);
 
   const handleSelectChange = (e: ChangeEvent<HTMLSelectElement>) => {
-    
     const field = e.target.name;
-
 
     switch (field) {
       case "selectedYear":
@@ -126,7 +129,7 @@ export default function QuoteVehicleForm({
     return isValid;
   };
 
-  const vehicleComplete = (e: MouseEvent<HTMLButtonElement>) => {
+  const vehicleComplete = () => {
     // validate inputs
     const validation = inputValidation(
       selectedYear,
@@ -152,27 +155,24 @@ export default function QuoteVehicleForm({
     });
     // Hide Vehicle form
     hideQuoteForm({
-      type: 'HIDE_VEHICLE',
-      field: 'showVehicleForm',
-      value: false
-    })
-   
+      type: "HIDE_VEHICLE",
+      field: "showVehicleForm",
+      value: false,
+    });
+
     // Update stepper
     handleActiveStep(stepperSteps.THIRD);
     // Show Contact form
     showQuoteForm({
-      type: 'SHOW_CONTACT',
-      field: 'showContactForm',
-      value: true
-    })
-   
+      type: "SHOW_CONTACT",
+      field: "showContactForm",
+      value: true,
+    });
   };
 
   const saveVehicleData = (action: QuoteDataAction) => {
     dispatchQuoteDataState(action);
   };
-
-  
 
   return (
     <div className="mb-4 p-[18px]">

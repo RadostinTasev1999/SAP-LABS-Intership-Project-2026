@@ -12,7 +12,6 @@ export default function VehicleSelectInput({
   name,
   defaultValue,
   handleSelectChange,
-  handleSelectClick,
 }: VehicleSelectInputProps) {
   const { vehicleErrors } = useContext(QuoteContext);
 
@@ -23,7 +22,7 @@ export default function VehicleSelectInput({
         className="mb-1.5 block text-[13px] font-semibold text-slate-800"
       >
         {label} <span className="text-[#BF211E]">*</span>
-      </label>          
+      </label>
       <select
         name={name}
         defaultValue={defaultValue}
@@ -33,13 +32,14 @@ export default function VehicleSelectInput({
         {/* Years option list */}
         {label === "Year" && <option value="Select Year">Select Year</option>}
         {label === "Year" &&
-          years.map((el, index) => <option key={index + 1}>{el.year}</option>)}
+          years?.map((el, index) => <option key={index + 1}>{el.year}</option>)}
+
         {/* Make Option list */}
 
         {label === "Make" && <option value="Select Make">Select Make</option>}
         {label === "Make" &&
-          makes.data.length !== 0 &&
-          makes.data.map((make, index) => <option key={index}>{make}</option>)}
+          makes?.data.length !== 0 &&
+          makes?.data.map((make, index) => <option key={index}>{make}</option>)}
         {/* Model Option list */}
         {label === "Model" && (
           <option value="Select Model">Select Model</option>
