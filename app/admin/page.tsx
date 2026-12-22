@@ -1,8 +1,6 @@
 import { LoginForm } from "@/components/shared/shadcn/login-form";
 
 export default function Admin() {
-
-  
   return (
     // min-h-svh -> 100% of the small viewport height
     <div className="grid lg:grid-cols-2 min-h-svh bg-[url(/LoginBackgroundImage.jpg)] bg-cover bg-center">
