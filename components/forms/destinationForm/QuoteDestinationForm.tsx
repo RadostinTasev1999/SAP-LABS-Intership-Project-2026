@@ -1,5 +1,6 @@
 "use client";
 
+import { OriginResultState } from "@/lib/definitions";
 import { QuoteContext } from "@/components/providers/QuoteProvider";
 import {
   DestinationAction,
@@ -93,13 +94,6 @@ const errorReducer = (state: ErrorState, action: DestinationAction) => {
 
 const locationRegExp = /^[A-Za-z0-9]+(?:[ .'-][A-Za-z0-9]+)*, [A-Z]{2} \d{5}$/;
 
-type OriginResultState = {
-  id: string;
-  city: string;
-  state: string;
-  zip: string;
-}[];
-
 type OriginRecord = {
   id: string;
   city: string;
@@ -127,7 +121,9 @@ export default function QuoteDestinationForm({
 
   const [origin, setOrigin] = useState("");
   const [delivery, setDelivery] = useState("");
-  const [originResult, setOriginResult] = useState<OriginResultState>([]);
+  const [originResult, setOriginResult] = useState<OriginResultState | null>(
+    null,
+  );
   const [deliveryResult, setDeliveryResult] = useState<DestinationResultState>(
     [],
   );
@@ -275,7 +271,7 @@ export default function QuoteDestinationForm({
     setIsDisabled(false);
   };
 
-  const hideResult = (e: React.MouseEvent<HTMLInputElement>, field: string) => {
+  const hideResult = (field: string) => {
     if (field === "origin") {
       setShowResult(false);
     } else if (field === "delivery") {
