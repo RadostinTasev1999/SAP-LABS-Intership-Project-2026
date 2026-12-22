@@ -1,11 +1,10 @@
-'use client'
+"use client";
 
 import { useContext } from "react";
 import PortalContext from "@/lib/context/AdminContext";
 
 export default function OverviewMenu() {
-
-  const { updatePortalState } = useContext(PortalContext)
+  const { updatePortalState } = useContext(PortalContext);
 
   return (
     <section className="p-2">
@@ -38,9 +37,8 @@ export default function OverviewMenu() {
           type="button"
           name="dashboard_button"
           onClick={updatePortalState}
-          >
-            Dashboard
-
+        >
+          Dashboard
         </button>
       </div>
     </section>

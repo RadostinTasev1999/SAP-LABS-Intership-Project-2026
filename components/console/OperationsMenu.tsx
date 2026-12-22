@@ -1,13 +1,10 @@
-'use client'
+"use client";
 
-import Link from "next/link";
-import { useContext } from "react";
 import PortalContext from "@/lib/context/AdminContext";
+import { useContext } from "react";
 
 export default function OperationsMenu() {
-
-  const { updatePortalState } = useContext(PortalContext)
-
+  const { updatePortalState } = useContext(PortalContext);
 
   return (
     <section className="p-2">
@@ -37,11 +34,9 @@ export default function OperationsMenu() {
           type="button"
           name="shipments_button"
           onClick={updatePortalState}
-          >
-            Shipments
+        >
+          Shipments
         </button>
-          
-        
       </div>
       {/* Quotes */}
       <div className="w-full h-8 inline-flex font-normal gap-2 rounded-lg text-sm hover:bg-gray-200 px-2 py-1">
@@ -64,12 +59,8 @@ export default function OperationsMenu() {
             <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />
           </g>
         </svg>
-        <button
-          type="button"
-          name="quotes_button"
-          onClick={updatePortalState}
-          >
-            Quotes
+        <button type="button" name="quotes_button" onClick={updatePortalState}>
+          Quotes
         </button>
       </div>
     </section>

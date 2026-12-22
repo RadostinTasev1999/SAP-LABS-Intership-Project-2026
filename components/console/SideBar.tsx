@@ -3,16 +3,14 @@ import SideBarNav from "./SideBarNav";
 import SideBarFooter from "./SideBarFooter";
 
 export default function SideBar() {
-
-  return ( 
+  return (
     <aside className="h-screen flex w-64 flex-col border-r border-slate-400 bg-slate-50">
       {/* Header */}
       <SideBarHeader />
 
       {/* Scrollable content */}
 
-      <SideBarNav 
-        />
+      <SideBarNav />
 
       {/* Footer */}
       <SideBarFooter />
