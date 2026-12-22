@@ -14,11 +14,9 @@ import { useSubmitQuote } from "@/features/hooks/quoteCalculator/useSubmitQuote"
 import { QuoteContactFormProp } from "@/lib/definitions";
 import { ChangeEvent, useState } from "react";
 
-
 export default function QuoteContactForm({
-  handleActiveStep
+  handleActiveStep,
 }: QuoteContactFormProp) {
-  
   const [email, setEmail] = useState("");
   const [priority, setPriority] = useState("As soon as possible");
   const { priorityList } = useFetchPriorityList();
@@ -30,7 +28,7 @@ export default function QuoteContactForm({
     setIsDisabled,
     clearInputErrors,
     contactErrors,
-    loading
+    loading,
   } = useSubmitQuote(email, phone, priority, handleActiveStep);
 
   const handleInputChange = (
@@ -100,7 +98,6 @@ export default function QuoteContactForm({
         break;
     }
   };
-
 
   return (
     <div className="mb-4 p-[18px]">

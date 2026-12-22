@@ -25,10 +25,10 @@ export default function PriorityInput({
         onChange={handleInputChange}
       >
         {priorityList.map((el) => (
-            // <PriorityItems key={el.id} value={el.value} />
-            // <p key={el.id}>{el.value}</p>
-            <PriorityItems key={el.id} value={el.value} />
-          ))}
+          // <PriorityItems key={el.id} value={el.value} />
+          // <p key={el.id}>{el.value}</p>
+          <PriorityItems key={el.id} value={el.value} />
+        ))}
       </select>
     </div>
   );
