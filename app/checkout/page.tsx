@@ -1,9 +1,6 @@
+import CheckoutPage from "@/components/layout/checkout/CheckoutPage";
 import AppHeader from "@/components/layout/header/Header";
 import AppFooter from "@/components/layout/footer/Footer";
-import CheckoutPage from "@/components/layout/checkout/CheckoutPage";
-
-import { footerGridData } from "@/lib/placeholderdata";
-import { footerBottomData } from "@/lib/placeholderdata";
 
 export default function BookingPage() {
   return (
@@ -13,10 +10,9 @@ export default function BookingPage() {
       {/* Checkout Page */}
       <CheckoutPage />
 
-      <AppFooter
-        footerGridData={footerGridData}
-        footerBottomData={footerBottomData}
-      />
+      <div className="pt-10 bg-gray-50">
+        <AppFooter />
+      </div>
     </>
   );
 }
