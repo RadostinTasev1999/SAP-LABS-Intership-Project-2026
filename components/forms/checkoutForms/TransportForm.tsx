@@ -1,13 +1,9 @@
 "use client";
 
+import { useCheckoutContext } from "@/components/providers/CheckoutProvider";
 import ArrowRight from "@/components/shared/icons/ArrowRight";
-import { ChangeEvent, useState } from "react";
-import { useContext } from "react";
-import { CheckoutContext } from "@/components/providers/CheckoutProvider";
-import { useEffect } from "react";
 import { CheckoutReducerAction } from "@/lib/definitions";
-
-const API_URL = "http://localhost:3000/transportData";
+import { ChangeEvent, useEffect, useState } from "react";
 
 const companyNameRegex = /^[A-Za-z0-9](?:[A-Za-z0-9 &.,'()/-]*[A-Za-z0-9)])?$/;
 const fullNameRegex = /^[A-Za-z]+(?:[ '-][A-Za-z]+)+$/;
@@ -22,7 +18,7 @@ export default function TransportForm() {
     pickupError,
     dispatchCheckoutData,
     checkoutData,
-  } = useContext(CheckoutContext);
+  } = useCheckoutContext();
 
   // inputs state variables
   const [radioState, setRadioState] = useState("individual");
@@ -123,12 +119,11 @@ export default function TransportForm() {
     return isValid;
   };
 
-  const onRadioClick = (e: MouseEvent<HTMLInputElement>) => {
-    console.log(`Radio button ${e.target.value} has been clicked!`);
-    setRadioState(e.target.value);
+  const onRadioClick = (e: React.MouseEvent<HTMLInputElement>) => {
+    setRadioState(e.currentTarget.value);
   };
 
-  const handleTransportSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const handleTransportSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Validate inputs:
     const validation = validateTransportInfo(company, name, email, phone);

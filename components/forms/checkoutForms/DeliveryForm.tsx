@@ -1,9 +1,10 @@
-import React from "react";
-import { ChangeEvent, useContext, useState, useEffect } from "react";
-import { CheckoutContext } from "@/components/providers/CheckoutProvider";
+import { useCheckoutContext } from "@/components/providers/CheckoutProvider";
 import ArrowRight from "@/components/shared/icons/ArrowRight";
-import { VehicleDeliveryErrorAction } from "@/lib/definitions";
-import { CheckoutReducerAction } from "@/lib/definitions";
+import {
+  CheckoutReducerAction,
+  VehicleDeliveryErrorAction,
+} from "@/lib/definitions";
+import React, { ChangeEvent, useEffect, useState } from "react";
 
 const street_address_regexp = /^\d+\s+[A-Za-z0-9\s.,#'-]+$/;
 const delivery_contact_regexp = /^[A-Za-z]+(?:[ '-][A-Za-z]+)+$/;
@@ -17,7 +18,7 @@ export default function DeliveryForm() {
     vehicleDeliveryError,
     dispatchCheckoutData,
     checkoutData,
-  } = useContext(CheckoutContext);
+  } = useCheckoutContext();
 
   const [streetAddress, setStreetAddress] = useState(
     checkoutData.vehicleDeliveryForm.streetAddress,
@@ -132,7 +133,7 @@ export default function DeliveryForm() {
     dispatchVehicleDeliveryError(action);
   };
 
-  const handleDeliverySubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const handleDeliverySubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // validate inputs
     const validation = inputValidation(
@@ -278,10 +279,8 @@ export default function DeliveryForm() {
     dispatchVehicleDeliveryError(action);
   };
 
-  const handleRadioClick = (e: MouseEvent<HTMLInputElement>) => {
-    const field = e.target.name;
-
-    console.log("Field is:", field);
+  const handleRadioClick = (e: React.MouseEvent<HTMLInputElement>) => {
+    const field = e.currentTarget.name;
 
     switch (field) {
       case "residential-address":

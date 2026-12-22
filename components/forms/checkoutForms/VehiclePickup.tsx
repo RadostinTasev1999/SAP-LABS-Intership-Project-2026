@@ -1,11 +1,13 @@
 "use client";
 
 import ArrowRight from "@/components/shared/icons/ArrowRight";
-import { ChangeEvent, useContext, useState, useEffect } from "react";
-import { CheckoutContext } from "@/components/providers/CheckoutProvider";
-import { VehiclePickupErrorAction } from "@/lib/definitions";
-import { CheckoutReducerAction } from "@/lib/definitions";
+import {
+  CheckoutReducerAction,
+  VehiclePickupErrorAction,
+} from "@/lib/definitions";
+import { ChangeEvent, useEffect, useState } from "react";
 // import { useEffect } from "react"
+import { useCheckoutContext } from "@/components/providers/CheckoutProvider";
 
 const street_address_regexp = /^\d+\s+[A-Za-z0-9\s.,#'-]+$/;
 const pickup_contact_regexp = /^[A-Za-z]+(?:[ '-][A-Za-z]+)+$/;
@@ -19,25 +21,24 @@ export default function VehiclePickup() {
     vehiclePickupError,
     dispatchCheckoutData,
     checkoutData,
-  } = useContext(CheckoutContext);
+  } = useCheckoutContext();
 
   const [street, setStreet] = useState("");
   const [addressDetails, setAddressDetails] = useState("");
   const [radioAddress, setRadioAddress] = useState("residential");
   const [radioContact, setRadioContact] = useState("contact_me");
   // radioAddress
-  const [firstAddress, setFirstAddress] = useState("residential");
-  const [secondAddress, setSecondAddress] = useState("business");
+  const [firstAddress] = useState("residential");
+  const [secondAddress] = useState("business");
   // radioContact
-  const [firstContact, setFirstContact] = useState("contact_me");
-  const [secondContact, setSecondContact] = useState("accompanying_person");
+  const [firstContact] = useState("contact_me");
+  const [secondContact] = useState("accompanying_person");
   //  conditional rendering
   const [showAccompanyingInput, setShowAccompanyingInput] = useState(false);
   // pickup contact state
   const [accompanyingName, setAccompanyingName] = useState("");
   const [accompanyingPhone, setAccompanyingPhone] = useState("");
   // dependency state
-  const [deliveryComplete, setDeliveryComplete] = useState(false);
   // stateful submit button
   const [isValid, setIsValid] = useState(true);
 
@@ -112,7 +113,7 @@ export default function VehiclePickup() {
     dispatchVehiclePickupError(action);
   };
 
-  const handlePickupSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const handlePickupSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     // Validate input data
@@ -190,8 +191,8 @@ export default function VehiclePickup() {
     });
   };
 
-  const handleAddressClick = (e: MouseEvent<HTMLInputElement>) => {
-    const inputValue = e.target.value;
+  const handleAddressClick = (e: React.MouseEvent<HTMLInputElement>) => {
+    const inputValue = e.currentTarget.value;
 
     if (radioAddress === inputValue) {
       return;
@@ -200,10 +201,10 @@ export default function VehiclePickup() {
     setRadioAddress(inputValue);
   };
 
-  const handleContactClick = (e: MouseEvent<HTMLInputElement>) => {
-    const field = e.target.name;
+  const handleContactClick = (e: React.MouseEvent<HTMLInputElement>) => {
+    const field = e.currentTarget.name;
     console.log("Field is:", field);
-    const value = e.target.value;
+    const value = e.currentTarget.value;
 
     if (radioContact === value) {
       return;
