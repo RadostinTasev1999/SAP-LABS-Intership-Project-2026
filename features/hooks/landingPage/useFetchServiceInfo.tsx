@@ -1,23 +1,18 @@
-'use client'
+"use client";
 
-import { HeroServiceDetails, HeroServiceIntro } from '@/lib/definitions'
-import { useState } from "react"
-import { heroService } from '@/lib/placeholderdata'
+import { HeroServiceDetails, HeroServiceIntro } from "@/lib/definitions";
+import { useState } from "react";
+import { heroService } from "@/lib/placeholderdata";
 
 export type ServiceInfoType = {
-    serviceIntro: HeroServiceIntro
-    serviceDetails: HeroServiceDetails
-}
+  serviceIntro: HeroServiceIntro;
+  serviceDetails: HeroServiceDetails;
+};
 
 export const useFetchServiceInfo = () => {
+  const [serviceInfo] = useState(heroService);
 
-    const [serviceInfo, setServiceInfo] = useState(heroService)
-
-    
-   
-
-    return {
-        serviceInfo
-    }
-
-}
+  return {
+    serviceInfo,
+  };
+};

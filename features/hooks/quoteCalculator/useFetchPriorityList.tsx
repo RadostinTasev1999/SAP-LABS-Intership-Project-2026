@@ -1,13 +1,10 @@
 import { useState } from "react";
-import { priorityListData } from '@/lib/placeholderdata'
-import { PriorityListType } from '@/lib/definitions'
-
+import { priorityListData } from "@/lib/placeholderdata";
+import { PriorityListType } from "@/lib/definitions";
 
 export const useFetchPriorityList = () => {
   // http://localhost:3000/priorityList
-  const [priorityList, setPriorityList] = useState<PriorityListType>(priorityListData);
-
-  
+  const [priorityList] = useState<PriorityListType>(priorityListData);
 
   return {
     priorityList,

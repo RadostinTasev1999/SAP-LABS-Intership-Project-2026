@@ -1,18 +1,13 @@
 import { useEffect, useState } from "react";
 
-// http://localhost:3000/vehicleMake
-// https://vpic.nhtsa.dot.gov/api
-const BASE_URL = 'https://vpic.nhtsa.dot.gov/api'
-
 type VehicleMake = {
-  MakeId: number,
-  MakeName: string,
-  VehicleTypeId: number,
-  VehicleTypeName: string
-}
+  MakeId: number;
+  MakeName: string;
+  VehicleTypeId: number;
+  VehicleTypeName: string;
+};
 
 export const useFetchMakes = () => {
-
   const [makes, setMakes] = useState({
     data: [],
     loading: true,
@@ -22,20 +17,24 @@ export const useFetchMakes = () => {
   useEffect(() => {
     const fetchMakes = async () => {
       try {
-        const url = process.env.NEXT_PUBLIC_BASE_URL
+        const BASE_URL = process.env.NEXT_PUBLIC_VEHICLE_API;
+        // https://vpic.nhtsa.dot.gov/api
 
-        if (!url) {
-          throw new Error('Could not retrieve BASE_UR')
+        if (!BASE_URL) {
+          throw new Error("Could not retrieve BASE_UR");
         }
 
-        const query_params = `/vehicles/GetMakesForVehicleType/car?format=json`
-        const API_URL = `${url}${query_params}`
+        const query_params = `/vehicles/GetMakesForVehicleType/car?format=json`;
+        const API_URL = `${BASE_URL}${query_params}`;
+        // https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/car?format=json
 
         const response = await fetch(API_URL);
         const result = await response.json();
 
-        const vehicleMakes = result.Results.map((make: VehicleMake) => make.MakeName)
-        
+        const vehicleMakes = result.Results.map(
+          (make: VehicleMake) => make.MakeName,
+        );
+
         setMakes({
           data: vehicleMakes,
           loading: false,
@@ -45,7 +44,7 @@ export const useFetchMakes = () => {
         setMakes({
           data: [],
           loading: false,
-          error: { message: "Failed to fetch data" },
+          error: { message: `${error}` },
         });
       }
     };

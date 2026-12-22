@@ -1,16 +1,10 @@
-import { PageDataType } from "@/lib/context/LandingPageContext"
-import { useState } from "react"
-import { mainSectionData } from "@/lib/placeholderdata"
-
+import { mainSectionData } from "@/lib/placeholderdata";
+import { useState } from "react";
 
 export const useHomepage = () => {
+  const [pageData] = useState(mainSectionData);
 
-    const [pageData, setPageData] = useState(mainSectionData)
-
-   
-
-    return {
-        pageData
-    }
-
-}
+  return {
+    pageData,
+  };
+};

@@ -18,32 +18,27 @@ export const useFetchModels = (
     errors: { message: "" },
   });
 
-
-
   useEffect(() => {
     if (!selectedYear || !selectedMake) {
-      
       return;
     }
 
     // Fetch API
 
-    const fetchModels = async (
-      selectedYear: number,
-      selectedMake: string,
-    ) => {
+    const fetchModels = async (selectedYear: number, selectedMake: string) => {
       // construct API URL
-      const url = process.env.NEXT_PUBLIC_BASE_URL
-
-      if (!url) {
-        throw new Error('Could not retrieve BASE_URL environment variable')
+      const BASE_URL = process.env.NEXT_PUBLIC_VEHICLE_API;
+      // https://vpic.nhtsa.dot.gov/api
+      if (!BASE_URL) {
+        throw new Error("Could not retrieve BASE_URL environment variable");
       }
 
       const query = `/vehicles/GetModelsForMakeYear/make/${selectedMake}/modelyear/${selectedYear}?format=json`;
-      const api_url = `${url}${query}`;
+      const API_URL = `${BASE_URL}${query}`;
+      // https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/${selectedMake}/modelyear/${selectedYear}?format=json
 
       try {
-        const response = await fetch(api_url);
+        const response = await fetch(API_URL);
         const result = await response.json();
 
         const model_names = result.Results.map(
@@ -59,13 +54,12 @@ export const useFetchModels = (
         setModels({
           data: [],
           loading: false,
-          errors: { message: "Error fetching car models" },
+          errors: { message: `Server Error: ${error}` },
         });
       }
     };
 
     fetchModels(selectedYear, selectedMake);
-
   }, [selectedYear, selectedMake]);
 
   return models;

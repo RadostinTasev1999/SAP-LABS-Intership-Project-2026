@@ -1,5 +1,9 @@
 import { QuoteContext } from "@/components/providers/QuoteProvider";
-import { ContactErrorState, ContactsAction, QuoteDataAction } from "@/lib/definitions";
+import {
+  ContactErrorState,
+  ContactsAction,
+  QuoteDataAction,
+} from "@/lib/definitions";
 import { stepperSteps } from "@/lib/placeholderdata";
 import { useRouter } from "next/navigation";
 import { useContext, useReducer, useState } from "react";
@@ -76,7 +80,7 @@ export const useSubmitQuote = (
   email: string,
   phone: string,
   priority: string,
-  handleActiveStep: (state: number) => void
+  handleActiveStep: (state: number) => void,
 ) => {
   const { dispatchQuoteDataState, quoteDataState } = useContext(QuoteContext);
 
@@ -158,7 +162,7 @@ export const useSubmitQuote = (
     dispatchErrors(action);
   };
 
-  const contactComplete = async() => {
+  const contactComplete = async () => {
     // Validate input data
     const validInputs = validateContactInputs(email, phone);
 
@@ -174,13 +178,12 @@ export const useSubmitQuote = (
       email: email, // radostin@gmail.com
       pickupDate: priority, // Within 30 days
       phone: phone, // (555) 321-2232
-    }
+    };
 
     const quoteToSubmit = {
       ...quoteDataState,
-      contactDetails: contactDetails
-    }
-
+      contactDetails: contactDetails,
+    };
 
     // Update global state
     saveContactData({
@@ -189,50 +192,45 @@ export const useSubmitQuote = (
       value: contactDetails,
     });
 
-
     try {
       // POST quoteToSubmit to db.json
-      const API_URL = process.env.NEXT_PUBLIC_QUOTE_SUBMIT
+      const API_URL = process.env.NEXT_PUBLIC_QUOTE_SUBMIT;
 
       if (!API_URL) {
-        throw new Error('Could not retrieve API_URL');
+        throw new Error("Could not retrieve API_URL");
       }
 
-      const response = await fetch(API_URL,{
-        method: 'POST',
+      const response = await fetch(API_URL, {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json'
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify(quoteToSubmit)
+        body: JSON.stringify(quoteToSubmit),
       });
-
 
       if (!response.ok) {
         // Failed to POST data to quoteData collection in db.json
-        throw new Error(`Quote submission failed ${response.status}`)
+        throw new Error(`Quote submission failed ${response.status}`);
       }
 
       const savedQuote = await response.json();
 
       // update active step
       handleActiveStep(stepperSteps.FOURTH);
-      
-      const quote_id = encodeURIComponent(savedQuote.id)
-      
-       router.push(`/dashboard?quoteId=${quote_id}`)
 
+      const quote_id = encodeURIComponent(savedQuote.id);
+
+      router.push(`/dashboard?quoteId=${quote_id}`);
     } catch (error) {
       setContactErrors({
-        type: 'SUBMIT_ERROR',
-        field: 'submitError',
-        value: 'Error submitting Quote'
-      })
+        type: "SUBMIT_ERROR",
+        field: "submitError",
+        value: `Server error: ${error}`,
+      });
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-
   };
-
 
   return {
     contactComplete,
@@ -241,6 +239,6 @@ export const useSubmitQuote = (
     clearInputErrors,
     contactErrors,
     loading,
-    quoteDataState
+    quoteDataState,
   };
 };

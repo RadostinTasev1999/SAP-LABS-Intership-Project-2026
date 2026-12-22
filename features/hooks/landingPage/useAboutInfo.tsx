@@ -1,6 +1,6 @@
 import { heroAbout } from "@/lib/placeholderdata";
 import { useState } from "react";
-import { RecordKeys } from '@/lib/definitions'
+import { RecordKeys } from "@/lib/definitions";
 
 export type HeroAboutType = {
   valueCards: {
@@ -16,13 +16,9 @@ export type HeroAboutType = {
 };
 
 export const useAboutInfo = () => {
+  const [aboutData] = useState<HeroAboutType>(heroAbout);
 
-    const [aboutData, setAboutData] = useState<HeroAboutType>(heroAbout);
-
-   
-
-    return {
-        aboutData
-    }
-
-}
+  return {
+    aboutData,
+  };
+};

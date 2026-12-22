@@ -1,14 +1,10 @@
-import { appFooter } from "@/lib/placeholderdata"
-import { useState } from "react"
+import { appFooter } from "@/lib/placeholderdata";
+import { useState } from "react";
 
 export const useFooter = () => {
+  const [footerData] = useState(appFooter);
 
-    const [footerData, setFooterData] = useState(appFooter)
-
-    
-
-    return {
-        footerData
-    }
-
-}
+  return {
+    footerData,
+  };
+};

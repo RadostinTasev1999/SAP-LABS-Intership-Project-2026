@@ -1,15 +1,10 @@
-import { heroTimeline } from "@/lib/placeholderdata"
-import { useState } from "react"
-
+import { heroTimeline } from "@/lib/placeholderdata";
+import { useState } from "react";
 
 export const useTimelineInfo = () => {
+  const [timelineData] = useState(heroTimeline);
 
-    const [timelineData, setTimelinedata] = useState(heroTimeline)
-
-   
-
-    return {
-        timelineData
-    }
-
-}
+  return {
+    timelineData,
+  };
+};
