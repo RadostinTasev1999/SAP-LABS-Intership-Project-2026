@@ -1,36 +1,37 @@
-import { CheckoutContext } from "@/components/providers/CheckoutProvider";
+import { useCheckoutContext } from "@/components/providers/CheckoutProvider";
 import ChevronLeft from "@/components/shared/icons/ChevronLeft";
 import CreditCardIcon from "@/components/shared/icons/CreditCardIcon";
 import LockIcon from "@/components/shared/icons/LockIcon";
 import MasterCardIcon from "@/components/shared/icons/MasterCardIcon";
 import PayPalIcon from "@/components/shared/icons/PayPalIcon";
 import VisaIcon from "@/components/shared/icons/VisaIcon";
+import { useBookShipment } from "@/features/hooks/orderCheckout/useBookShipment";
 import { useFetchPrice } from "@/features/hooks/orderCheckout/useFetchPrice";
 import { useValidateCardInfo } from "@/features/hooks/orderCheckout/useValidateCardInfo";
 import { CheckoutDataAction } from "@/lib/definitions";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import React, { ChangeEvent, useContext, useState } from "react";
-import { useBookShipment } from "@/features/hooks/orderCheckout/useBookShipment";
+import React, { ChangeEvent, useState } from "react";
+import { CheckoutReducerAction } from "@/lib/definitions";
 
-const defaultTab = "card_button"
+const defaultTab = "card_button";
 
 export default function BookshipmentForm() {
-
   const searchParams = useSearchParams();
-  const orderId = searchParams.get('quoteId'); // 24
+  const orderId = searchParams.get("quoteId"); // 24
 
   const { transportPrice } = useFetchPrice(orderId!); // null
-  const { bookOrder } = useBookShipment()
-  
+  const { bookOrder } = useBookShipment();
+
   const {
     checkoutData,
     dispatchCheckoutData,
     updateCheckoutState,
     showVehicleDeliveryForm,
     revertStep,
-    handleNextStep
-  } = useContext(CheckoutContext);
+    handleNextStep,
+    dispatchCheckoutState,
+  } = useCheckoutContext();
 
   const [selectedTab, setSelectedTab] = useState(defaultTab);
   const pickupAddress = checkoutData.vehiclePickupForm.streetAddress;
@@ -45,14 +46,13 @@ export default function BookshipmentForm() {
   const [expDate, setExpDate] = useState("");
   const [cvv, setCvv] = useState("");
 
-const {
-        isDisabled,
-        setIsDisabled,
-        inputErrors,
-        setInputErrors,
-        validateCheckoutData
-    } = useValidateCardInfo();
-
+  const {
+    isDisabled,
+    setIsDisabled,
+    inputErrors,
+    setInputErrors,
+    validateCheckoutData,
+  } = useValidateCardInfo();
 
   const [billingAddressData, setBillingAddressData] = useState({
     street: "",
@@ -62,12 +62,19 @@ const {
     zipCode: "",
   });
 
-  
+  /*
+    {
+      type: 'HIDE_BOOKSHIPMENT',
+      field: 'showBookshipment',
+      value: false
+    }
+  */
+  const hideBookShipmentForm = (action: CheckoutReducerAction) => {
+    dispatchCheckoutState(action);
+  };
 
-  const handleRadioClick = (e: MouseEvent<HTMLInputElement>) => {
-    const field = e.target.name;
-
-    console.log("Field is:", field);
+  const handleRadioClick = (e: React.MouseEvent<HTMLInputElement>) => {
+    const field = e.currentTarget.name;
 
     switch (field) {
       case "pickupAddress":
@@ -76,7 +83,7 @@ const {
           return;
         }
         // set radio as checked
-        setBillingAddress(e.target.value);
+        setBillingAddress(e.currentTarget.value);
         break;
 
       case "deliveryAddress":
@@ -85,7 +92,7 @@ const {
           return;
         }
         // set radio as checked
-        setBillingAddress(e.target.value);
+        setBillingAddress(e.currentTarget.value);
         break;
 
       case "otherBillingAddress":
@@ -94,7 +101,7 @@ const {
           return;
         }
         // set radio as checked
-        setBillingAddress(e.target.value);
+        setBillingAddress(e.currentTarget.value);
         break;
 
       default:
@@ -107,60 +114,52 @@ const {
   ) => {
     const field = e.target.name; // cardHolderName
     const value = e.target.value;
-    
 
     switch (field) {
       case "cardNumber":
-
-      const digits = value.replace(/\D/g,"").slice(0,19)
-      const formattedNumber = digits.match(/.{1,4}/g)?.join(" ") || "";
-      // update state
-      setCardNumber(formattedNumber)
-      // clear input errors
-      setInputErrors((state) => (
-        {
+        const digits = value.replace(/\D/g, "").slice(0, 19);
+        const formattedNumber = digits.match(/.{1,4}/g)?.join(" ") || "";
+        // update state
+        setCardNumber(formattedNumber);
+        // clear input errors
+        setInputErrors((state) => ({
           ...state,
-          cardNumberError: ""
-        }
-      ))
-      // enable submit button
-      setIsDisabled(false)
+          cardNumberError: "",
+        }));
+        // enable submit button
+        setIsDisabled(false);
         break;
 
       case "cardHolderName":
         // update input state
         setCardHolder(e.target.value);
         // clear input errors
-        setInputErrors((state) => (
-          {
-            ...state,
-            cardHolderError: ""
-          }
-        ))
+        setInputErrors((state) => ({
+          ...state,
+          cardHolderError: "",
+        }));
         // enable submit button
-        setIsDisabled(false)
+        setIsDisabled(false);
         break;
 
       case "expDate":
         // Keep only numeric characters
         let inputValue = e.target.value.replace(/\D/g, "");
         // limit to 4 digits
-        inputValue = inputValue.slice(0,4)
+        inputValue = inputValue.slice(0, 4);
         // Automatically insert
         if (inputValue.length > 2) {
-          inputValue = inputValue.slice(0,2) + "/" + inputValue.slice(2)
+          inputValue = inputValue.slice(0, 2) + "/" + inputValue.slice(2);
         }
         // update input state
         setExpDate(inputValue);
         // clear input errors
-        setInputErrors((state) => (
-          {
-            ...state,
-            expDateError: ""
-          }
-        ))
+        setInputErrors((state) => ({
+          ...state,
+          expDateError: "",
+        }));
         // enable submit button
-        setIsDisabled(false)
+        setIsDisabled(false);
 
         break;
 
@@ -168,14 +167,12 @@ const {
         // update input state
         setCvv(e.target.value);
         // clear input errors
-        setInputErrors((state) => (
-          {
-            ...state,
-            cvvError: ""
-          }
-        ));
+        setInputErrors((state) => ({
+          ...state,
+          cvvError: "",
+        }));
         // enable submit button
-        setIsDisabled(false)
+        setIsDisabled(false);
         break;
 
       case "street":
@@ -222,15 +219,20 @@ const {
     }
   };
 
-  const processOrder = (e: MouseEvent<HTMLButtonElement>) => {
+  const processOrder = () => {
     // validate inputs
-    const validation = validateCheckoutData(cardNumber, cardHolder, expDate, cvv);
+    const validation = validateCheckoutData(
+      cardNumber,
+      cardHolder,
+      expDate,
+      cvv,
+    );
 
     if (!validation) {
       setIsDisabled(true);
       return;
     }
-    
+
     // Logic if validation passes
 
     const bookingData = {
@@ -253,31 +255,30 @@ const {
       field: "bookShipmentForm",
       value: bookingData,
     });
-    
+
     const orderCheckoutData = {
       ...checkoutData,
-      bookShipmentForm: bookingData
-    }
-    
+      bookShipmentForm: bookingData,
+    };
 
     // Create new record in DB
-      bookOrder(orderCheckoutData, orderId!)
-      // Hide Bookshipment form
-      updateCheckoutState({
-        type: "HIDE_BOOKSHIPMENT",
-        field: "showBookshipment",
-        value: false,
-      });
+    bookOrder(orderCheckoutData, orderId!);
+    // Hide Bookshipment form
+    updateCheckoutState({
+      type: "HIDE_BOOKSHIPMENT",
+      field: "showBookshipment",
+      value: false,
+    });
 
-      // Update next step
-      handleNextStep()
+    // Update next step
+    handleNextStep();
 
-      // Show Thank You page
-      updateCheckoutState({
-        type: "SHOW_THANKYOU",
-        field: "showThankYou",
-        value: true,
-      });
+    // Show Thank You page
+    updateCheckoutState({
+      type: "SHOW_THANKYOU",
+      field: "showThankYou",
+      value: true,
+    });
   };
 
   const saveBookShipmentData = (action: CheckoutDataAction) => {
@@ -285,10 +286,9 @@ const {
     dispatchCheckoutData(action);
   };
 
-  const handleBackClick = (e: MouseEvent<HTMLButtonElement>) => {
-    console.log("Go Back!");
+  const handleBackClick = () => {
     // Hide booking form
-    hideBookingForm({
+    hideBookShipmentForm({
       type: "HIDE_BOOKSHIPMENT",
       field: "showBookshipment",
       value: false,
@@ -305,8 +305,8 @@ const {
 
   // helper function to hide form
 
-  const handleTabClick = (e: MouseEvent<HTMLButtonElement>) => {
-    const field = e.target.name;
+  const handleTabClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const field = e.currentTarget.name;
 
     switch (field) {
       case "card_button":
@@ -434,11 +434,11 @@ const {
                     className="block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 pr-11"
                   />
                   <LockIcon className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                  {
-                    inputErrors.cardNumberError && (
-                      <p className="text-xs text-red-600 font-semibold">{inputErrors.cardNumberError}</p>
-                    )
-                  }
+                  {inputErrors.cardNumberError && (
+                    <p className="text-xs text-red-600 font-semibold">
+                      {inputErrors.cardNumberError}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -463,11 +463,11 @@ const {
                     placeholder="e.g. John Smith"
                     className="block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 pr-11"
                   />
-                  {
-                    inputErrors.cardHolderError && (
-                      <p className="text-xs text-red-600 font-semibold">{inputErrors.cardHolderError}</p>
-                    )
-                  }
+                  {inputErrors.cardHolderError && (
+                    <p className="text-xs text-red-600 font-semibold">
+                      {inputErrors.cardHolderError}
+                    </p>
+                  )}
                 </div>
 
                 {/* Expiration date */}
@@ -491,11 +491,11 @@ const {
                     placeholder="MM / YY"
                     className="block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 pr-11"
                   />
-                  {
-                    inputErrors.expDateError && (
-                      <p className="text-xs text-red-600 font-semibold">{inputErrors.expDateError}</p>
-                    )
-                  }
+                  {inputErrors.expDateError && (
+                    <p className="text-xs text-red-600 font-semibold">
+                      {inputErrors.expDateError}
+                    </p>
+                  )}
                 </div>
 
                 {/* Security Code */}
@@ -547,11 +547,11 @@ const {
                     placeholder="CVV"
                     className="block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 pr-11"
                   />
-                  {
-                    inputErrors.cvvError && (
-                      <p className="text-xs text-red-600 font-semibold">{inputErrors.cvvError}</p>
-                    )
-                  }
+                  {inputErrors.cvvError && (
+                    <p className="text-xs text-red-600 font-semibold">
+                      {inputErrors.cvvError}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -792,7 +792,7 @@ const {
           )}
           <button
             type="button"
-            className={`mt-6 w-full rounded-md px-4 py-2.5 text-sm font-semibold text-white transition ${isDisabled ? 'bg-slate-300 hover:bg-slate-400' : 'bg-green-500 hover:bg-green-600'}`}
+            className={`mt-6 w-full rounded-md px-4 py-2.5 text-sm font-semibold text-white transition ${isDisabled ? "bg-slate-300 hover:bg-slate-400" : "bg-green-500 hover:bg-green-600"}`}
             onClick={processOrder}
             disabled={isDisabled}
           >
