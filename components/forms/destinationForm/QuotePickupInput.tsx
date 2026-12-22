@@ -14,11 +14,7 @@ export default function QuotePickupInput({
   hideResult,
   destinationErrors,
 }: QuotePickupInputProps) {
-
-
-  useFetchPickupList(showResult, origin, updateOriginState)
-
-
+  useFetchPickupList(showResult, origin, updateOriginState);
 
   return (
     <div className="relative">

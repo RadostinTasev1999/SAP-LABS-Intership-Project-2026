@@ -1,20 +1,22 @@
 "use client";
 
 import { QuoteContext } from "@/components/providers/QuoteProvider";
-import { DestinationAction, ErrorState, QuoteDataAction } from "@/lib/definitions";
+import {
+  DestinationAction,
+  DestinationRecordState,
+  ErrorState,
+  QuoteDataAction,
+} from "@/lib/definitions";
 import { stepperSteps } from "@/lib/placeholderdata";
 import { useContext } from "react";
 import QuoteDeliveryInput from "./QuoteDeliveryInput";
 import QuotePickupInput from "./QuotePickupInput";
-import { DestinationRecordState } from '@/lib/definitions'
 
 import { IconButton } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import Tooltip, { TooltipProps, tooltipClasses } from "@mui/material/Tooltip";
 
-import { ChangeEvent, useCallback, useReducer, useState } from "react";
-
-import { SelectedLocation } from "@/lib/definitions";
+import { ChangeEvent, useReducer, useState } from "react";
 
 import ArrowRight from "@/components/shared/icons/ArrowRight";
 
@@ -38,7 +40,6 @@ const LightTooltip = styled(({ className, ...props }: TooltipProps) => (
     fontSize: 14,
   },
 }));
-
 
 const initialErrors = {
   originError: "",
@@ -93,25 +94,25 @@ const errorReducer = (state: ErrorState, action: DestinationAction) => {
 const locationRegExp = /^[A-Za-z0-9]+(?:[ .'-][A-Za-z0-9]+)*, [A-Z]{2} \d{5}$/;
 
 type OriginResultState = {
-  id: string,
-  city: string,
-  state: string,
-  zip: string
-}[]
+  id: string;
+  city: string;
+  state: string;
+  zip: string;
+}[];
 
 type OriginRecord = {
-  id: string,
-  city: string,
-  state: string,
-  zip: string
-}
+  id: string;
+  city: string;
+  state: string;
+  zip: string;
+};
 
 export type DestinationResultState = {
-  id: number,
-  city: string,
-  state: string,
-  zip: string
-}[]
+  id: number;
+  city: string;
+  state: string;
+  zip: string;
+}[];
 
 export default function QuoteDestinationForm({
   pickupZip,
@@ -120,15 +121,16 @@ export default function QuoteDestinationForm({
   submitBtn,
   handleActiveStep,
   hideQuoteForm,
-  showQuoteForm
+  showQuoteForm,
 }: QuoteDestinationProps) {
-
-  const { dispatchQuoteDataState, quoteDataState } = useContext(QuoteContext);
+  const { dispatchQuoteDataState } = useContext(QuoteContext);
 
   const [origin, setOrigin] = useState("");
   const [delivery, setDelivery] = useState("");
   const [originResult, setOriginResult] = useState<OriginResultState>([]);
-  const [deliveryResult, setDeliveryResult] = useState<DestinationResultState>([]);
+  const [deliveryResult, setDeliveryResult] = useState<DestinationResultState>(
+    [],
+  );
   const [showResult, setShowResult] = useState(false);
 
   const [deliverySearch, setDeliverySearch] = useState(false);
@@ -141,14 +143,12 @@ export default function QuoteDestinationForm({
   );
 
   const updateOriginState = (newState: OriginResultState) => {
+    setOriginResult(newState);
+  };
 
-    setOriginResult(newState)
-  }
-
-  const updateDeliveryState = (newState:DestinationResultState) => {
-
-    setDeliveryResult(newState)
-  }
+  const updateDeliveryState = (newState: DestinationResultState) => {
+    setDeliveryResult(newState);
+  };
 
   const validateDestinationInputs = (
     origin: string,
@@ -208,11 +208,10 @@ export default function QuoteDestinationForm({
 
   const saveDestinationData = (action: QuoteDataAction) => {
     // { type: 'SET_DESTINATION', field: 'destinationForm', value: data}
-    dispatchQuoteDataState(action)
-  }
-  
-  
-  const destinationComplete = useCallback(() => {
+    dispatchQuoteDataState(action);
+  };
+
+  const destinationComplete = () => {
     // Validate inputs
     const inputValidation = validateDestinationInputs(origin, delivery);
 
@@ -224,23 +223,33 @@ export default function QuoteDestinationForm({
     // ! Logic if validation passes
     // Save data in global state
     const data = {
-        pickupLocation: origin,
-        deliveryLocation: delivery,
-        transportType: transport
-    }
+      pickupLocation: origin,
+      deliveryLocation: delivery,
+      transportType: transport,
+    };
     // update global state
-    saveDestinationData({ type: 'SET_DESTINATION', field: 'destinationForm', value: data})
+    saveDestinationData({
+      type: "SET_DESTINATION",
+      field: "destinationForm",
+      value: data,
+    });
     // Mark Destination Stepper as complete
-     handleActiveStep(stepperSteps.SECOND);
+    handleActiveStep(stepperSteps.SECOND);
     // Hide Destination form
-      hideQuoteForm({type: 'HIDE_DESTINATION', field: 'showDestinationForm', value: false})
+    hideQuoteForm({
+      type: "HIDE_DESTINATION",
+      field: "showDestinationForm",
+      value: false,
+    });
     // Show Vehicle form
-      showQuoteForm({type: 'SHOW_VEHICLE', field: 'showVehicleForm', value: true})
-  },[origin, delivery, transport])
+    showQuoteForm({
+      type: "SHOW_VEHICLE",
+      field: "showVehicleForm",
+      value: true,
+    });
+  };
 
-  
-
-  const handleSelectOrigin = (data: OriginRecord, field: string) => {
+  const handleSelectOrigin = (data: OriginRecord) => {
     console.log(`${data.city}, ${data.state} ${data.zip}`);
     // hide select list
     setShowResult(false);
@@ -289,7 +298,7 @@ export default function QuoteDestinationForm({
     setIsDisabled(false);
   };
 
-  const handleSelectDelivery = (data: DestinationRecordState, field: string) => {
+  const handleSelectDelivery = (data: DestinationRecordState) => {
     // update delivery input state
     setDelivery(`${data.city}, ${data.state} ${data.zip}`);
     // hide delivery result list
@@ -307,10 +316,8 @@ export default function QuoteDestinationForm({
   };
 
   const handleRadioChange = (e: ChangeEvent<HTMLInputElement>) => {
-    
     setTransport(e.target.value);
   };
-
 
   return (
     <div className="mt-6">

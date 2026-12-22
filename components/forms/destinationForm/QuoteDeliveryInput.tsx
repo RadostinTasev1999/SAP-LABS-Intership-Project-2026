@@ -1,7 +1,7 @@
-'use client'
+"use client";
 
 import { QuoteDeliveryInputProps } from "@/lib/definitions";
-import {useFetchDeliveryList} from '@/features/hooks/quoteCalculator/destinationForm/useFetchDeliveryList'
+import { useFetchDeliveryList } from "@/features/hooks/quoteCalculator/destinationForm/useFetchDeliveryList";
 
 export default function QuoteDeliveryInput({
   deliveryZip,
@@ -11,11 +11,9 @@ export default function QuoteDeliveryInput({
   deliverySearch,
   handleSelectDelivery,
   destinationErrors,
-  updateDeliveryState
+  updateDeliveryState,
 }: QuoteDeliveryInputProps) {
-
-    useFetchDeliveryList(deliverySearch, delivery, updateDeliveryState)
-
+  useFetchDeliveryList(deliverySearch, delivery, updateDeliveryState);
 
   return (
     <div className="relative">
