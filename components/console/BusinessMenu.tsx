@@ -8,7 +8,6 @@ export default function BusinessMenu() {
       </h2>
       {/* Quotes & Orders */}
       <div className="w-full inline-flex gap-2 rounded-lg text-sm hover:bg-gray-200 px-2 py-1">
-        
         <Link href="#" className="">
           Quotes & Orders
         </Link>
