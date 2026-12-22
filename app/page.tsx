@@ -23,7 +23,7 @@ export default function Home() {
         {/* Car shipping price evaluation info */}
         <HeroServiceInfo />
       </main>
-      <AppFooter/>
+      <AppFooter />
     </>
   );
 }
