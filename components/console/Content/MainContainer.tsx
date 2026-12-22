@@ -1,36 +1,38 @@
-'use client'
+"use client";
+import { usePortalState } from "@/features/hooks/adminPortal/usePortalState";
+import PortalContext from "@/lib/context/AdminContext";
+import SideBar from "../SideBar";
+import AdminPortalMain from "./AdminPortalMain";
 
-import SideBar from "../SideBar"
-import ConsoleHeader from "../Header/ConsoleHeader"
-import HeroHeader from "../HeroHeader/HeroHeader"
-import StatisticCards from '../Cards/StatisticCards'
-import Table from "../Tables/Table"
-import PortalContext from "@/lib/context/AdminContext"
-import { usePortalState } from "@/features/hooks/adminPortal/usePortalState"
-import { portalDashboardData } from "@/lib/placeholderdata"
-import { portalShipmentsData } from "@/lib/placeholderdata"
-import { portalQuotesData } from "@/lib/placeholderdata"
+export default function MainContainer() {
+  const { portalState, updatePortalState } = usePortalState();
 
-export default function MainContainer(){
+  // create a custom hook which fetches the TransportQuote table and TransportOrder table
+  /*
+    -> store the length of calculated quote records in total_quotes variable
+    -> store the length of booked quote records in booked_quotes variable
+    -> store the number of calculated quote records which are calculated today
+    -> store the number of booked quote records which are booked today.
+    -> retrieve the 10 recent records from TransportOrders table and fill in the following columns:
+       - Customer (Full name)
+       - Pickup Adress
+       - Delivery Address
+       - Payment status
+       - Quote ID
+       - Booking date
+  */
 
-    const { portalState, updatePortalState } = usePortalState();
-
-    return (
-        <PortalContext.Provider value={{
-            updatePortalState, portalState, portalDashboardData, portalShipmentsData, portalQuotesData
-        }}>
-            {/* First flex item */}
-            <SideBar />
-            {/* Second flex item */}
-            <div className="flex flex-col basis-full">
-                <ConsoleHeader />
-                {/* Dashboard view */}
-                {portalState.showDashboard && <> <HeroHeader /> <StatisticCards /> <Table /> </>}
-                {/* Shipments view */}
-                {portalState.showShipments && <> <HeroHeader /> <StatisticCards />  <Table /> </>}
-                {/* Quotes view */}
-                {portalState.showQuotes && <> <HeroHeader /> <StatisticCards />  <Table /> </>}
-            </div>
-        </PortalContext.Provider>
-    )
+  return (
+    <PortalContext.Provider
+      value={{
+        updatePortalState,
+        portalState,
+      }}
+    >
+      {/* First flex item */}
+      <SideBar />
+      {/* Second flex item */}
+      <AdminPortalMain />
+    </PortalContext.Provider>
+  );
 }
