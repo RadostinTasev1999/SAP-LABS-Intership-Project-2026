@@ -9,28 +9,24 @@ import TruckIcon from "@/components/shared/icons/TruckIcon";
 import MessageSquareIcon from "@/components/shared/icons/MessageSquare";
 
 export default function AboutValuesGrid({ valueCards }: AboutValuesGridProp) {
-
-  const getIcon = (icon: RecordKeys ) => {
-
-    const reducer: Record<RecordKeys,RecordValueType> = {
-      "CheckBadge": CheckBadge,
-      "MapPinCheck": MapPinCheck,
-      "ClockIcon": ClockIcon,
-      "TruckIcon": TruckIcon,
-      "MessageSquareIcon": MessageSquareIcon
-    }
+  const getIcon = (icon: RecordKeys) => {
+    const reducer: Record<RecordKeys, RecordValueType> = {
+      CheckBadge: CheckBadge,
+      MapPinCheck: MapPinCheck,
+      ClockIcon: ClockIcon,
+      TruckIcon: TruckIcon,
+      MessageSquareIcon: MessageSquareIcon,
+    };
 
     const Icon = reducer[icon];
 
-    return <Icon />
+    return <Icon />;
+  };
 
-  }
-  
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
       {valueCards.map((el) => {
-        
-        const IconInstance = getIcon(el.icon)
+        const IconInstance = getIcon(el.icon);
 
         return (
           <AboutValuesCard
