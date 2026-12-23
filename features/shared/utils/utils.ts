@@ -29,52 +29,49 @@ export const id_mapper = {
   layoutServiceData: 5,
   quoteDestination: {
     pickupZip: 1,
-    deliveryZip: 2
-  }
+    deliveryZip: 2,
+  },
 };
 
-
-
 export const getIcon = (icon: RecordKeysType): React.ReactNode => {
-// DetailsDivider
-  const reducer: Record<RecordKeysType,RecordValues> = {
-    "CheckBadge": CheckBadge,
-    "RouteIcon": RouteIcon,
-    "TruckIcon": TruckIcon,
-    "MapPinCheck": MapPinCheck,
-    "ClockIcon": ClockIcon,
-    "MessageSquareIcon": MessageSquareIcon,
-    "ChevronRight": ChevronRight,
-    "DetailsDivider": DetailsDivider,
-    "PlusIcon": PlusIcon,
-    "SportCarIcon": SportCarIcon,
-    "SteeringWheelIcon": SteeringWheelIcon,
-    "MapMarkerDistanceIcon": MapMarkerDistanceIcon
-  }
+  // DetailsDivider
+  const reducer: Record<RecordKeysType, RecordValues> = {
+    CheckBadge: CheckBadge,
+    RouteIcon: RouteIcon,
+    TruckIcon: TruckIcon,
+    MapPinCheck: MapPinCheck,
+    ClockIcon: ClockIcon,
+    MessageSquareIcon: MessageSquareIcon,
+    ChevronRight: ChevronRight,
+    DetailsDivider: DetailsDivider,
+    PlusIcon: PlusIcon,
+    SportCarIcon: SportCarIcon,
+    SteeringWheelIcon: SteeringWheelIcon,
+    MapMarkerDistanceIcon: MapMarkerDistanceIcon,
+  };
 
   const Icon = reducer[icon];
 
-  return createElement(Icon)
-
-}
+  return createElement(Icon);
+};
 
 export const vehicleSelectProps = {
   yearsProps: {
-    label: 'Year',
-    id: 'years',
-    name: 'selectedYear',
-    defaultValue: 'Select Year'
+    label: "Year",
+    id: "years",
+    name: "selectedYear",
+    defaultValue: "Select Year",
   },
   makeProps: {
-    label: 'Make',
-    id: 'make',
-    name: 'selectedMake',
-    defaultValue: 'Select Make'
+    label: "Make",
+    id: "make",
+    name: "selectedMake",
+    defaultValue: "Select Make",
   },
   modelProps: {
-    label: 'Model',
-    id: 'model',
-    name: 'selectedModel',
-    defaultValue: 'Select Model'
-  }
-}
+    label: "Model",
+    id: "model",
+    name: "selectedModel",
+    defaultValue: "Select Model",
+  },
+};
