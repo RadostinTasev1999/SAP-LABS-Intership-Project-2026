@@ -7,7 +7,7 @@ import {
   StepperNav,
   StepperSeparator,
   StepperTitle,
-  StepperTrigger
+  StepperTrigger,
 } from "@/components/shared/shadcn/stepper";
 
 import { CheckIcon, LoaderCircleIcon } from "lucide-react";

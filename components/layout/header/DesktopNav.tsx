@@ -5,8 +5,7 @@ import NavListItem from "./NavListItem";
 import { useHeaderContext } from "@/lib/context/HeaderContext";
 
 export default function DesktopNav() {
-  
-  const { desktopNav } = useHeaderContext()
+  const { desktopNav } = useHeaderContext();
 
   return (
     <nav className="hidden lg:flex items-center" aria-label="Main navigation">
@@ -14,48 +13,26 @@ export default function DesktopNav() {
         {/* Home */}
 
         {desktopNav.map((el) => {
-            const dropDownSingle = el.dropDownSingle
-              ? el.dropDownSingle
-              : undefined;
+          const dropDownSingle = el.dropDownSingle
+            ? el.dropDownSingle
+            : undefined;
 
-            const dropDownDouble = el.dropDownDouble
-              ? el.dropDownDouble
-              : undefined;
+          const dropDownDouble = el.dropDownDouble
+            ? el.dropDownDouble
+            : undefined;
 
-            return (
-              <NavListItem
-                key={el.id}
-                id={el.id}
-                url={el.url}
-                text={el.text}
-                icon={el.icon}
-                dropDownSingle={dropDownSingle}
-                dropDownDouble={dropDownDouble}
-              />
-            );
-          })}
-
-        {/* {desktopNav. &&
-          desktopNav.map((el) => {
-            const dropDownSingle = el.dropDownSingle
-              ? el.dropDownSingle
-              : undefined;
-            const dropDownDouble = el.dropDownDouble
-              ? el.dropDownDouble
-              : undefined;
-
-            return (
-              <NavListItem
-                key={el.id}
-                id={el.id}
-                url={el.url}
-                text={el.text}
-                icon={el.icon}
-                dropDownSingle={dropDownSingle}
-                dropDownDouble={dropDownDouble}
-              />
-            );
-          })} */}
+          return (
+            <NavListItem
+              key={el.id}
+              id={el.id}
+              url={el.url}
+              text={el.text}
+              icon={el.icon}
+              dropDownSingle={dropDownSingle}
+              dropDownDouble={dropDownDouble}
+            />
+          );
+        })}
       </ul>
     </nav>
   );

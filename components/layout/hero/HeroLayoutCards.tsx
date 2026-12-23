@@ -13,13 +13,12 @@ import { useLandingpageContext } from "@/lib/context/LandingPageContext";
 export default function HeroLayoutCards() {
   const { layoutCardData } = useLandingpageContext();
 
-
   const getIcon = (icon: RecordKeyType) => {
     // CheckBadge
     const reducer: Record<RecordKeyType, RecordValueType> = {
-      "CheckBadge": CheckBadge,
-      "RouteIcon": RouteIcon,
-      "TruckIcon": TruckIcon,
+      CheckBadge: CheckBadge,
+      RouteIcon: RouteIcon,
+      TruckIcon: TruckIcon,
     };
 
     const Icon = reducer[icon];

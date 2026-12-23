@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import { cn } from "cn";
 
@@ -6,26 +6,29 @@ import { Button } from "@/components/shared/shadcn/button";
 import {
   Field,
   FieldGroup,
-  FieldLabel
+  FieldLabel,
 } from "@/components/shared/shadcn/field";
 import { Input } from "@/components/shared/shadcn/input";
 import { useAdminLogin } from "@/features/hooks/adminPortal/useAdminLogin";
-
-
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
-
-
-  const { credentials, handleInputChange, handleLogin, inputErrors, isDisabled } = useAdminLogin();
-
- 
-
+  const {
+    credentials,
+    handleInputChange,
+    handleLogin,
+    inputErrors,
+    isDisabled,
+  } = useAdminLogin();
 
   return (
-    <form onSubmit={handleLogin} className={cn("flex flex-col gap-6", className)} {...props}>
+    <form
+      onSubmit={handleLogin}
+      className={cn("flex flex-col gap-6", className)}
+      {...props}
+    >
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
           <h1 className="text-2xl font-bold">Login to your account</h1>
@@ -44,11 +47,11 @@ export function LoginForm({
             placeholder="admin123@company.com"
             required
           />
-          {
-            inputErrors.emailError && (
-              <p className="text-xs text-red-700 font-semibold">{inputErrors.emailError}</p>
-            )
-          }
+          {inputErrors.emailError && (
+            <p className="text-xs text-red-700 font-semibold">
+              {inputErrors.emailError}
+            </p>
+          )}
         </Field>
         <Field>
           <FieldLabel htmlFor="password">Password</FieldLabel>
@@ -60,15 +63,15 @@ export function LoginForm({
             onChange={handleInputChange}
             required
           />
-          {
-            inputErrors.passwordError && (
-              <p className="text-xs text-red-700 font-semibold">{inputErrors.passwordError}</p>
-            )
-          }
+          {inputErrors.passwordError && (
+            <p className="text-xs text-red-700 font-semibold">
+              {inputErrors.passwordError}
+            </p>
+          )}
         </Field>
         <Field>
           <Button
-            className={`mt-4 border-slate-950/50 ${isDisabled ? 'bg-slate-300 hover:bg-slate-400' : ''}`}
+            className={`mt-4 border-slate-950/50 ${isDisabled ? "bg-slate-300 hover:bg-slate-400" : ""}`}
             variant="outline"
             type="submit"
             disabled={isDisabled}

@@ -61,8 +61,8 @@ export default function AppHeader({ onMobileOpen }: AppHeaderProps) {
             </>
           )}
 
-          {pathname === "/dashboard" && <h1>Dashboard Header</h1>}
-          {pathname === "/checkout" && <h1>Checkout Header</h1>}
+          {/* {pathname === "/dashboard" && <h1>Dashboard Header</h1>} */}
+          {/* {pathname === "/checkout" && <h1>Checkout Header</h1>} */}
           {/* Mobile Right Spacer (Balances flex alignment) */}
           <div className="block lg:hidden w-6"></div>
         </div>

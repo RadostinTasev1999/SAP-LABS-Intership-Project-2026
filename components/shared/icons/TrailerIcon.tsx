@@ -1,8 +1,6 @@
-import { SvgProps } from '@/lib/definitions'
+import { SvgProps } from "@/lib/definitions";
 
-export default function TrailerIcon({
-  className = ""
-}: SvgProps) {
+export default function TrailerIcon({ className = "" }: SvgProps) {
   return (
     <svg
       width="24"

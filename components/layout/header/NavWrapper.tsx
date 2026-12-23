@@ -9,10 +9,9 @@ import useHeader from "@/features/hooks/homeHeader/useHeader";
 import { useState } from "react";
 
 export default function NavWrapper() {
+  const { headerData } = useHeader();
 
-  const { headerData } = useHeader()
-
-  const { desktopCta, desktopNav, mobileDrawer } = headerData
+  const { desktopCta, desktopNav, mobileDrawer } = headerData;
 
   const [showMenu, setShowMenu] = useState(false);
 

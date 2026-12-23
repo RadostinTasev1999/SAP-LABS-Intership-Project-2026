@@ -1,10 +1,10 @@
 "use client";
 
 import { QuoteProvider } from "@/components/providers/QuoteProvider";
-import { StepKeys, StepValues } from '@/lib/definitions';
+import { StepKeys, StepValues } from "@/lib/definitions";
 import React from "react";
 
-import StepperComponent from '@/components/shared/stepper/Stepper';
+import StepperComponent from "@/components/shared/stepper/Stepper";
 import { QuoteStateAction } from "@/lib/definitions";
 import QuoteContactForm from "../../forms/contactForm/ContactForm";
 import QuoteDestinationForm from "../../forms/destinationForm/QuoteDestinationForm";
@@ -14,8 +14,7 @@ import HeroQuoteParagraph from "./HeroQuoteParagraph";
 
 import { useQuoteState } from "@/features/hooks/quoteCalculator/useQuoteState";
 import { useStepperState } from "@/features/hooks/quoteCalculator/useStepperState";
- import { useLandingpageContext } from "@/lib/context/LandingPageContext";
-
+import { useLandingpageContext } from "@/lib/context/LandingPageContext";
 
 const steps = [
   {
@@ -30,7 +29,6 @@ const steps = [
 ];
 
 export default function HeroQuoteCard() {
-
   const { quoteState, dispatchQuoteState } = useQuoteState();
   /*
     {
@@ -39,108 +37,121 @@ export default function HeroQuoteCard() {
     showContactForm: false,
 }
   */
-  const { activeStep, setActiveStep} = useStepperState(); // 1
-  
+  const { activeStep, setActiveStep } = useStepperState(); // 1
+
   const { heroData } = useLandingpageContext();
 
-
-const stepper_indicator: Record<StepKeys, StepValues> = {
-  FIRST: 1,
-  SECOND: 2,
-  THIRD: 3,
-};
+  const stepper_indicator: Record<StepKeys, StepValues> = {
+    FIRST: 1,
+    SECOND: 2,
+    THIRD: 3,
+  };
 
   const updateActiveStep = (STEP: string) => {
-
-
     switch (STEP) {
       case "FIRST":
         // update state
-        setActiveStep(stepper_indicator[STEP])
+        setActiveStep(stepper_indicator[STEP]);
         break;
       case "SECOND":
         // update state
-        setActiveStep(stepper_indicator[STEP])
+        setActiveStep(stepper_indicator[STEP]);
         break;
 
       default:
         break;
     }
-
-  }
+  };
 
   const handleActiveStep = (state: number) => {
     setActiveStep(state);
   };
 
   const updateQuoteState = (action: QuoteStateAction) => {
+    dispatchQuoteState(action);
+  };
 
-    dispatchQuoteState(action)
-  }
-
-  
   const destinationStep = (STEP: string) => {
-
     if (quoteState.showDestinationForm) {
       return;
     }
     if (quoteState.showVehicleForm) {
       // Hide vehicle form
-      updateQuoteState({ type: 'HIDE_VEHICLE', field: 'showVehicleForm', value: false })
+      updateQuoteState({
+        type: "HIDE_VEHICLE",
+        field: "showVehicleForm",
+        value: false,
+      });
     } else if (quoteState.showContactForm) {
       // Hide contact form
-      updateQuoteState({ type: 'HIDE_CONTACT', field: 'showContactForm', value: false })
+      updateQuoteState({
+        type: "HIDE_CONTACT",
+        field: "showContactForm",
+        value: false,
+      });
     }
     // Show destination form
-    updateQuoteState({ type: 'SHOW_DESTINATION', field: 'showDestinationForm', value: true })
+    updateQuoteState({
+      type: "SHOW_DESTINATION",
+      field: "showDestinationForm",
+      value: true,
+    });
 
     // update active step
     updateActiveStep(STEP);
-  }
+  };
 
   const vehicleStep = (STEP: string) => {
     // If Vehicle form is active, do nothing
-        if (quoteState.showVehicleForm || quoteState.showDestinationForm) {
-          return;
-        }
-         // Hide Contact Info Form
-        if (quoteState.showContactForm) {
-          updateQuoteState({ type: 'HIDE_CONTACT', field: 'showContactForm', value: false})
-        }
-        // Show Vehicle form
-        updateQuoteState({ type: 'SHOW_VEHICLE', field: 'showVehicleForm', value: true})
-        
+    if (quoteState.showVehicleForm || quoteState.showDestinationForm) {
+      return;
+    }
+    // Hide Contact Info Form
+    if (quoteState.showContactForm) {
+      updateQuoteState({
+        type: "HIDE_CONTACT",
+        field: "showContactForm",
+        value: false,
+      });
+    }
+    // Show Vehicle form
+    updateQuoteState({
+      type: "SHOW_VEHICLE",
+      field: "showVehicleForm",
+      value: true,
+    });
 
-        // Update Active step
-        updateActiveStep(STEP)
-  }
+    // Update Active step
+    updateActiveStep(STEP);
+  };
 
   const onStepChange = (step: number) => {
+    const triggered_step = Object.entries(stepper_indicator).find(
+      (entry) => entry[1] === step,
+    );
 
-    const triggered_step = Object.entries(stepper_indicator).find((entry) => entry[1] === step)
-
-    const step_indicator = triggered_step !== undefined ? triggered_step[0] : undefined;
+    const step_indicator =
+      triggered_step !== undefined ? triggered_step[0] : undefined;
 
     if (!step_indicator) {
-        return;
+      return;
     }
 
     switch (step_indicator) {
       case "FIRST":
         // invoke function to perform business logic
-        
-        destinationStep(step_indicator)
+
+        destinationStep(step_indicator);
         break;
 
       case "SECOND":
         // invoke function to perform business logic
-        vehicleStep(step_indicator)
+        vehicleStep(step_indicator);
         break;
-    
+
       default:
         break;
     }
-
   };
 
   // handler for hiding vehicle form
@@ -153,14 +164,12 @@ const stepper_indicator: Record<StepKeys, StepValues> = {
     dispatchQuoteState(action);
   };
 
-  
-
   return (
     <QuoteProvider>
       <div className="w-full p-6 sm:p-9">
         {quoteState.showDestinationForm && (
           <React.Fragment>
-            <HeroQuoteHeading quoteHeading={heroData.quoteHeading} /> 
+            <HeroQuoteHeading quoteHeading={heroData.quoteHeading} />
 
             <HeroQuoteParagraph quoteParagraph={heroData.quoteParagraph} />
 
@@ -183,9 +192,7 @@ const stepper_indicator: Record<StepKeys, StepValues> = {
           />
         )}
         {quoteState.showContactForm && (
-          <QuoteContactForm
-            handleActiveStep={handleActiveStep}
-          />
+          <QuoteContactForm handleActiveStep={handleActiveStep} />
         )}
 
         {/* Stepper */}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useHeaderContext } from "@/lib/context/HeaderContext";
 
 export default function DesktopCta() {
-    const { desktopCta } = useHeaderContext();
+  const { desktopCta } = useHeaderContext();
 
   // Verify if context data is passed through HeaderContext.Provider
 

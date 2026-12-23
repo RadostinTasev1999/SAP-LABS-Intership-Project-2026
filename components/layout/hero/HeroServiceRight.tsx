@@ -1,22 +1,20 @@
-'use client'
+"use client";
 
-import { getIcon } from '@/features/shared/utils/utils';
-import { useServiceContext } from '@/lib/context/ServiceSectionContext';
+import { getIcon } from "@/features/shared/utils/utils";
+import { useServiceContext } from "@/lib/context/ServiceSectionContext";
 
 import HeroServiceDetail from "@/components/layout/hero/HeroServiceDetail";
 
 export default function HeroServiceRight() {
-
-  const { serviceDetails } = useServiceContext()
+  const { serviceDetails } = useServiceContext();
 
   return (
     <div className="md:col-span-1 lg:col-span-6">
       {/* Factors */}
       <div className="w-full flex flex-col gap-6">
         {getIcon(serviceDetails.divider)}
-        
+
         {serviceDetails.detailsItems.map((el) => {
-          
           return (
             <>
               <HeroServiceDetail

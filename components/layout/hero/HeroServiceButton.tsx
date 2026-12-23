@@ -3,10 +3,7 @@ import { useServiceContext } from "@/lib/context/ServiceSectionContext";
 import { getIcon } from "@/features/shared/utils/utils";
 
 export default function HeroServiceButton() {
-
   const { serviceIntro } = useServiceContext();
-
-
 
   return (
     <div className="mt-16">
