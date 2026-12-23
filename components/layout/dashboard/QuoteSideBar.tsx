@@ -5,55 +5,58 @@ import MapMarkerDistanceIcon from "@/components/shared/icons/MapMarkerDistance";
 import PenIcon from "@/components/shared/icons/PenIcon";
 import SportCarIcon from "@/components/shared/icons/SportCarIcon";
 import TrailerIcon from "@/components/shared/icons/TrailerIcon";
-import { QuoteCardData } from '@/lib/definitions';
+import { QuoteSideBarProps } from "@/lib/definitions";
 import { useQuoteSummary } from "@/features/hooks/quoteDashboard/useQuoteSummary";
 import { useEventHandling } from "@/features/hooks/quoteDashboard/useEventHandling";
 import { useValidateInput } from "@/features/hooks/quoteDashboard/useValidateInput";
 
-
 export default function QuoteSideBar({
   recordData,
-  updateRecordOffer,
-  updateRecordData
-}: QuoteCardData) {
+  updateRecordData,
+}: QuoteSideBarProps) {
+  const {
+    condition,
+    transportType,
+    pickupLocation,
+    deliveryLocation,
+    pickupDate,
+    email,
+    phone,
+  } = recordData;
 
-  const { condition, transportType, pickupLocation, deliveryLocation, pickupDate, email, phone } = recordData
-
-  const { inputValidation, inputErrors, clearInputErrors } = useValidateInput()
+  const { inputValidation, inputErrors, clearInputErrors } = useValidateInput();
 
   const {
-        primaryCondition,
-        secondaryCondition,
-        trailerOpen,
-        trailerClosed,
-        isDisabled,
-        setIsDisabled,
-        updateButtonState
+    primaryCondition,
+    secondaryCondition,
+    trailerOpen,
+    trailerClosed,
+    isDisabled,
+    setIsDisabled,
+    updateButtonState,
   } = useQuoteSummary();
 
   const {
-        showEdit,
-        setShowEdit,
-        handleEdit,
-        handleRadioChange,
-        handleInputChange
-  } = useEventHandling(updateRecordOffer,updateRecordData, clearInputErrors,updateButtonState)
+    showEdit,
+    setShowEdit,
+    handleEdit,
+    handleRadioChange,
+    handleInputChange,
+  } = useEventHandling(updateRecordData, clearInputErrors, updateButtonState);
 
-  const saveEdit = (e: MouseEvent<HTMLButtonElement>) => {
+  const saveEdit = () => {
+    // implement input validation
 
-        // implement input validation
+    const validation = inputValidation(email, phone);
 
-        const validation = inputValidation(email, phone)
-
-        if (!validation) {
-          setIsDisabled(true);
-          return;
-        }
-
-        setShowEdit(false);
+    if (!validation) {
+      setIsDisabled(true);
+      return;
     }
-  
-  
+
+    setShowEdit(false);
+  };
+
   // ! TODO -> render data from quoteSummary in JSX
 
   return (
@@ -121,7 +124,7 @@ export default function QuoteSideBar({
         {/* Carrier Type */}
         <section>
           <div className="flex items-center gap-2">
-            <TrailerIcon className="text-blue-600"/>
+            <TrailerIcon className="text-blue-600" />
             <span className="text-base font-semibold text-gray-900">
               Carrier Type
             </span>
@@ -229,7 +232,6 @@ export default function QuoteSideBar({
             // ! Edit form
             <div className="pt-2">
               <div className="flex flex-col gap-3">
-                
                 <div className="w-full flex flex-col gap-1">
                   <label htmlFor="contact-email">Email address</label>
                   <input
@@ -247,7 +249,7 @@ export default function QuoteSideBar({
                     </p>
                   )}
                 </div>
-                
+
                 <div className="w-full flex flex-col gap-1">
                   <label htmlFor="contact-phone">Phone number</label>
                   <input
@@ -266,7 +268,7 @@ export default function QuoteSideBar({
                   )}
                 </div>
               </div>
-             
+
               <button
                 type="button"
                 className={`mt-3 flex w-full items-center justify-center rounded-md  px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 active:bg-blue-800 ${isDisabled ? "bg-slate-300 hover:bg-slate-400" : "bg-blue-600"}`}

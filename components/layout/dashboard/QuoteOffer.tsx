@@ -189,7 +189,7 @@ export default function QuoteOffer() {
 
       <QuoteSideBar
         recordData={quoteRecord.data}
-        updateRecordOffer={updateRecordOffer}
+        // updateRecordOffer={updateRecordOffer}
         updateRecordData={updateRecordData}
       />
     </div>

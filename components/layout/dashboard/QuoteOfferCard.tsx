@@ -1,10 +1,9 @@
 "use client";
 
 import ApproximateEqualsIcon from "@/components/shared/icons/ApproximateEquals";
-import { CheckCircle } from "lucide-react";
-import { QuoteCardData } from "@/lib/definitions";
 import { useCalculateOffer } from "@/features/hooks/quoteDashboard/useCalculateOffer";
-
+import { QuoteOfferCardProps } from "@/lib/definitions";
+import { CheckCircle } from "lucide-react";
 /*
 {
     data: quoteRecordData,
@@ -16,7 +15,7 @@ export default function QuoteOfferCard({
   recordData,
   updateRecordOffer,
   confirmQuote,
-}: QuoteCardData) {
+}: QuoteOfferCardProps) {
   const { pickupLocation, deliveryLocation, miles, price } = recordData;
 
   useCalculateOffer(pickupLocation, deliveryLocation, updateRecordOffer);
@@ -155,82 +154,3 @@ export default function QuoteOfferCard({
     </div>
   );
 }
-
-/*
-  const { offerCard, calculatePrice, setOfferCard, setCalculatePrice } = useOffer()
-  const { router } = useDashboardRouter()
-
-  const handleOfferConfirm = (e: MouseEvent<HTMLButtonElement>) => {
-
-    console.log('Offer Card is:', offerCard)
-    router.replace('/checkout')
-
-  }
-
-  const handleRouteBack = (e: MouseEvent<HTMLButtonElement>) => {
-
-    router.back();
-  }
-
-  useEffect(() => {
-
-    if (!calculatePrice) {
-      return;
-    }
-    
-
-    // Logic to fetch api to calculate carrer market rates (price before broker fee)
-    const calculateCarrierPrice = async() => {
-
-      const API_URL = process.env.NEXT_PUBLIC_MARKET_PRICE
-
-      if (!API_URL) {
-        throw new Error('Unable to retrieve API_URL from environment variable')
-      }
-
-      const pickupArray = offerCard.pickupLocation.split(" ");
-      
-      const pickupZip = Number(pickupArray[pickupArray.length - 1]);
-
-      const deliveryArray = offerCard.deliveryLocation.split(" ");
-      const deliveryZip = Number(deliveryArray[deliveryArray.length - 1])
-
-      const query = `/quote?fromZip=${pickupZip}&toZip=${deliveryZip}&vehicleType=sedan`
-
-      try {
-          
-        const response = await fetch(`${API_URL}${query}`);
-        const result = await response.json();
-
-        if (!result.success) {
-          throw new Error('Failed to fetch API')
-        }
-
-        const quoteResult = result.quote;
-
-
-        setOfferCard((state) => ({...state, price: quoteResult.price, miles: quoteResult.distance}))
-        
-       
-        saveOfferDetails({
-          pickupLocation: offerCard.pickupLocation, 
-          deliveryLocation: offerCard.deliveryLocation,
-          price: quoteResult.price, 
-          miles: quoteResult.distance
-        })
-
-        setCalculatePrice(false)
-
-        
-
-      } catch (error) {
-        throw new Error('Failed to fetch API')
-      }
-
-
-    }
-
-    calculateCarrierPrice()
-
-  },[calculatePrice])
-*/
