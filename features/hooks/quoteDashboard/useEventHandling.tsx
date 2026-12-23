@@ -2,7 +2,6 @@ import { ChangeEvent, useState } from "react";
 import { ResetInputAction } from "@/lib/definitions";
 
 export const useEventHandling = (
-  updateRecordOffer: () => void,
   updateRecordData: (props: { field: string; inputValue: string }) => void,
   clearInputErrors: (action: ResetInputAction) => void,
   updateButtonState: (state: boolean) => void,

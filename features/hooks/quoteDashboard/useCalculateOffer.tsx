@@ -1,77 +1,46 @@
-import { useEffect } from "react"
+import { useEffect } from "react";
 
-const API_URL = process.env.NEXT_PUBLIC_MARKET_PRICE
+export const useCalculateOffer = (
+  pickupLocation: string | undefined,
+  deliveryLocation: string | undefined,
+  updateRecordOffer?: (price: number, miles: string) => void,
+) => {
+  useEffect(() => {
+    const pickupZip = Number(pickupLocation?.split(" ").pop());
+    const deliveryZip = Number(deliveryLocation?.split(" ").pop());
 
-export const useCalculateOffer = (updateRecordOffer: (price: number, miles: string) => void, pickupLocation: string | undefined, deliveryLocation: string | undefined) => {
+    if (!pickupZip || !deliveryZip) {
+      return;
+    }
 
-    
-    
-
-    useEffect(() => {
-
-        const pickupZip = Number(pickupLocation?.split(" ").pop());
-        const deliveryZip = Number(deliveryLocation?.split(" ").pop());
-
-        if (!pickupZip || !deliveryZip) {
-            return;
+    const calculateOffer = async (pickupZip: number, deliveryZip: number) => {
+      try {
+        const API_URL = process.env.NEXT_PUBLIC_MARKET_PRICE;
+        // https://carhauler247.com/api/public/v1
+        if (!API_URL) {
+          throw new Error(
+            "Unable to retrieve API_URL from environment variable",
+          );
         }
 
-        const calculateOffer = async(pickupZip: number,deliveryZip: number) => {
+        const query = `/quote?fromZip=${pickupZip}&toZip=${deliveryZip}&vehicleType=sedan`;
+        const URL = `${API_URL}${query}`;
 
-            try {
-                const API_URL = process.env.NEXT_PUBLIC_MARKET_PRICE
-                // https://carhauler247.com/api/public/v1
-                if (!API_URL) {
-                    throw new Error('Unable to retrieve API_URL from environment variable')
-                }
+        const response = await fetch(URL);
+        const result = await response.json();
 
-                const query = `/quote?fromZip=${pickupZip}&toZip=${deliveryZip}&vehicleType=sedan`;
-                const URL = `${API_URL}${query}`
+        if (!result.success) {
+          throw new Error(`Error fetching API ${URL}`);
+        }
+        const price = result.quote.price;
+        const miles = result.quote.distance;
 
-                const response = await fetch(URL);
-                const result = await response.json()
+        updateRecordOffer?.(price, miles);
+      } catch (error) {
+        throw new Error(`Server error: ${error}`);
+      }
+    };
 
-                console.log("Result is :", result)
-
-                if (!result.success) {
-                    throw new Error(`Error fetching API ${URL}`)
-                }
-                const price = result.quote.price;
-                const miles = result.quote.distance;
-
-                updateRecordOffer(price, miles)
-
-                /*
-                    {
-    "success": true,
-    "quote": {
-        "price": 331,
-        "distance": 284,
-        "estimatedDays": "284 miles, 5 hours drive",
-        "from": {
-            "zip": 90210,
-            "city": "Beverly Hills",
-            "state": "CA"
-        },
-        "to": {
-            "zip": 89101,
-            "city": "Las Vegas",
-            "state": "NV"
-        },
-        "vehicleType": "sedan",
-        "carrier": "open",
-        "operational": true
-    }
-}
-                */
-
-            } catch (error) {
-                throw new Error('Error calculating quote price')
-            }
-        } 
-
-        calculateOffer(pickupZip,deliveryZip)
-       
-    },[])
-    
-}
+    calculateOffer(pickupZip, deliveryZip);
+  }, []);
+};
