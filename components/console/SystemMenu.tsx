@@ -5,15 +5,13 @@ import { useRouter } from "next/navigation";
 export default function SystemMenu() {
   const router = useRouter();
 
-  const { TOKEN_KEY, USER_KEY, setToken, setUser } = useAdminSession();
+  const { TOKEN_KEY, setToken } = useAdminSession();
 
   const logout = () => {
     // update state
     setToken(null);
-    setUser(null);
     // update local storage
     localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
 
     // navigate to admin portal
     router.push("/admin");
