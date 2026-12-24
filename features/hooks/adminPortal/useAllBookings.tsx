@@ -9,6 +9,31 @@ export type OrdersDataType = {
   payment_status: string;
 }[];
 
+type RecordDataType = {
+  id: number;
+  quote_id: number;
+  created_at: string;
+  client_type: string;
+  full_name: string;
+  email_address: string;
+  phone_number: string;
+  company_name: string;
+  pickup_street_address: string;
+  pickup_address_details: string;
+  pickup_address_type: string;
+  pickup_contact_person: string;
+  pickup_accompanying_name: string;
+  pickup_accompanying_phone: string;
+  delivery_street_address: string;
+  delivery_address_details: string;
+  delivery_address_type: string;
+  delivery_contact_person: string;
+  delivery_accompanying_name: string;
+  delivery_accompanying_phone: string;
+  billing_address: string;
+  payment_status: string;
+};
+
 export const useAllBookings = () => {
   const [allOrders, setAllOrders] = useState<OrdersDataType | null>(null);
 
@@ -21,8 +46,8 @@ export const useAllBookings = () => {
           throw new Error("Error retrieveing BASE_URL from env. variable");
         }
 
-        const API_URL = `${BASE_URL}/transportorder/all`;
-        // http://localhost:3030/transportorder/all
+        const API_URL = `${BASE_URL}/transportorders`;
+        // http://localhost:3030/transportorders
 
         const response = await fetch(API_URL);
 
@@ -32,7 +57,7 @@ export const useAllBookings = () => {
 
         const records = await response.json();
 
-        const table_data = records.map((el) => ({
+        const table_data = records.map((el: RecordDataType) => ({
           order_id: el.id,
           customer: el.full_name,
           pickup: el.pickup_street_address,

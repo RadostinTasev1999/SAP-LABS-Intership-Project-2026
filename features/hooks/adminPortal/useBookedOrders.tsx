@@ -11,8 +11,7 @@ export const useBookedOrders = () => {
         if (!BASE_URL) {
           throw new Error("Error retrieveing BASE_URL from env. variable");
         }
-        const api_url = "/transportorder/count";
-        const API_URL = `${BASE_URL}${api_url}`;
+        const API_URL = `${BASE_URL}/transportorders/count`;
         // http://localhost:3030/transportorder/count
         const response = await fetch(API_URL);
 
@@ -22,7 +21,7 @@ export const useBookedOrders = () => {
 
         const result = await response.json();
 
-        setBookedOrders(result);
+        setBookedOrders(result); // 11
       } catch (error) {
         throw new Error(`${error}`);
       }
