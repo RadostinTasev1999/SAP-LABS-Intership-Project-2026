@@ -28,13 +28,13 @@ export const useFetchRecord = (recordId: string | null) => {
       setQuoteRecord((state) => ({ ...state, loading: true }));
 
       try {
-        const API_URL = process.env.NEXT_PUBLIC_QUOTE_SUBMIT;
-        // http://localhost:3030/transportquote/6
+        const API_URL = process.env.NEXT_PUBLIC_BASE_URL;
+
         if (!API_URL) {
           throw new Error("Unable to get API_URL from environment variable");
         }
 
-        const response = await fetch(`${API_URL}/${recordId}`);
+        const response = await fetch(`${API_URL}/transportquotes/${recordId}`);
 
         if (!response.ok) {
           throw new Error(`Error fetching record ${recordId} from DB`);

@@ -30,7 +30,7 @@ export const useFetchSummary = (orderId: string | null) => {
 
     const fetchQuoteData = async (orderId: string) => {
       try {
-        const BASE_URL = process.env.NEXT_PUBLIC_QUOTE_SUBMIT;
+        const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
         if (!BASE_URL) {
           throw new Error(
@@ -38,8 +38,8 @@ export const useFetchSummary = (orderId: string | null) => {
           );
         }
 
-        const API_URL = `${BASE_URL}/${orderId}`;
-        // http://localhost:3030/transportquote/21
+        const API_URL = `${BASE_URL}/transportquotes/${orderId}`;
+
         const response = await fetch(API_URL);
 
         if (!response.ok) {

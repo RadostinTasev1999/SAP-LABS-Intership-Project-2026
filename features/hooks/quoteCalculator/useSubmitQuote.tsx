@@ -194,11 +194,13 @@ export const useSubmitQuote = (
 
     try {
       // POST quoteToSubmit to db.json
-      const API_URL = process.env.NEXT_PUBLIC_QUOTE_SUBMIT;
+      const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
-      if (!API_URL) {
+      if (!BASE_URL) {
         throw new Error("Could not retrieve API_URL");
       }
+
+      const API_URL = `${BASE_URL}/transportquotes`;
 
       const response = await fetch(API_URL, {
         method: "POST",

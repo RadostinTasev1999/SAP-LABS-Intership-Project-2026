@@ -18,8 +18,8 @@ export const useShipmentStats = () => {
           throw new Error("Error retrieveing BASE_URL from env. variable");
         }
 
-        const API_URL = `${BASE_URL}/transportorder/count`;
-        // http://localhost:3030/transportorder/count
+        const API_URL = `${BASE_URL}/transportorders/count`;
+        // http://localhost:3030/transportorders/count
 
         const response = await fetch(API_URL);
 

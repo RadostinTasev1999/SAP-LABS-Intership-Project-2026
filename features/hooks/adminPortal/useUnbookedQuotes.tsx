@@ -12,8 +12,7 @@ export const useUnbookedQuotes = () => {
         if (!BASE_URL) {
           throw new Error("Error retrieveing BASE_URL from env. variable");
         }
-        const API_URL = `${BASE_URL}/transportquote/unbooked`;
-        // http://localhost:3030/transportquote/unbooked
+        const API_URL = `${BASE_URL}/transportquotes/unbooked`;
 
         const response = await fetch(API_URL);
 

@@ -12,9 +12,7 @@ export const useQuoteCalculations = () => {
           throw new Error("Error retrieveing BASE_URL from env. variable");
         }
 
-        const route = "/transportquote/count";
-        const API_URL = `${BASE_URL}${route}`;
-        // http://localhost:3030/transportquote/count
+        const API_URL = `${BASE_URL}/transportquotes/count`;
 
         const response = await fetch(API_URL);
 

@@ -12,8 +12,7 @@ export const useConfirmedQuote = () => {
           throw new Error("Error retrieveing BASE_URL from env.variable");
         }
 
-        const API_URL = `${BASE_URL}/transportquote/confirmed`;
-        // http://localhost:3030/transportquote/confirmed
+        const API_URL = `${BASE_URL}/transportquotes/confirmed`;
 
         const response = await fetch(API_URL);
 

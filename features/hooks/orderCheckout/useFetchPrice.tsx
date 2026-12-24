@@ -10,16 +10,16 @@ export const useFetchPrice = (orderId: string | null) => {
 
     const fetchPrice = async (orderId: string) => {
       try {
-        const BASE_URL = process.env.NEXT_PUBLIC_QUOTE_SUBMIT;
-        // http://localhost:3030/transportquote
+        const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+
         if (!BASE_URL) {
           throw new Error(
             "Unable to retrieve environment variable from .env file",
           );
         }
 
-        const API_URL = `${BASE_URL}/${orderId}/price`;
-        // http://localhost:3030/transportquote/24/price
+        const API_URL = `${BASE_URL}/transportquotes/${orderId}/price`;
+
         const response = await fetch(API_URL);
 
         if (!response.ok) {
