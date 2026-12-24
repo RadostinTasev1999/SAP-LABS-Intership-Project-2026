@@ -5,7 +5,7 @@ import { useValidation } from "../authentication/useValidation";
 import { useAdminSession } from "./useAdminSession";
 
 export const useAdminLogin = () => {
-  const { setToken, setUser, TOKEN_KEY, USER_KEY } = useAdminSession();
+  const { setToken, TOKEN_KEY } = useAdminSession();
 
   const router = useRouter();
   // create state for email and password
@@ -100,12 +100,10 @@ export const useAdminLogin = () => {
         }
 
         const result = await response.json();
-        //   set update state
+
         setToken(result.accessToken);
-        setUser(result.admin.email);
         // update local storage
         localStorage.setItem(TOKEN_KEY, result.accessToken);
-        localStorage.setItem(USER_KEY, result.admin.email);
 
         // revert state
         setLoginSuccess(false);
@@ -124,15 +122,7 @@ export const useAdminLogin = () => {
     };
 
     login();
-  }, [
-    loginSuccess,
-    TOKEN_KEY,
-    USER_KEY,
-    credentials,
-    router,
-    setToken,
-    setUser,
-  ]);
+  }, [loginSuccess, TOKEN_KEY, credentials, router, setToken]);
 
   return {
     credentials,
