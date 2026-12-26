@@ -5,8 +5,8 @@ type TableRowProps = {
   vehicle: string;
   email: string;
   phone: string;
-  price?: string;
-  miles?: number;
+  price: string | null;
+  miles: number | null;
 };
 
 export default function QuotesTableRow({
