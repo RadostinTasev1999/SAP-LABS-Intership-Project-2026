@@ -1,7 +1,7 @@
 "use client";
 
 import { OriginResultState } from "@/lib/definitions";
-import { QuoteContext } from "@/components/providers/QuoteProvider";
+import { useQuoteContext } from "@/components/providers/QuoteProvider";
 import {
   DestinationAction,
   DestinationRecordState,
@@ -9,12 +9,12 @@ import {
   QuoteDataAction,
 } from "@/lib/definitions";
 import { stepperSteps } from "@/lib/placeholderdata";
-import { useCallback, useContext } from "react";
-import QuoteDeliveryInput from "./QuoteDeliveryInput";
-import QuotePickupInput from "./QuotePickupInput";
 import { IconButton } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import Tooltip, { TooltipProps, tooltipClasses } from "@mui/material/Tooltip";
+import { useCallback } from "react";
+import QuoteDeliveryInput from "./QuoteDeliveryInput";
+import QuotePickupInput from "./QuotePickupInput";
 
 import { ChangeEvent, useReducer, useState } from "react";
 
@@ -116,7 +116,7 @@ export default function QuoteDestinationForm({
   hideQuoteForm,
   showQuoteForm,
 }: QuoteDestinationProps) {
-  const { dispatchQuoteDataState } = useContext(QuoteContext);
+  const { dispatchQuoteDataState } = useQuoteContext();
 
   const [origin, setOrigin] = useState("");
   const [delivery, setDelivery] = useState("");
