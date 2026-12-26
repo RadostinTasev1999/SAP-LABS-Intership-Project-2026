@@ -1,29 +1,11 @@
-# EXAMPLE USAGE:
-#
-#   Refer for explanation to following link:
-#   https://lefthook.dev/configuration/
-#
-# pre-push:
-#   jobs:
-#     - name: packages audit
-#       tags:
-#         - frontend
-#         - security
-#       run: yarn audit
-#
-#     - name: gems audit
-#       tags:
-#         - backend
-#         - security
-#       run: bundle audit
-#
+# Run linters on pre-commit hook
 pre-commit:
   parallel: true
   jobs:
-    - run: npm run format:fix '{staged_files}'
+    - run: npx prettier --write '{staged_files}'
       stage_fixed: true
 
-    - run: npm run eslint:fix '{staged_files}'
+    - run: npx eslint --fix  '{staged_files}'
       glob:
         - "*.ts"
         - "*.js"
@@ -31,3 +13,11 @@ pre-commit:
         - "*.jsx"
       stage_fixed: true
 
+# -> This pre-commit hook runs before a commit is created
+# -> Runs two jobs in parallel
+# -> Prettier runs on every staged file: npx prettier --write '{staged_files}' (automatically formats the file)
+# -> ESLint runs on staged JavaScript and TypeScript files (npx eslint --fix  '{staged_files}')
+# -> Automatically fixes lint issues where possible
+# -> stage_fixed: true -> means any formatting or lint fix are added back to the Git staging area before the commit
+#    proceeds
+# -> If a job reports unresolved errors, the commit may be rejected until those errors are fixed
