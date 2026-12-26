@@ -137,9 +137,9 @@ export default function QuoteDestinationForm({
     initialErrors,
   );
 
-  const updateOriginState = (newState: OriginResultState) => {
+  const updateOriginState = useCallback((newState: OriginResultState) => {
     setOriginResult(newState);
-  };
+  }, []);
 
   const updateDeliveryState = useCallback(
     (newState: DestinationResultState) => {
