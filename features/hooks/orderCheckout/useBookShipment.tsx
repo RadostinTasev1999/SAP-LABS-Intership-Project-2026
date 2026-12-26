@@ -26,13 +26,6 @@ export const useBookShipment = () => {
           `Failed to POST data to ${API_URL}: ${response.statusText}, ${response.status}`,
         );
       }
-
-      const result = await response.json();
-
-      console.log(
-        "Server response after POST request to /transportorders/:id is",
-        result,
-      );
     } catch (error) {
       throw new Error(`Failed to post data: ${error}`);
     }
