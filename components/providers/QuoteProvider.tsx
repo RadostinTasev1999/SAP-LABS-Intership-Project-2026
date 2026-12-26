@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useReducer } from "react";
+import { createContext, useContext, useReducer } from "react";
 import { QuoteDataState } from "@/lib/definitions";
 import { QuoteDataAction } from "@/lib/definitions";
 import { QuoteActionType } from "@/lib/definitions";
@@ -13,7 +13,16 @@ type QuoteContextData = {
   vehicleErrors: vehicleErrorState;
 };
 
-export const QuoteContext = createContext<QuoteContextData>();
+export const QuoteContext = createContext<QuoteContextData | null>(null);
+
+export const useQuoteContext = () => {
+  const context = useContext(QuoteContext);
+
+  if (!context) {
+    throw new Error("Cannot read QuoteContext outside of Provider");
+  }
+  return context;
+};
 
 const initialQuoteData = {
   destinationForm: {
