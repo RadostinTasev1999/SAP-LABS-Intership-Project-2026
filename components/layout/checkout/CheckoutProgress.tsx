@@ -2,18 +2,15 @@
 
 import {
   Stepper,
-  StepperContent,
   StepperIndicator,
   StepperItem,
   StepperNav,
-  StepperPanel,
   StepperSeparator,
   StepperTitle,
   StepperTrigger,
 } from "@/components/shared/shadcn/stepper";
 
-import { CheckoutContext } from "@/components/providers/CheckoutProvider";
-import { useContext } from "react";
+import { useCheckoutContext } from "@/components/providers/CheckoutProvider";
 
 import { CheckIcon, LoaderCircleIcon } from "lucide-react";
 
@@ -36,7 +33,7 @@ const steps = [
 ];
 
 export default function CheckoutProgress() {
-  const { step, handleStepChange } = useContext(CheckoutContext);
+  const { step, handleStepChange } = useCheckoutContext();
 
   return (
     <Stepper
@@ -62,19 +59,6 @@ export default function CheckoutProgress() {
           </StepperItem>
         ))}
       </StepperNav>
-      {/* <StepperPanel className='text-sm'>
-                {
-                    steps.map((step,index) => (
-                        <StepperContent
-                            key={index}
-                            value={index + 1}
-                            className='flex items-center justify-center'
-                            >
-                                {step.title} content
-                        </StepperContent>
-                    ))
-                }
-            </StepperPanel> */}
     </Stepper>
   );
 }
