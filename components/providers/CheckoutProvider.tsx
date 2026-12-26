@@ -1,19 +1,23 @@
 "use client";
 
-import { createContext, useState, useReducer } from "react";
-import { Dispatch } from "react";
 import {
+  ActionType,
+  CheckoutDataAction,
+  CheckoutDataActionType,
+  CheckoutReducerAction,
   DeliveryErrorActionType,
   InitialCheckoutDataProp,
+  PickupErrorActionType,
+  VehicleDeliveryErrorAction,
+  VehiclePickupErrorAction,
 } from "@/lib/definitions";
-import { CheckoutDataAction } from "@/lib/definitions";
-import { CheckoutReducerAction } from "@/lib/definitions";
-import { ActionType } from "@/lib/definitions";
-import { VehiclePickupErrorAction } from "@/lib/definitions";
-import { PickupErrorActionType } from "@/lib/definitions";
-import { CheckoutDataActionType } from "@/lib/definitions";
-import { CheckoutTypeValues } from "@/lib/definitions";
-import { VehicleDeliveryErrorAction } from "@/lib/definitions";
+import {
+  createContext,
+  Dispatch,
+  useContext,
+  useReducer,
+  useState,
+} from "react";
 
 type Action = {
   type: string;
@@ -33,7 +37,7 @@ type ContextProps = {
   step: number;
   handleStepChange: (value: number) => void;
   handleNextStep: () => void;
-  dispatchCheckoutState: Dispatch<Action>;
+  dispatchCheckoutState: Dispatch<CheckoutReducerAction>;
   checkoutState: initialCheckoutState;
   dispatchPickupError: Dispatch<Action>;
   pickupError: PickupErrors;
@@ -76,10 +80,10 @@ type PickupErrors = {
 // { type: 'SHOW_DELIVERY', field: 'showVehicleDelivery', value: true}
 /*
   {
-                        type: 'SHOW_THANKYOU',
-                        field: 'showThankYou',
-                        value: true
-                    }
+          type: "hide_vehiclepickup",
+          field: "showVehiclePickup",
+          value: false,
+        }
 */
 const checkoutReducer = (
   state: initialCheckoutState,
@@ -96,7 +100,7 @@ const checkoutReducer = (
     SHOW_BOOKSHIPMENT: { ...state, [action.field]: action.value },
     HIDE_BOOKSHIPMENT: { ...state, [action.field]: action.value },
     SHOW_THANKYOU: { ...state, [action.field]: action.value },
-    HIDE_THANKYOU: { ...state, [action.field]: action.value }
+    HIDE_THANKYOU: { ...state, [action.field]: action.value },
   };
 
   const new_state = reducer[action.type];
@@ -198,7 +202,7 @@ const initialCheckoutData = {
     accompanyingName: "",
     accompanyingPhone: "",
     showAccompanyingInputs: false,
-  }
+  },
 };
 
 const initialDeliveryErrors = {
@@ -293,11 +297,18 @@ const checkoutDataReducer = (
   return new_state;
 };
 
-export const CheckoutContext = createContext<ContextProps>();
+export const CheckoutContext = createContext<ContextProps | null>(null);
+
+export const useCheckoutContext = () => {
+  const context = useContext(CheckoutContext);
+  if (!context) {
+    throw new Error("Cannot read context outside of CheckoutContext Provider");
+  }
+
+  return context;
+};
 
 export function CheckoutProvider({ children }: React.PropsWithChildren) {
-
-
   const [step, setStep] = useState(1);
 
   const [checkoutState, dispatchCheckoutState] = useReducer(
@@ -401,7 +412,7 @@ export function CheckoutProvider({ children }: React.PropsWithChildren) {
       case 2:
         // Pickup form
         dispatchCheckoutState({
-          type: "hide_vehiclepickup",
+          type: "HIDE_VEHICLEPICKUP",
           field: "showVehiclePickup",
           value: false,
         });
@@ -410,7 +421,7 @@ export function CheckoutProvider({ children }: React.PropsWithChildren) {
       case 3:
         // Delivery form
         dispatchCheckoutState({
-          type: "hide_delivery",
+          type: "HIDE_DELIVERY",
           field: "showVehicleDelivery",
           value: false,
         });
@@ -420,7 +431,7 @@ export function CheckoutProvider({ children }: React.PropsWithChildren) {
       case 4:
         // Bookshipment
         dispatchCheckoutState({
-          type: "hide_bookshipment",
+          type: "HIDE_BOOKSHIPMENT",
           field: "showBookshipment",
           value: false,
         });
@@ -436,7 +447,7 @@ export function CheckoutProvider({ children }: React.PropsWithChildren) {
       case 1:
         // Transport form
         dispatchCheckoutState({
-          type: "show_transport",
+          type: "SHOW_TRANSPORT",
           field: "showTransport",
           value: true,
         });
@@ -445,7 +456,7 @@ export function CheckoutProvider({ children }: React.PropsWithChildren) {
       case 2:
         // Pickup form
         dispatchCheckoutState({
-          type: "show_vehiclepickup",
+          type: "SHOW_VEHICLEPICKUP",
           field: "showVehiclePickup",
           value: true,
         });
@@ -454,7 +465,7 @@ export function CheckoutProvider({ children }: React.PropsWithChildren) {
       case 3:
         // Delivery form
         dispatchCheckoutState({
-          type: "show_delivery",
+          type: "SHOW_DELIVERY",
           field: "showVehicleDelivery",
           value: true,
         });
