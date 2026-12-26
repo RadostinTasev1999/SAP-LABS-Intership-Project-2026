@@ -15,7 +15,7 @@ export default function ShipmentsTable() {
         </div>
 
         {/* Table container */}
-        <div className="w-full overflow-x-auto px-5">
+        <div className="h-screen w-full overflow-auto px-5">
           <table className="w-full min-w-[700px] text-sm text-left">
             {/* Table Head */}
             <thead>

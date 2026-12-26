@@ -8,7 +8,7 @@ export default function BookingSummary() {
   const searchParams = useSearchParams();
   const orderId = searchParams.get("quoteId"); // 24
 
-  const { orderSummary } = useFetchSummary(orderId!);
+  const { orderSummary } = useFetchSummary(orderId);
 
   return (
     <>

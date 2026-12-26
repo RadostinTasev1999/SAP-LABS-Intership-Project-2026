@@ -9,10 +9,9 @@ import {
   QuoteDataAction,
 } from "@/lib/definitions";
 import { stepperSteps } from "@/lib/placeholderdata";
-import { useContext } from "react";
+import { useCallback, useContext } from "react";
 import QuoteDeliveryInput from "./QuoteDeliveryInput";
 import QuotePickupInput from "./QuotePickupInput";
-
 import { IconButton } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import Tooltip, { TooltipProps, tooltipClasses } from "@mui/material/Tooltip";
@@ -107,7 +106,7 @@ export type DestinationResultState = {
   state: string;
   zip: string;
 }[];
-
+// deliverySearch, delivery, updateDeliveryState
 export default function QuoteDestinationForm({
   pickupZip,
   deliveryZip,
@@ -142,9 +141,12 @@ export default function QuoteDestinationForm({
     setOriginResult(newState);
   };
 
-  const updateDeliveryState = (newState: DestinationResultState) => {
-    setDeliveryResult(newState);
-  };
+  const updateDeliveryState = useCallback(
+    (newState: DestinationResultState) => {
+      setDeliveryResult(newState);
+    },
+    [],
+  );
 
   const validateDestinationInputs = (
     origin: string,

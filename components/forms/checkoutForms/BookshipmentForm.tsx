@@ -20,7 +20,7 @@ export default function BookshipmentForm() {
   const searchParams = useSearchParams();
   const orderId = searchParams.get("quoteId"); // 24
 
-  const { transportPrice } = useFetchPrice(orderId!); // null
+  const { transportPrice } = useFetchPrice(orderId); // null
   const { bookOrder } = useBookShipment();
 
   const {
@@ -262,7 +262,7 @@ export default function BookshipmentForm() {
     };
 
     // Create new record in DB
-    bookOrder(orderCheckoutData, orderId!);
+    bookOrder(orderCheckoutData, orderId);
     // Hide Bookshipment form
     updateCheckoutState({
       type: "HIDE_BOOKSHIPMENT",
