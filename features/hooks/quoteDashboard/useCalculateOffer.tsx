@@ -1,18 +1,21 @@
 import { useEffect } from "react";
 
 export const useCalculateOffer = (
-  pickupLocation: string | undefined,
-  deliveryLocation: string | undefined,
+  pickupLocation: string,
+  deliveryLocation: string,
   updateRecordOffer?: (price: number, miles: string) => void,
 ) => {
   useEffect(() => {
-    const pickupZip = Number(pickupLocation?.split(" ").pop());
-    const deliveryZip = Number(deliveryLocation?.split(" ").pop());
-
-    if (!pickupZip || !deliveryZip) {
+    if (!pickupLocation || !deliveryLocation) {
       return;
     }
 
+    // Miami, FL 33101
+    const pickupZip = Number(pickupLocation?.split(" ").pop()); // 33101
+    // Los Angeles, CA 90001
+    const deliveryZip = Number(deliveryLocation?.split(" ").pop());
+
+    // 33101            90001
     const calculateOffer = async (pickupZip: number, deliveryZip: number) => {
       try {
         const API_URL = process.env.NEXT_PUBLIC_MARKET_PRICE;
@@ -42,5 +45,5 @@ export const useCalculateOffer = (
     };
 
     calculateOffer(pickupZip, deliveryZip);
-  }, []);
+  }, [pickupLocation, deliveryLocation, updateRecordOffer]);
 };

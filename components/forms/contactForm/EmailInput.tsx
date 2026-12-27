@@ -1,5 +1,4 @@
 import { EmailInputProps } from "@/lib/definitions";
-import { p } from "motion/react-client";
 
 export default function EmailInput({
   id,

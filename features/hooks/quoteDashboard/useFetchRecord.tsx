@@ -3,7 +3,7 @@ import { QuoteRecordData } from "@/lib/definitions";
 import { quoteRecordData } from "@/lib/placeholderdata";
 
 export type quoteRecord = {
-  data: QuoteRecordData | null;
+  data: QuoteRecordData;
   loading: boolean;
   errors: {
     message: string;
@@ -67,10 +67,12 @@ export const useFetchRecord = (recordId: string | null) => {
         }));
       } catch (error) {
         setQuoteRecord({
-          data: null,
+          data: quoteRecordData,
           loading: false,
           errors: { message: `Server error: ${error}` },
         });
+
+        throw new Error(`Server Error ${error}`);
       }
     };
 

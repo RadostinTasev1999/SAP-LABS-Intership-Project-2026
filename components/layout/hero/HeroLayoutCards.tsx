@@ -5,6 +5,7 @@ import RouteIcon from "@/components/shared/icons/RouteIcon";
 import TruckIcon from "@/components/shared/icons/TruckIcon";
 import ChevronRight from "@/components/shared/icons/ChevronRight";
 
+import { Fragment } from "react";
 import { RecordKeyType } from "@/lib/definitions";
 import { RecordValueType } from "@/lib/definitions";
 
@@ -14,7 +15,7 @@ export default function HeroLayoutCards() {
   const { layoutCardData } = useLandingpageContext();
 
   const getIcon = (icon: RecordKeyType) => {
-    // CheckBadge
+    // "CheckBadge"
     const reducer: Record<RecordKeyType, RecordValueType> = {
       CheckBadge: CheckBadge,
       RouteIcon: RouteIcon,
@@ -31,9 +32,8 @@ export default function HeroLayoutCards() {
         const IconInstance = getIcon(el.icon);
 
         return (
-          <>
+          <Fragment key={el.id}>
             <HeroCard
-              key={el.id}
               Icon={IconInstance}
               title={el.title}
               description={el.description}
@@ -41,7 +41,7 @@ export default function HeroLayoutCards() {
               LinkIcon={<ChevronRight />}
             />
             {index < 2 && <CardDivider />}
-          </>
+          </Fragment>
         );
       })}
     </div>

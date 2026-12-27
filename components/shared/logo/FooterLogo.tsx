@@ -8,9 +8,9 @@ export default function FooterLogo() {
     >
       <defs>
         <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#1D4ED8" />
-          <stop offset="50%" stop-color="#2563EB" />
-          <stop offset="100%" stop-color="#06B6D4" />
+          <stop offset="0%" stopColor="#1D4ED8" />
+          <stop offset="50%" stopColor="#2563EB" />
+          <stop offset="100%" stopColor="#06B6D4" />
         </linearGradient>
       </defs>
 
@@ -18,10 +18,10 @@ export default function FooterLogo() {
       <text
         x="30"
         y="78"
-        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-        font-weight="800"
-        font-size="48"
-        letter-spacing="1.5"
+        fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        fontWeight="800"
+        fontSize="48"
+        letterSpacing="1.5"
         fill="#0F172A"
       >
         SHIPPERS
@@ -34,10 +34,10 @@ export default function FooterLogo() {
       <text
         x="33"
         y="110"
-        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-        font-weight="600"
-        font-size="12"
-        letter-spacing="3"
+        fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        fontWeight="600"
+        fontSize="12"
+        letterSpacing="3"
         fill="#64748B"
       >
         CAR SHIPPING BROKERAGE

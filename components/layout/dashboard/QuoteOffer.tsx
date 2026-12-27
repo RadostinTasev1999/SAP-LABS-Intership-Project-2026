@@ -7,6 +7,7 @@ import { useFetchRecord } from "@/features/hooks/quoteDashboard/useFetchRecord";
 import { useRouter, useSearchParams } from "next/navigation";
 import QuoteOfferCard from "./QuoteOfferCard";
 import QuoteSideBar from "./QuoteSideBar";
+import { useCallback } from "react";
 
 export default function QuoteOffer() {
   const searchParams = useSearchParams();
@@ -32,23 +33,26 @@ export default function QuoteOffer() {
     }
   */
 
-  const updateRecordOffer = (price: number | null, miles?: string) => {
-    if (!price) {
-      return;
-    }
+  const updateRecordOffer = useCallback(
+    (price: number | null, miles?: string) => {
+      if (!price) {
+        return;
+      }
 
-    if (miles) {
-      setQuoteRecord((state) => ({
-        ...state,
-        data: { ...state.data!, price: price, miles: miles },
-      }));
-    } else {
-      setQuoteRecord((state) => ({
-        ...state,
-        data: { ...state.data!, price: price },
-      }));
-    }
-  };
+      if (miles) {
+        setQuoteRecord((state) => ({
+          ...state,
+          data: { ...state.data!, price: price, miles: miles },
+        }));
+      } else {
+        setQuoteRecord((state) => ({
+          ...state,
+          data: { ...state.data!, price: price },
+        }));
+      }
+    },
+    [setQuoteRecord],
+  );
 
   const updateRecordData = (props: { field: string; inputValue: string }) => {
     /*

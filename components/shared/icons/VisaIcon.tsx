@@ -14,8 +14,8 @@ export default function VisaIcon() {
           y1="-2.006%"
           y2="100%"
         >
-          <stop offset="0%" stop-color="#222357" />
-          <stop offset="100%" stop-color="#254AA5" />
+          <stop offset="0%" stopColor="#222357" />
+          <stop offset="100%" stopColor="#254AA5" />
         </linearGradient>
       </defs>
       <path

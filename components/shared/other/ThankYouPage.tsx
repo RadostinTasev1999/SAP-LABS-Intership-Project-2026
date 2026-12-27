@@ -9,7 +9,7 @@ export default function ThankYouPage() {
 
   const handleClick = () => {
     router.refresh();
-    window.location.href = "/";
+    router.push("/");
   };
 
   return (

@@ -11,9 +11,9 @@ export default function BanknoteIcon() {
       <g
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
       >
         <rect width="20" height="12" x="2" y="6" rx="2" />
         <circle cx="12" cy="12" r="2" />
