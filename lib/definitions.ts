@@ -1,7 +1,10 @@
-import { InitialPortalState } from "@/features/hooks/adminPortal/usePortalState";
 import React, { ChangeEvent, ReactNode } from "react";
 import { JSX } from "react/jsx-runtime";
-import {DestinationResultState} from '@/components/forms/destinationForm/QuoteDestinationForm'
+import { DestinationResultState } from "@/components/forms/destinationForm/QuoteDestinationForm";
+
+export type DashboardErrorProp = {
+  errorMessage: string;
+};
 
 export type SvgProps = {
   className?: string;
@@ -26,12 +29,9 @@ export type NavListItemProps = {
   dropDownDouble?: DropDownDoubleMenu;
 };
 
-
 export type MobileDrawerProps = {
   onMobileClose: () => void;
 };
-
-
 
 export type DesktopCta = {
   url: string;
@@ -43,7 +43,6 @@ export type AppHeaderData = {
   desktopCta: DesktopCta;
   mobileDrawer: MobileDrawer;
 };
-
 
 export type MobileDrawer = {
   id: number;
@@ -114,7 +113,6 @@ export type MobileDetailItemProps = {
   icon?: string;
   list?: MobileListItems;
 };
-
 
 export type HeroLayoutCardData = {
   id: number;
@@ -222,31 +220,38 @@ export type QuoteDestinationProps = {
   handleActiveStep: (state: number) => void;
 };
 
+export type OriginResultState = {
+  id: string;
+  city: string;
+  state: string;
+  zip: string;
+}[];
+
 export type QuotePickupInputProps = {
   pickupZip: InputProps;
   origin: string;
   handleOriginChange: (event: ChangeEvent<HTMLInputElement>) => void;
   handleSelectOrigin: (data: SelectedLocation, field: string) => void;
-  originResult: DestinationResult;
+  originResult: OriginResultState | null;
   showResult: boolean;
-  hideResult: (e?: React.MouseEvent<HTMLInputElement>, field?: string) => void;
+  hideResult: (field: string) => void;
   destinationErrors: ErrorState;
-  updateOriginState: (newState: string) => void
+  updateOriginState: (newState: OriginResultState) => void;
 };
 
-type DestinationResult = {
-  id: string;
-  zip: string;
-  city: string;
-  state: string;
-  state_name: string;
-  type: string;
-  county_fips: string;
-  county_name: string;
-  county_fips_all: string[];
-  lat: number;
-  lng: number;
-}[];
+// type DestinationResult = {
+//   id: string;
+//   zip: string;
+//   city: string;
+//   state: string;
+//   state_name: string;
+//   type: string;
+//   county_fips: string;
+//   county_name: string;
+//   county_fips_all: string[];
+//   lat: number;
+//   lng: number;
+// }[];
 
 export type SelectedLocation = {
   id: string;
@@ -262,23 +267,20 @@ export type SelectedLocation = {
   lng: number;
 };
 
-// Create Key types for Record object type
-const SHOW_DESTINATION = 'SHOW_DESTINATION'
-const HIDE_DESTINATION = 'HIDE_DESTINATION'
-const SHOW_VEHICLE = 'SHOW_VEHICLE'
-const HIDE_VEHICLE = 'HIDE_VEHICLE'
-const SHOW_CONTACT = 'SHOW_CONTACT'
-const HIDE_CONTACT = 'HIDE_CONTACT'
-
 // create QuoteAction Type
-export type QuoteStateActionType = typeof SHOW_DESTINATION | typeof HIDE_DESTINATION | typeof SHOW_VEHICLE | typeof HIDE_VEHICLE | typeof SHOW_CONTACT | typeof HIDE_CONTACT
+export type QuoteStateActionType =
+  | "SHOW_DESTINATION"
+  | "HIDE_DESTINATION"
+  | "SHOW_VEHICLE"
+  | "HIDE_VEHICLE"
+  | "SHOW_CONTACT"
+  | "HIDE_CONTACT";
 
 export type QuoteStateAction = {
   type: QuoteStateActionType;
   field: string;
   value: boolean;
 };
-
 
 export type DestinationAction = {
   type: string;
@@ -303,11 +305,9 @@ export type HeroSecNoteProp = {
   securityNote: LabelProps;
 };
 
-
 export type FooterBottomData = {
   footerInfo: FooterInfo;
   footerRights: FooterRightsProp;
-  
 };
 
 export type FooterInfoProp = {
@@ -326,7 +326,6 @@ export type FooterRightsProp = {
 export type FooterGridData = {
   footerGridOne: FooterGridOne;
   footerGridCols: FooterGridCols;
-  
 };
 
 type FooterGridOne = {
@@ -370,7 +369,6 @@ export type FooterRightsData = {
   footerRights: string;
 };
 
-
 export type TimelineHeading = {
   badge: string;
   heading: string;
@@ -402,7 +400,6 @@ export type HeroTimelineContentProps = {
   heading: string;
   text: string;
 };
-
 
 export type SectionHeader = {
   heading: string;
@@ -496,11 +493,11 @@ export type DropDownDoubleItemProp = {
 };
 
 export type DestinationRecordState = {
-  id: number,
-  city: string,
-  state: string,
-  zip: string
-}
+  id: number;
+  city: string;
+  state: string;
+  zip: string;
+};
 
 export type QuoteDeliveryInputProps = {
   deliveryZip: InputProps;
@@ -510,9 +507,8 @@ export type QuoteDeliveryInputProps = {
   deliverySearch: boolean;
   handleSelectDelivery: (el: DestinationRecordState, field: string) => void;
   destinationErrors: ErrorState;
-  updateDeliveryState: (newState: DestinationResultState) => void
+  updateDeliveryState: (newState: DestinationResultState) => void;
 };
-
 
 export type QuoteFormState = {
   showDestinationForm: boolean;
@@ -526,21 +522,19 @@ export type QuoteVehicleProps = {
   handleActiveStep: (state: number) => void;
 };
 
-
 export type PriorityItemsProp = {
   value: string;
 };
 
 export type VehicleSelectInputProps = {
-  years: QuoteYears
-  makes: VehicleMakes;
+  years?: QuoteYears;
+  makes?: VehicleMakes;
   models?: VehicleModels;
   label: string;
   id: string;
   name: string;
   defaultValue: string;
-  handleSelectChange?: (e: ChangeEvent) => void;
-  handleSelectClick?: (e: MouseEvent<HTMLSelectElement>) => void;
+  handleSelectChange?: (e: ChangeEvent<HTMLSelectElement>) => void;
 };
 
 type VehicleModels = {
@@ -549,15 +543,9 @@ type VehicleModels = {
   errors: VehicleDataError;
 };
 
-type VehicleYears = {
-  data: QuoteYears;
-  loading: boolean;
-  error: VehicleDataError;
-};
-
 export type QuoteYears = {
-  year: number
-}[]
+  year: number;
+}[];
 
 type VehicleMakes = {
   data: string[];
@@ -590,9 +578,9 @@ export type PhoneInputProps = {
 };
 
 export type PriorityListType = {
-  id: string,
-  value: string
-}[]
+  id: string;
+  value: string;
+}[];
 
 export type PriorityInputProps = {
   id: string;
@@ -602,7 +590,6 @@ export type PriorityInputProps = {
   priorityList: PriorityListType;
   priority: string;
 };
-
 
 export type ErrorState = {
   originError: string;
@@ -624,29 +611,6 @@ export type StepperProps = {
 type StepsArr = {
   title: string;
 }[];
-
-type Quote = {
-  price: number;
-  distance: number;
-  estimatedDays: string;
-  from: QuoteOrigin;
-  to: QuoteDelivery;
-  vehicleType: string;
-  carries: string;
-  operational: boolean;
-};
-
-type QuoteOrigin = {
-  zip: number;
-  city: string;
-  state: string;
-};
-
-type QuoteDelivery = {
-  zip: number;
-  city: string;
-  state: string;
-};
 
 export type InitialCheckoutDataProp = {
   transportForm: TransportForm;
@@ -698,55 +662,33 @@ type BillingAddress = {
   zipCode: string;
 };
 
-const SHOW_TRANSPORT = "SHOW_TRANSPORT";
-const HIDE_TRANSPORT = "HIDE_TRANSPORT";
-const SHOW_VEHICLEPICKUP = "SHOW_VEHICLEPICKUP";
-const HIDE_VEHICLEPICKUP = "HIDE_VEHICLEPICKUP";
-const SHOW_DELIVERY = "SHOW_DELIVERY";
-const HIDE_DELIVERY = "HIDE_DELIVERY";
-const SHOW_BOOKSHIPMENT = "SHOW_BOOKSHIPMENT";
-const HIDE_BOOKSHIPMENT = "HIDE_BOOKSHIPMENT";
-const SHOW_THANKYOU = "SHOW_THANKYOU"
-const HIDE_THANKYOU = "HIDE_THANKYOU"
-
 export type ActionType =
-  | typeof SHOW_TRANSPORT
-  | typeof HIDE_TRANSPORT
-  | typeof SHOW_VEHICLEPICKUP
-  | typeof HIDE_VEHICLEPICKUP
-  | typeof SHOW_DELIVERY
-  | typeof HIDE_DELIVERY
-  | typeof SHOW_BOOKSHIPMENT
-  | typeof HIDE_BOOKSHIPMENT
-  | typeof SHOW_THANKYOU
-  | typeof HIDE_THANKYOU
+  | "SHOW_TRANSPORT"
+  | "HIDE_TRANSPORT"
+  | "SHOW_VEHICLEPICKUP"
+  | "HIDE_VEHICLEPICKUP"
+  | "SHOW_DELIVERY"
+  | "HIDE_DELIVERY"
+  | "SHOW_BOOKSHIPMENT"
+  | "HIDE_BOOKSHIPMENT"
+  | "SHOW_THANKYOU"
+  | "HIDE_THANKYOU";
 
 export type CheckoutReducerAction = {
   type: ActionType;
   field: string;
   value: string | boolean;
 };
-// Set Errors
-const SET_STREET_ERROR = "SET_STREET_ERROR";
-const SET_ADDRESS_DETAIL_ERROR = "SET_ADDRESS_DETAIL_ERROR";
-const SET_ACCOMPANYING_NAME_ERROR = "SET_ACCOMPANYING_NAME_ERROR";
-const SET_ACCOMPANYING_PHONE_ERROR = "SET_ACCOMPANYING_PHONE_ERROR";
-
-// Clear Errors
-const CLEAR_STREET_ERROR = "CLEAR_STREET_ERROR";
-const CLEAR_ADDRESS_DETAIL_ERROR = "CLEAR_ADDRESS_DETAIL_ERROR";
-const CLEAR_ACCOMPANYING_NAME_ERROR = "CLEAR_ACCOMPANYING_NAME_ERROR";
-const CLEAR_ACCOMPANYING_PHONE_ERROR = "CLEAR_ACCOMPANYING_PHONE_ERROR";
 
 export type PickupErrorActionType =
-  | typeof SET_STREET_ERROR
-  | typeof SET_ADDRESS_DETAIL_ERROR
-  | typeof SET_ACCOMPANYING_NAME_ERROR
-  | typeof SET_ACCOMPANYING_PHONE_ERROR
-  | typeof CLEAR_STREET_ERROR
-  | typeof CLEAR_ADDRESS_DETAIL_ERROR
-  | typeof CLEAR_ACCOMPANYING_NAME_ERROR
-  | typeof CLEAR_ACCOMPANYING_PHONE_ERROR;
+  | "SET_STREET_ERROR"
+  | "SET_ADDRESS_DETAIL_ERROR"
+  | "SET_ACCOMPANYING_NAME_ERROR"
+  | "SET_ACCOMPANYING_PHONE_ERROR"
+  | "CLEAR_STREET_ERROR"
+  | "CLEAR_ADDRESS_DETAIL_ERROR"
+  | "CLEAR_ACCOMPANYING_NAME_ERROR"
+  | "CLEAR_ACCOMPANYING_PHONE_ERROR";
 
 export type VehiclePickupErrorAction = {
   type: PickupErrorActionType;
@@ -754,16 +696,11 @@ export type VehiclePickupErrorAction = {
   value: string;
 };
 
-const SET_TRANSPORT_DATA = "SET_TRANSPORT_DATA";
-const SET_PICKUP_DATA = "SET_PICKUP_DATA";
-const SET_DELIVERY_DATA = "SET_DELIVERY_DATA";
-const SET_BOOKING_DATA = "SET_BOOKING_DATA";
-
 export type CheckoutDataActionType =
-  | typeof SET_TRANSPORT_DATA
-  | typeof SET_PICKUP_DATA
-  | typeof SET_DELIVERY_DATA
-  | typeof SET_BOOKING_DATA;
+  | "SET_TRANSPORT_DATA"
+  | "SET_PICKUP_DATA"
+  | "SET_DELIVERY_DATA"
+  | "SET_BOOKING_DATA";
 
 export type CheckoutDataAction = {
   type: CheckoutDataActionType;
@@ -775,14 +712,14 @@ export type CheckoutTypeValues =
   TransportForm | VehiclePickupForm | VehicleDeliveryForm | BookShipmentForm;
 
 export type DeliveryErrorActionType =
-  | typeof SET_STREET_ERROR
-  | typeof SET_ADDRESS_DETAIL_ERROR
-  | typeof SET_ACCOMPANYING_NAME_ERROR
-  | typeof SET_ACCOMPANYING_PHONE_ERROR
-  | typeof CLEAR_STREET_ERROR
-  | typeof CLEAR_ADDRESS_DETAIL_ERROR
-  | typeof CLEAR_ACCOMPANYING_NAME_ERROR
-  | typeof CLEAR_ACCOMPANYING_PHONE_ERROR;
+  | "SET_STREET_ERROR"
+  | "SET_ADDRESS_DETAIL_ERROR"
+  | "SET_ACCOMPANYING_NAME_ERROR"
+  | "SET_ACCOMPANYING_PHONE_ERROR"
+  | "CLEAR_STREET_ERROR"
+  | "CLEAR_ADDRESS_DETAIL_ERROR"
+  | "CLEAR_ACCOMPANYING_NAME_ERROR"
+  | "CLEAR_ACCOMPANYING_PHONE_ERROR";
 
 export type VehicleDeliveryErrorAction = {
   type: DeliveryErrorActionType;
@@ -805,7 +742,7 @@ type VehicleDetails = {
   year: number | null;
   make: string | null;
   model: string | null;
-  condition?: string
+  condition?: string;
 };
 type ContactDetails = {
   email: string;
@@ -813,23 +750,8 @@ type ContactDetails = {
   phone: string;
 };
 
-const SET_PICKUPLOCATION = "SET_PICKUPLOCATION";
-const SET_DELIVERYLOCATION = "SET_DELIVERYLOCATION";
-const SET_TRANSPORTTYPE = "SET_TRANSPORTTYPE";
-
-const SET_VEHICLEYEAR = "SET_VEHICLEYEAR";
-const SET_VEHICLEMAKE = "SET_VEHICLEMAKE";
-const SET_VEHICLEMODEL = "SET_VEHICLEMODEL";
-const SET_CONTACTEMAIL = "SET_CONTACTEMAIL";
-const SET_PICKUPDATE = "SET_PICKUPDATE";
-const SET_PICKUPPHONE = "SET_PICKUPPHONE";
-
-const SET_DESTINATION = "SET_DESTINATION";
-const SET_VEHICLEDATA = "SET_VEHICLEDATA";
-const SET_CONTACTDATA = "SET_CONTACTDATA";
-
 export type QuoteActionType =
-  typeof SET_DESTINATION | typeof SET_VEHICLEDATA | typeof SET_CONTACTDATA;
+  "SET_DESTINATION" | "SET_VEHICLEDATA" | "SET_CONTACTDATA";
 
 export type QuoteDataAction = {
   type: QuoteActionType;
@@ -839,134 +761,137 @@ export type QuoteDataAction = {
 
 // type definitions for Stepper component
 
-const FIRST = 'FIRST';
-const SECOND = 'SECOND';
-const THIRD = 'THIRD';
+export type StepKeys = "FIRST" | "SECOND" | "THIRD";
+export type StepValues = number;
 
-export type StepKeys = typeof FIRST | typeof SECOND | typeof THIRD
-export type StepValues = number
+export type QuoteOfferCardProps = {
+  recordData: QuoteRecordData;
+  updateRecordOffer: (price: number | null, miles?: string) => void;
+  confirmQuote: () => void;
+};
+
+export type QuoteSideBarProps = {
+  recordData: QuoteRecordData | null;
+  // updateRecordOffer: (price: number | null, miles?: string) => void
+  updateRecordData: (props: { field: string; inputValue: string }) => void;
+};
 
 export type QuoteCardData = {
-  recordData: QuoteRecordData,
-  updateRecordOffer?: (price: number, miles: string) => void
-  updateRecordData: (props:{field: string, inputValue: string}) => void,
-  confirmQuote: (e: MouseEvent<HTMLButtonElement>) => void
-}
-
+  recordData: QuoteRecordData;
+  updateRecordOffer?: (price: number, miles: string) => void;
+  updateRecordData?: (props: { field: string; inputValue: string }) => void;
+  confirmQuote?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+};
 
 export type QuoteRecordData = {
-  pickupLocation: string,
-  deliveryLocation: string,
-  transportType: string,
-  year: number | null,
-  make: string,
-  model: string,
-  email: string,
-  pickupDate: string,
-  phone: string,
-  price: number | null,
-  miles: string,
-  condition: string
-  id: string
-}
-
+  pickupLocation: string;
+  deliveryLocation: string;
+  transportType: string;
+  year: number | null;
+  make: string;
+  model: string;
+  email: string;
+  pickupDate: string;
+  phone: string;
+  price: number | null;
+  miles: string;
+  condition: string;
+  id: string;
+};
 
 export type QuoteContactFormProp = {
-  handleActiveStep: (state: number) => void
-}
+  handleActiveStep: (state: number) => void;
+};
 
-const RESET_EMAIL = 'RESET_EMAIL'
-const RESET_PHONE = 'RESET_PHONE'
-
-export type ActionTypeInputError = typeof RESET_EMAIL | typeof RESET_PHONE;
+export type ActionTypeInputError = "RESET_EMAIL" | "RESET_PHONE";
 
 export type ResetInputAction = {
-  type: ActionTypeInputError,
-  field: string,
-  value: string
-}
+  type: ActionTypeInputError;
+  field: string;
+  value: string;
+};
 
 type InitialPortalState = {
-    showDashboard: boolean,
-    showShipments: boolean,
-    showQuotes: boolean
-}
+  showDashboard: boolean;
+  showShipments: boolean;
+  showQuotes: boolean;
+};
 
 export type PortaldData = {
-  header: PortalHeader,
-  statistics: PortalStatistics,
-  tableData: PortalTableData
-}
+  header: PortalHeader;
+  statistics: PortalStatistics;
+  tableData: PortalTableData;
+};
 
 type PortalHeader = {
-  heading: string,
-  text: string
-}
+  heading: string;
+  text: string;
+};
 
 type PortalStatistics = {
-  id: number,
-  stat: number,
-  text: string
-}[]
+  id: number;
+  stat: number;
+  text: string;
+}[];
 
 type PortalTableData = {
-  heading: string,
-  link: string,
-  tableHead: PortalTableHead,
-  tableBody: PortalTableBody
-}
+  heading: string;
+  link: string;
+  tableHead: PortalTableHead;
+  tableBody: PortalTableBody;
+};
 
 type PortalTableHead = {
-      id: number,
-      col: string
-}[]
+  id: number;
+  col: string;
+}[];
 
 type PortalTableBody = {
-  id: number,
-  row: DashboardTableRow | ShipmentTableRow | QuoteTableRow
-}[]
+  id: number;
+  row: DashboardTableRow | ShipmentTableRow | QuoteTableRow;
+}[];
 
 type QuoteTableRow = {
-  quoteId: string,
-  email: string,
-  pickupLocation: string,
-  deliveryLocation: string,
-  vehicle: string,
-  price: string
-}
+  quoteId: string;
+  email: string;
+  pickupLocation: string;
+  deliveryLocation: string;
+  vehicle: string;
+  price: string;
+};
 
 type ShipmentTableRow = {
-  orderId: string,
-  customer: string,
-  vehicle: string,
-  total: string,
-}
+  orderId: string;
+  customer: string;
+  vehicle: string;
+  total: string;
+};
 
 type DashboardTableRow = {
-  name: string,
-  vehicle: string,
-  transportRoute?: string,
-  status: string,
-  deadline: string
-}
+  name: string;
+  vehicle: string;
+  transportRoute?: string;
+  status: string;
+  deadline: string;
+};
 
 export type CardProps = {
-  statistic: number,
-  text: string,
-  id: number
-}
+  statistic: number;
+  text: string;
+  id: number;
+};
 
 export type TableHeadProps = {
-  id: number,
-  text: string
-}
+  id: number;
+  text: string;
+};
 
 export type TableRowProps = {
-  dashboardRow?: TableRow,
-  shipmentsRow?: ShipmentTableRow,
-  quotesRow: QuoteTableRow,
-  portalState: InitialPortalState
-}
+  dashboardRow?: TableRow;
+  shipmentsRow?: ShipmentTableRow;
+  quotesRow: QuoteTableRow;
+  portalState: InitialPortalState;
+};
 
 // type QuoteTableRow = {
 //     quoteId: string,
@@ -977,51 +902,41 @@ export type TableRowProps = {
 //     price: string
 // }
 
-
 type TableRow = {
-  name: string,
-  vehicle: string,
-  transportRoute?: string,
-  status: string,
-  deadline: string
-}
+  name: string;
+  vehicle: string;
+  transportRoute?: string;
+  status: string;
+  deadline: string;
+};
 
-const CheckBadge = 'CheckBadge'
-const RouteIcon = 'RouteIcon'
-const TruckIcon = 'TruckIcon'
-const MapPinCheck = 'MapPinCheck'
-const ClockIcon = 'ClockIcon'
-const MessageSquareIcon = 'MessageSquareIcon'
-const ChevronRight = 'ChevronRight'
-const DetailsDivider = 'DetailsDivider'
-const PlusIcon = 'PlusIcon'
-const SportCarIcon = 'SportCarIcon'
-const SteeringWheelIcon = 'SteeringWheelIcon'
-const MapMarkerDistanceIcon = 'MapMarkerDistanceIcon'
-
-export type RecordKeyType = typeof CheckBadge | typeof RouteIcon | typeof TruckIcon
-export type RecordValueType = React.FC
+export type RecordKeyType = "CheckBadge" | "RouteIcon" | "TruckIcon";
+export type RecordValueType = React.FC;
 
 // ----------------------------------------------------
 
-export type RecordKeys = typeof CheckBadge | typeof MapPinCheck | typeof ClockIcon | typeof TruckIcon | typeof MessageSquareIcon
+export type RecordKeys =
+  | "CheckBadge"
+  | "MapPinCheck"
+  | "ClockIcon"
+  | "TruckIcon"
+  | "MessageSquareIcon";
 
 // -------------------------------------------------------------
 // RecordKeys for global types
 
-export type RecordKeysType = 
-  typeof CheckBadge |
-  typeof RouteIcon |
-  typeof TruckIcon |
-  typeof MapPinCheck |
-  typeof ClockIcon |
-  typeof MessageSquareIcon |
-  typeof ChevronRight |
-  typeof DetailsDivider |
-  typeof PlusIcon |
-  typeof SportCarIcon |
-  typeof SteeringWheelIcon |
-  typeof MapMarkerDistanceIcon
+export type RecordKeysType =
+  | "CheckBadge"
+  | "RouteIcon"
+  | "TruckIcon"
+  | "MapPinCheck"
+  | "ClockIcon"
+  | "MessageSquareIcon"
+  | "ChevronRight"
+  | "DetailsDivider"
+  | "PlusIcon"
+  | "SportCarIcon"
+  | "SteeringWheelIcon"
+  | "MapMarkerDistanceIcon";
 
-
-export type RecordValues = React.FC
+export type RecordValues = React.FC;

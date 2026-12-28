@@ -16,11 +16,10 @@ export const usePortalState = () => {
   const [portalState, setPortalState] =
     useState<InitialPortalState>(initialPortalState);
 
-  const updatePortalState = (e: MouseEvent<HTMLButtonElement>) => {
-    console.log(`Button ${e.target.name} has been clicked!`);
+  const updatePortalState = (e: React.MouseEvent<HTMLButtonElement>) => {
     // dashboard_button
     // setPortalState(state)
-    switch (e.target.name) {
+    switch (e.currentTarget.name) {
       case "dashboard_button":
         if (portalState.showDashboard) {
           return;
