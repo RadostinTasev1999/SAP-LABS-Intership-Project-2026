@@ -7,14 +7,7 @@ export default function MobileNavigation() {
     <nav className="flex-1 px-2 py-4">
       <ul className="space-y-1">
         {mobileDrawer.map((el) => (
-          <MobileDrawerListItem
-            key={el.id}
-            heading={el.heading}
-            icon={el.icon}
-            list={el.list}
-            url={el.url}
-            text={el.text}
-          />
+          <MobileDrawerListItem key={el.id} url={el.url} text={el.text} />
         ))}
       </ul>
     </nav>

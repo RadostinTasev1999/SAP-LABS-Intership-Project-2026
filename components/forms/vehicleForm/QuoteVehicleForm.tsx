@@ -9,9 +9,7 @@ import ArrowRight from "@/components/shared/icons/ArrowRight";
 import VehicleSelectInput from "./VehicleSelectInput";
 
 import { QuoteVehicleProps } from "@/lib/definitions";
-
-import { QuoteContext } from "@/components/providers/QuoteProvider";
-import { useContext } from "react";
+import { useQuoteContext } from "@/components/providers/QuoteProvider";
 
 import { ChangeEvent, useState } from "react";
 
@@ -26,8 +24,7 @@ export default function QuoteVehicleForm({
   showQuoteForm,
   handleActiveStep,
 }: QuoteVehicleProps) {
-  const { handleVehicleErrors, dispatchQuoteDataState } =
-    useContext(QuoteContext);
+  const { handleVehicleErrors, dispatchQuoteDataState } = useQuoteContext();
 
   // submit button state
   const [isDisabled, setIsDisabled] = useState(false);
@@ -216,11 +213,13 @@ export default function QuoteVehicleForm({
         <div className="flex items-center">
           <button
             onClick={vehicleComplete}
-            className={`inline-flex w-full items-center justify-center rounded-md px-[14px] py-[11px] gap-2 mt-2.5 text-base font-bold text-white transition-all hover:-translate-y-0.5  ${isDisabled ? "bg-slate-300 hover:bg-slate-400" : "bg-slate-900 hover:bg-slate-800"}`}
+            className={`inline-flex h-11 w-full min-w-0 flex-nowrap items-center justify-center gap-1 whitespace-nowrap rounded-md px-1 mt-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 sm:gap-2 sm:px-3 sm:text-sm lg:gap-1 lg:px-2 lg:text-xs xl:gap-2 xl:px-[14px] xl:text-base ${isDisabled ? "bg-slate-300 hover:bg-slate-400" : "bg-slate-900 hover:bg-slate-800"}`}
             disabled={isDisabled}
           >
             Enter Contact
-            <ArrowRight />
+            <span className="hidden shrink-0 sm:inline-flex">
+              <ArrowRight />
+            </span>
           </button>
         </div>
       </div>

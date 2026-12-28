@@ -12,27 +12,9 @@ export default function DesktopNav() {
       <ul className="flex items-center gap-6 font-semibold text-sm">
         {/* Home */}
 
-        {desktopNav.map((el) => {
-          const dropDownSingle = el.dropDownSingle
-            ? el.dropDownSingle
-            : undefined;
-
-          const dropDownDouble = el.dropDownDouble
-            ? el.dropDownDouble
-            : undefined;
-
-          return (
-            <NavListItem
-              key={el.id}
-              id={el.id}
-              url={el.url}
-              text={el.text}
-              icon={el.icon}
-              dropDownSingle={dropDownSingle}
-              dropDownDouble={dropDownDouble}
-            />
-          );
-        })}
+        {desktopNav.map((el) => (
+          <NavListItem key={el.id} url={el.url} text={el.text} />
+        ))}
       </ul>
     </nav>
   );

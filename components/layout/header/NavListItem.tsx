@@ -1,37 +1,19 @@
 import Link from "next/link";
-import ChevronIcon from "@/components/shared/icons/ChevronIcon";
 
 import { NavListItemProps } from "@/lib/definitions";
 
-import DropDownSingle from "./DropDownSingle";
-import DropDownDouble from "./DropDownDouble";
-
-export default function NavListItem({
-  id,
-  url,
-  text,
-  icon,
-  dropDownSingle,
-  dropDownDouble,
-}: NavListItemProps) {
+export default function NavListItem({ url, text }: NavListItemProps) {
   return (
     <li className="relative group py-2">
       {/* Dropdown Trigger */}
       <Link
         href={url}
-        className="inline-flex items-center gap-1 hover:text-blue-600"
+        className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-blue-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
       >
         {text}
-        {icon === "chevron" ? <ChevronIcon /> : ""}
       </Link>
 
       {/* DropDown Card container without Heading*/}
-      {id !== 2 && dropDownSingle && (
-        <DropDownSingle dropDownSingle={dropDownSingle} />
-      )}
-      {id === 2 && dropDownDouble && (
-        <DropDownDouble dropDownDouble={dropDownDouble} />
-      )}
     </li>
   );
 }

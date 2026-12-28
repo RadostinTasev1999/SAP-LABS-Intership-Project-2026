@@ -18,200 +18,54 @@ export const appHeader = {
     {
       id: 1,
       url: "/",
-      icon: "chevron",
-      text: "How Car Shipping Works",
-      dropDownSingle: [
-        {
-          id: 1,
-          url: "/",
-          text: "Car Shipping Costs",
-        },
-        {
-          id: 2,
-          url: "/",
-          text: "Car Shipping Preparation",
-        },
-      ],
+      text: "Services",
     },
     {
       id: 2,
       url: "/",
-      icon: "chevron",
-      text: "Car Shipping Services",
-      dropDownDouble: [
-        {
-          id: 1,
-          heading: "What we offer",
-          menuItems: [
-            {
-              id: 1,
-              text: "Door to Door Auto Transport",
-            },
-            {
-              id: 2,
-              text: "Open Carrier Car Shipping",
-            },
-            {
-              id: 3,
-              text: "Enclosed Car Shipping",
-            },
-            {
-              id: 4,
-              text: "Expedite Car Shipping",
-            },
-            {
-              id: 5,
-              text: "Truck & Oversized transport",
-            },
-          ],
-        },
-        {
-          id: 2,
-          heading: "Who we serve",
-          menuItems: [
-            {
-              id: 1,
-              text: "Classic & Exotic Car Owners",
-            },
-            {
-              id: 2,
-              text: "College Students",
-            },
-            {
-              id: 3,
-              text: "Military",
-            },
-            {
-              id: 4,
-              text: "Motorcycle Enthusiasts",
-            },
-            {
-              id: 5,
-              text: "Moving & Relocation",
-            },
-            {
-              id: 6,
-              text: "Online Car Buyers",
-            },
-          ],
-        },
-      ],
+      text: "How it Works",
     },
     {
       id: 3,
       url: "/",
-      icon: "chevron",
-      text: "Why Choose Us",
-      dropDownSingle: [
-        {
-          id: 1,
-          url: "/",
-          text: "Vision and Mission",
-        },
-      ],
+      text: "About",
+    },
+    {
+      id: 4,
+      url: "/",
+      text: "FAQ",
+    },
+    {
+      id: 5,
+      url: "/",
+      text: "Contact",
     },
   ],
   mobileDrawer: [
     {
       id: 1,
-      icon: "chevron-right",
-      list: [
-        {
-          id: 1,
-          url: "/",
-          text: "Enclosed Car Transport",
-        },
-        {
-          id: 2,
-          url: "/",
-          text: "Car Transport",
-        },
-        {
-          id: 3,
-          url: "/",
-          text: "Supercar Transport",
-        },
-        {
-          id: 4,
-          url: "/",
-          text: "Classic Car Transport",
-        },
-        {
-          id: 5,
-          url: "/",
-          text: "Emergency vehicle transport",
-        },
-      ],
-      heading: "Transport Services",
+      url: "/",
+      text: "Services",
     },
     {
       id: 2,
-      icon: "chevron-right",
-      list: [
-        {
-          id: 1,
-          url: "/",
-          text: "Belgium to Spain",
-        },
-        {
-          id: 2,
-          url: "/",
-          text: "Germany to Spain",
-        },
-        {
-          id: 3,
-          url: "/",
-          text: "Netherlands to Spain",
-        },
-        {
-          id: 4,
-          url: "/",
-          text: "Spain to Germany",
-        },
-        {
-          id: 5,
-          url: "/",
-          text: "Spain to Netherlands",
-        },
-      ],
-      heading: "Routes",
+      url: "/",
+      text: "How it Works",
     },
     {
       id: 3,
-      icon: "chevron-right",
-      list: [
-        {
-          id: 1,
-          url: "/",
-          text: "Belgium",
-        },
-        {
-          id: 2,
-          url: "/",
-          text: "France",
-        },
-        {
-          id: 3,
-          url: "/",
-          text: "Germany",
-        },
-        {
-          id: 4,
-          url: "/",
-          text: "Italy",
-        },
-        {
-          id: 5,
-          url: "/",
-          text: "Monaco",
-        },
-      ],
-      heading: "Destinations",
+      url: "/",
+      text: "About",
     },
     {
       id: 4,
       url: "/",
-      text: "Request a Quote",
+      text: "FAQ",
+    },
+    {
+      id: 5,
+      url: "/",
+      text: "Contact",
     },
   ],
 };

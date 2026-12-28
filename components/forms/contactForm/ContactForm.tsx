@@ -105,7 +105,7 @@ export default function QuoteContactForm({
         Enter Your Contact Details
       </h1>
 
-      <div className="grid grid-cols-2 gap-[14px]">
+      <div className="grid grid-cols-1 gap-[14px] sm:grid-cols-2">
         {/* Col 1 email */}
 
         <EmailInput
@@ -145,7 +145,7 @@ export default function QuoteContactForm({
           ) : (
             <button
               onClick={contactComplete}
-              className={`inline-flex w-full items-center justify-center rounded-md bg-green-600 px-[14px] py-[11px] gap-2 mt-2.5 text-base font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-green-500 ${isDisabled ? "bg-slate-400 hover:bg-slate-600" : ""}`}
+              className={`inline-flex h-11 w-full flex-nowrap items-center justify-center gap-2 whitespace-nowrap rounded-md bg-green-600 px-[14px] mt-2.5 text-base font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-green-500 sm:text-sm lg:gap-1 lg:px-2 lg:text-xs xl:gap-2 xl:px-[14px] xl:text-base ${isDisabled ? "bg-slate-400 hover:bg-slate-600" : ""}`}
               disabled={isDisabled}
             >
               Calculate Quote

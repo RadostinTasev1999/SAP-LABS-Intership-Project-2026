@@ -810,7 +810,7 @@ export default function BookshipmentForm() {
             </div>
             <button
               type="button"
-              className="mt-6 w-full max-w-sm rounded-md bg-blue-500 px-4 py-2.5 text-lg italic font-bold text-white transition hover:bg-green-600"
+              className="mt-6 w-full max-w-sm rounded-md bg-blue-500 px-4 py-2.5 text-lg italic font-bold text-white transition hover:bg-blue-600"
             >
               PayPal
             </button>

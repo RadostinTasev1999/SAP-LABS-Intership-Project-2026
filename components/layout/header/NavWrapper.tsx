@@ -16,12 +16,10 @@ export default function NavWrapper() {
   const [showMenu, setShowMenu] = useState(false);
 
   const onMobileOpen = () => {
-    console.log("Hamburger clicked!");
     setShowMenu(true);
   };
 
   const onMobileClose = () => {
-    console.log("Close button clicked!");
     setShowMenu(false);
   };
 

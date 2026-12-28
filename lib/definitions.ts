@@ -21,12 +21,8 @@ export type AppHeaderProps = {
 };
 
 export type NavListItemProps = {
-  id: number;
   url: string;
   text: string;
-  icon?: string;
-  dropDownSingle?: DropDownMenu;
-  dropDownDouble?: DropDownDoubleMenu;
 };
 
 export type MobileDrawerProps = {
@@ -46,15 +42,6 @@ export type AppHeaderData = {
 
 export type MobileDrawer = {
   id: number;
-  heading?: string;
-  icon?: string;
-  list?: DrawerList;
-  url?: string;
-  text?: string;
-}[];
-
-type DrawerList = {
-  id: number;
   url: string;
   text: string;
 }[];
@@ -63,9 +50,6 @@ export type DesktopNav = {
   id: number;
   url: string;
   text: string;
-  icon?: string;
-  dropDownSingle?: DropDownMenu;
-  dropDownDouble?: DropDownDoubleMenu;
 }[];
 
 type DropDownMenu = {
@@ -90,11 +74,8 @@ export type MobileDrawerBtnProp = {
 };
 
 export type MobileDrawerListData = {
-  heading?: string;
-  icon?: string;
-  list?: MobileListItems;
-  url?: string;
-  text?: string;
+  url: string;
+  text: string;
 };
 
 type MobileListItems = {
