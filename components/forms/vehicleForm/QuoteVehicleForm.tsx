@@ -150,6 +150,10 @@ export default function QuoteVehicleForm({
       field: "vehicleDetails",
       value: data,
     });
+    // Reset input fields
+    setSelectedYear(null);
+    setSelectedMake(null);
+    setSelectedModel(null);
     // Hide Vehicle form
     hideQuoteForm({
       type: "HIDE_VEHICLE",
