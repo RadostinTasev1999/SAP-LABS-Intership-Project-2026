@@ -1,9 +1,14 @@
 "use client";
 
+import { HeroServiceDetails, HeroServiceIntro } from "@/lib/definitions";
 import { createContext, useContext } from "react";
-import { ServiceInfoType } from "@/features/hooks/landingPage/useFetchServiceInfo";
 
-export const ServiceContext = createContext<ServiceInfoType | null>(null);
+type ServiceContextType = {
+  serviceIntro: HeroServiceIntro;
+  serviceDetails: HeroServiceDetails;
+};
+
+export const ServiceContext = createContext<ServiceContextType | null>(null);
 
 export const useServiceContext = () => {
   const context = useContext(ServiceContext);
