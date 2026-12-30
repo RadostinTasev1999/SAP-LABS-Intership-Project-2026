@@ -11,7 +11,7 @@ export default function HeroServiceDetail({
 }: HeroServiceDetailProps) {
   return (
     <details className="group">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg border border-transparent py-2.5 text-left text-sm font-medium outline-none transition-all">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-950 transition-colors hover:bg-blue-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
         {/* Details icon + heading */}
         <DetailsItemHeading Icon={Icon} heading={heading} />
         {/* Plus icon */}

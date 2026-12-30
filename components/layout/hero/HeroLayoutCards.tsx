@@ -1,13 +1,11 @@
 import CardDivider from "@/components/shared/divider/CardDivider";
-import HeroCard from "./HeroCard";
 import CheckBadge from "@/components/shared/icons/CheckBadge";
 import RouteIcon from "@/components/shared/icons/RouteIcon";
 import TruckIcon from "@/components/shared/icons/TruckIcon";
-import ChevronRight from "@/components/shared/icons/ChevronRight";
+import HeroCard from "./HeroCard";
 
+import { RecordKeyType, RecordValueType } from "@/lib/definitions";
 import { Fragment } from "react";
-import { RecordKeyType } from "@/lib/definitions";
-import { RecordValueType } from "@/lib/definitions";
 
 import { useLandingpageContext } from "@/lib/context/LandingPageContext";
 
@@ -27,7 +25,7 @@ export default function HeroLayoutCards() {
   };
 
   return (
-    <div className="mx-auto flex flex-col sm:flex-row w-full max-w-7xl items-center justify-between px-6 py-6 md:px-8 md:py-8 lg:px-10 lg:py-10 rounded-b-2xl  bg-blue-50/90">
+    <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between rounded-b-3xl border-x border-b border-white/70 bg-white/90 px-6 py-6 backdrop-blur-md sm:flex-row md:px-8 md:py-8 lg:px-10 lg:py-10">
       {layoutCardData.map((el, index) => {
         const IconInstance = getIcon(el.icon);
 
@@ -37,8 +35,6 @@ export default function HeroLayoutCards() {
               Icon={IconInstance}
               title={el.title}
               description={el.description}
-              link={el.link}
-              LinkIcon={<ChevronRight />}
             />
             {index < 2 && <CardDivider />}
           </Fragment>

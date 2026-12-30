@@ -10,7 +10,7 @@ export default function HeroServiceHeading() {
   const heading = serviceIntro.heading;
 
   return (
-    <h2 className="text-3xl font-bold leading-tight text-slate-900">
+    <h2 className="text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
       {heading}
     </h2>
   );

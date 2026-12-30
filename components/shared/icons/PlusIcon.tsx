@@ -10,7 +10,7 @@ export default function PlusIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-4 shrink-0 text-gray-500 transition-transform duration-200 group-open:rotate-180 [&>path:last-child]:transition-opacity [&>path:last-child]:duration-200 group-open:[&>path:last-child]:opacity-0"
+      className="size-4 shrink-0 text-blue-700 transition-transform duration-200 group-open:rotate-180 [&>path:last-child]:transition-opacity [&>path:last-child]:duration-200 group-open:[&>path:last-child]:opacity-0"
       aria-hidden="true"
     >
       <path d="M5 12h14" />

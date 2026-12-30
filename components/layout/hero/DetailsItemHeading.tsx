@@ -8,7 +8,7 @@ export default function DetailsItemHeading({
     <span className="flex items-center gap-4">
       {/* Package icon */}
       <span
-        className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gray-200"
+        className="flex size-10 shrink-0 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-blue-700"
         aria-hidden="true"
       >
         {Icon}

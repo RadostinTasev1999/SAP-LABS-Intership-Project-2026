@@ -6,7 +6,7 @@ export default function AboutValuesCard({
   text,
 }: AboutValuesCardProps) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-xl text-sm shadow-xs p-6 space-y-4 border border-slate-400 backdrop-blur-sm bg-white/80">
+    <div className="flex flex-col space-y-4 overflow-hidden rounded-3xl border border-white/70 bg-white/90 p-6 text-sm shadow-lg shadow-slate-900/5 backdrop-blur-md sm:p-8">
       <div className="flex items-center gap-4">
         <div className="rounded-full p-3">
           {/* svg */}
