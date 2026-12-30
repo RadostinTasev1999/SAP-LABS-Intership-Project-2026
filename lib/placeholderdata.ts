@@ -1,3 +1,4 @@
+import { Mail, Phone } from "lucide-react";
 import DetailsDivider from "@/components/shared/divider/DetailsDivider";
 import ChevronRight from "@/components/shared/icons/ChevronRight";
 import PlusIcon from "@/components/shared/icons/PlusIcon";
@@ -8,6 +9,7 @@ import MapMarkerDistanceIcon from "@/components/shared/icons/MapMarkerDistance";
 import { PageDataType } from "@/lib/context/LandingPageContext";
 import { HeroAboutType } from "@/features/hooks/landingPage/useAboutInfo";
 import { ServiceInfoType } from "@/features/hooks/landingPage/useFetchServiceInfo";
+import { CarFront, Check, ShieldCheck, MapPin } from "lucide-react";
 
 export const appHeader = {
   desktopCta: {
@@ -17,27 +19,27 @@ export const appHeader = {
   desktopNav: [
     {
       id: 1,
-      url: "/",
+      url: "/#hero-services",
       text: "Services",
     },
     {
       id: 2,
-      url: "/",
+      url: "/#hero-timeline",
       text: "How it Works",
     },
     {
       id: 3,
-      url: "/",
+      url: "/#hero-about",
       text: "About",
     },
     {
       id: 4,
-      url: "/",
+      url: "/#hero-faq",
       text: "FAQ",
     },
     {
       id: 5,
-      url: "/",
+      url: "/#hero-contact",
       text: "Contact",
     },
   ],
@@ -59,12 +61,12 @@ export const appHeader = {
     },
     {
       id: 4,
-      url: "/",
+      url: "/#hero-faq",
       text: "FAQ",
     },
     {
       id: 5,
-      url: "/",
+      url: "/#hero-contact",
       text: "Contact",
     },
   ],
@@ -235,27 +237,21 @@ export const mainSectionData: PageDataType = {
     {
       id: 1,
       icon: "CheckBadge",
-      link: "Get Quote",
       title: "Ship your car safe & secure",
-      linkIcon: "ChevronRight",
       description:
         "Get a quote through our state-of-the-art car shipping cost calculator, and we will connect you with an experienced, reputable driver.",
     },
     {
       id: 2,
       icon: "RouteIcon",
-      link: "Door-to-door Service",
       title: "No-hassle car transport",
-      linkIcon: "ChevronRight",
       description:
         "We coordinate your door-to-door car shipping order from start to finish and manage your car transportation with care and respect.",
     },
     {
       id: 3,
       icon: "TruckIcon",
-      link: " Moving calculator",
       title: "More than an auto transport company",
-      linkIcon: "ChevronRight",
       description:
         "We offer resources for local car sellers, car dealerships, and clients looking to connect with moving companies.",
     },
@@ -263,34 +259,44 @@ export const mainSectionData: PageDataType = {
 };
 
 export const heroTimeline = {
+  sectionHeader: {
+    heading: "A simple process",
+    sub_heading: "From quote to delivery",
+    text: "Share your route and vehicle details, confirm your transport plan, then let us coordinate pickup and delivery with your carrier.",
+  },
   timelineSteps: [
     {
       id: 1,
-      text: "Use our free instant quote calculator to get an estimate or call a Montway advisor at (844) 748-4550. When you’re ready to book, just follow the directions in your email or give us a  call. At booking, a representative will review your shipment information and confirm your order. No payment is required until your shipment is scheduled for pickup. ",
+      text: "Provide your pickup and delivery locations along with your vehicle and contact details to receive a transport quote",
       count: "Step 1",
-      heading: "Get an instant quote and book your order",
+      heading: "Request a Quote",
     },
     {
       id: 2,
-      text: "Schedule your pickup date, time and an easy-to-access pickup location with your trucker. You can even release your car while you’re at work.",
+      text: "Choose your preferred transport option and complete your shipment booking",
       count: "Step 2",
-      heading: "We pick up your vehicle",
+      heading: "Review & Book",
     },
     {
       id: 3,
-      text: "Reuniting you and your vehicle is an exciting moment—and one we look forward to at Montway! Your trucker will call you when your vehicle is almost home so you can greet them both right at your own driveway (or a nearby agreed-upon location).",
+      text: "We coordinate with the transport carrier to arrange your vehicle's pickup and delivery",
       count: "Step 3",
-      heading: "Receive your vehicle",
+      heading: "Pickup & Delivery",
     },
   ],
   timelineHeading: {
-    text: "From strategy to execution, our process ensures we create custom marketing plans that drive results. We understand your goals, tailor our approach, and execute with precision to deliver measurable success.",
-    badge: "Process",
-    heading: "Our Process",
+    text: "We make international car shipping simple and straightforward. From requesting your quote to final delivery, our team helps coordinate every step of the process.",
+    badge: "How it works",
+    heading: "Three steps to ship your vehicle",
   },
 };
 
 export const heroAbout: HeroAboutType = {
+  sectionHeader: {
+    header: "Why choose SHIPPERS OS",
+    sub_header: "Vehicle shipping, made easier",
+    text: "From verified carriers and shipment updates to support from real advisors, we help make every step of your vehicle’s journey easier to manage.",
+  },
   valueCards: [
     {
       id: 1,
@@ -323,13 +329,14 @@ export const heroAbout: HeroAboutType = {
       heading: "Concierge Support",
     },
   ],
-  sectionHeader: {
-    text: "These principles guide everything we do, from how we develop our products to how we interact with our customers and each other.",
-    heading: "Why choose SHIPPERS OS",
-  },
 };
 
 export const heroService: ServiceInfoType = {
+  sectionHeader: {
+    header: "Car shipping costs",
+    sub_header: "What affects your transport quote?",
+    text: "Your quote can vary based on your vehicle’s size and condition, the route, transport type, carrier availability, and when you ship.",
+  },
   serviceIntro: {
     url: "/",
     icon: "ChevronRight",
@@ -1082,5 +1089,223 @@ export const quotesTableCols = [
   {
     id: 7,
     col: "Miles",
+  },
+];
+
+export const heroServiceData = {
+  sectionHeader: {
+    header: "Vehicle transport services",
+    sub_header: "The right way to move your vehicle",
+    text: `Choose the transport option that fits your vehicle, then coordinate a
+        convenient pickup and delivery plan with your carrier.`,
+  },
+  serviceCards: [
+    {
+      id: 1,
+      icon: CarFront,
+      badge: "Popular and practical",
+      heading: "Open car transport",
+      description: `Your vehicle travels on an open carrier, similar to the trucks
+              commonly used to deliver new cars. It is a widely available
+              option for everyday vehicles.`,
+      checkIcon: Check,
+      cardFacts: [
+        {
+          id: 1,
+          fact: "A practical choice for most standard vehicles",
+        },
+        {
+          id: 2,
+          fact: `Your vehicle is exposed to normal outdoor conditions during
+                transit`,
+        },
+      ],
+    },
+    {
+      id: 2,
+      icon: ShieldCheck,
+      badge: "Added coverage from the elements",
+      heading: "Enclosed car transport",
+      description: `Your vehicle travels inside an enclosed trailer, shielded from
+              weather and road debris. This option is often selected for
+              classic, luxury, or specialty vehicles.`,
+      checkIcon: Check,
+      cardFacts: [
+        {
+          id: 1,
+          fact: "Protection from exposure to weather and road debris",
+        },
+        {
+          id: 2,
+          fact: "Carrier availability and timing can differ from open transport",
+        },
+      ],
+    },
+    // <CarFront aria-hidden="true" size={25} />
+  ],
+  serviceDetails: {
+    motto: "From first mile to last",
+    heading: "Pickup and delivery, coordinated",
+    description: `Agree on accessible locations and timing with your carrier.
+                Exact arrangements depend on your route and local access.`,
+    detailsCards: [
+      {
+        id: 1,
+        icon: MapPin,
+        heading: "Choose a meeting point",
+        description: `Share pickup and drop-off addresses. If a large carrier cannot safely
+          reach a street, arrange a nearby accessible location together.`,
+      },
+      {
+        id: 2,
+        icon: MapPin,
+        heading: "Coordinate your delivery",
+        description: `Confirm the delivery address and timing with your carrier. If a truck cannot safely
+          reach the address, arrange a nearby accessible meeting point together.`,
+      },
+    ],
+  },
+};
+
+export const faqData = {
+  sectionHeader: {
+    heading: "FAQ",
+    sub_heading: "Questions about vehicle shipping?",
+    text: "Find helpful answers about quotes, transport options, and what to expect along the way.",
+  },
+  faqItems: [
+    {
+      id: 1,
+      question: "What affects the cost of shipping a vehicle?",
+      answer:
+        "Pricing depends on factors such as the pickup and delivery locations, vehicle size and condition, transport type, and your timing. Request a quote with your route details for an estimate tailored to your shipment.",
+    },
+    {
+      id: 2,
+      question: "Open vs. enclosed transport?",
+      answer:
+        "Open transport is a popular option for everyday vehicles. Enclosed transport carries vehicles inside a covered trailer and can be a good fit for classic, luxury, or other high-value vehicles that need added protection from the elements.",
+    },
+    {
+      id: 3,
+      question: "How does the vehicle shipping process work?",
+      answer:
+        "Start with a quote and choose the option that works for you. Once your shipment is arranged, you’ll coordinate pickup details with the carrier, receive updates during transit, and confirm delivery when your vehicle arrives.",
+    },
+    {
+      id: 4,
+      question: "Can you transport a vehicle that does not run?",
+      answer:
+        "In many cases, non-running vehicles can be transported, but equipment and carrier availability may differ. Let us know the vehicle’s condition when requesting your quote so the right arrangements can be made.",
+    },
+    {
+      id: 5,
+      question: "How should I prepare my vehicle for pickup?",
+      answer:
+        "Before pickup, remove personal items and make sure the carrier knows about any operational issues or special handling needs. You’ll also review the vehicle’s condition with the carrier at pickup and delivery.",
+    },
+    {
+      id: 6,
+      question: "When will my vehicle be picked up and delivered?",
+      answer:
+        "Pickup and transit timing varies based on your route, carrier availability, and other shipment details. Your carrier will coordinate the schedule with you and share updates as your vehicle is on its way.",
+    },
+  ],
+  additionalInfo: {
+    heading: "Still have a question?",
+    text: "Get in touch and we will help you plan your shipment.",
+    linkText: "Contact support",
+  },
+};
+
+export const faqItems = [
+  {
+    id: 1,
+    question: "What affects the cost of shipping a vehicle?",
+    answer:
+      "Pricing depends on factors such as the pickup and delivery locations, vehicle size and condition, transport type, and your timing. Request a quote with your route details for an estimate tailored to your shipment.",
+  },
+  {
+    id: 2,
+    question: "Open vs. enclosed transport?",
+    answer:
+      "Open transport is a popular option for everyday vehicles. Enclosed transport carries vehicles inside a covered trailer and can be a good fit for classic, luxury, or other high-value vehicles that need added protection from the elements.",
+  },
+  {
+    id: 3,
+    question: "How does the vehicle shipping process work?",
+    answer:
+      "Start with a quote and choose the option that works for you. Once your shipment is arranged, you’ll coordinate pickup details with the carrier, receive updates during transit, and confirm delivery when your vehicle arrives.",
+  },
+  {
+    id: 4,
+    question: "Can you transport a vehicle that does not run?",
+    answer:
+      "In many cases, non-running vehicles can be transported, but equipment and carrier availability may differ. Let us know the vehicle’s condition when requesting your quote so the right arrangements can be made.",
+  },
+  {
+    id: 5,
+    question: "How should I prepare my vehicle for pickup?",
+    answer:
+      "Before pickup, remove personal items and make sure the carrier knows about any operational issues or special handling needs. You’ll also review the vehicle’s condition with the carrier at pickup and delivery.",
+  },
+  {
+    id: 6,
+    question: "When will my vehicle be picked up and delivered?",
+    answer:
+      "Pickup and transit timing varies based on your route, carrier availability, and other shipment details. Your carrier will coordinate the schedule with you and share updates as your vehicle is on its way.",
+  },
+];
+
+export const additionalFaqInfo = {
+  heading: "Still have a question?",
+  text: "Get in touch and we will help you plan your shipment.",
+  linkText: "Contact support",
+};
+
+export const contactInfoData = {
+  sectionHeader: {
+    heading: "Contact",
+    sub_heading: "We are here to help",
+    text: "Have a question about your vehicle shipment? Reach out to our support team by phone or email.",
+  },
+  contactOptions: [
+    {
+      id: 1,
+      icon: Phone,
+      eyebrow: "Call our team",
+      title: "(800) 951-2284",
+      description: "Talk with our support team about your vehicle shipment.",
+      href: "tel:+18009512284",
+    },
+    {
+      id: 2,
+      icon: Mail,
+      eyebrow: "Send us an email",
+      title: "support@shippers.com",
+      description:
+        "Send your questions and we will help you with the next steps.",
+      href: "mailto:support@shippers.com",
+    },
+  ],
+};
+
+export const contactOptions = [
+  {
+    id: 1,
+    icon: Phone,
+    eyebrow: "Call our team",
+    title: "(800) 951-2284",
+    description: "Talk with our support team about your vehicle shipment.",
+    href: "tel:+18009512284",
+  },
+  {
+    id: 2,
+    icon: Mail,
+    eyebrow: "Send us an email",
+    title: "support@shippers.com",
+    description:
+      "Send your questions and we will help you with the next steps.",
+    href: "mailto:support@shippers.com",
   },
 ];
