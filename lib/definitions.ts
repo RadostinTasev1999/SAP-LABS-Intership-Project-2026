@@ -1,6 +1,7 @@
 import React, { ChangeEvent, ReactNode } from "react";
 import { JSX } from "react/jsx-runtime";
 import { DestinationResultState } from "@/components/forms/destinationForm/QuoteDestinationForm";
+import { LucideIcon } from "lucide-react";
 
 export type DashboardErrorProp = {
   errorMessage: string;
@@ -100,16 +101,12 @@ export type HeroLayoutCardData = {
   icon: RecordKeyType;
   title: string;
   description: string;
-  link: string;
-  linkIcon: string;
 }[];
 
 export type HeroCardTypes = {
   Icon: JSX.Element;
   title: string;
   description: string;
-  link: string;
-  LinkIcon: JSX.Element;
 };
 
 export type AppHeroData = {
@@ -782,6 +779,8 @@ export type QuoteRecordData = {
 
 export type QuoteContactFormProp = {
   handleActiveStep: (state: number) => void;
+  hideQuoteForm: (action: QuoteStateAction) => void;
+  showQuoteForm: (action: QuoteStateAction) => void;
 };
 
 export type ActionTypeInputError = "RESET_EMAIL" | "RESET_PHONE";
@@ -921,3 +920,51 @@ export type RecordKeysType =
   | "MapMarkerDistanceIcon";
 
 export type RecordValues = React.FC;
+
+export type AppSectionHeader = {
+  header: string;
+  sub_header: string;
+  text: string;
+};
+
+export type ServiceCards = {
+  id: number;
+  icon: LucideIcon;
+  badge: string;
+  heading: string;
+  description: string;
+  checkIcon: LucideIcon;
+  cardFacts: CardFacts;
+}[];
+
+export type CardFacts = {
+  id: number;
+  fact: string;
+}[];
+
+export type ServiceDetails = {
+  motto: string;
+  heading: string;
+  description: string;
+  detailsCards: DetailsCards;
+};
+
+type DetailsCards = {
+  id: number;
+  icon: LucideIcon;
+  heading: string;
+  description: string;
+}[];
+
+export type HeroTimelineSteps = {
+  id: number;
+  text: string;
+  count: string;
+  heading: string;
+}[];
+
+export type HeroTimelineHeading = {
+  text: string;
+  badge: string;
+  heading: string;
+};
