@@ -11,16 +11,25 @@ import PhoneInput from "./PhoneInput";
 import PriorityInput from "./PriorityInput";
 
 import { useSubmitQuote } from "@/features/hooks/quoteCalculator/useSubmitQuote";
+import { formatPhoneNumber } from "@/features/shared/utils/formatPhoneNumber";
 import { QuoteContactFormProp } from "@/lib/definitions";
 import { ChangeEvent, useState } from "react";
-
+// QuoteStateAction
 export default function QuoteContactForm({
   handleActiveStep,
+  hideQuoteForm,
+  showQuoteForm,
 }: QuoteContactFormProp) {
   const [email, setEmail] = useState("");
   const [priority, setPriority] = useState("As soon as possible");
   const { priorityList } = useFetchPriorityList();
   const [phone, setPhone] = useState("");
+
+  const resetInputsState = () => {
+    setEmail("");
+    setPriority("");
+    setPhone("");
+  };
 
   const {
     contactComplete,
@@ -29,13 +38,21 @@ export default function QuoteContactForm({
     clearInputErrors,
     contactErrors,
     loading,
-  } = useSubmitQuote(email, phone, priority, handleActiveStep);
+  } = useSubmitQuote(
+    email,
+    phone,
+    priority,
+    resetInputsState,
+    handleActiveStep,
+    hideQuoteForm,
+    showQuoteForm,
+  );
 
   const handleInputChange = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const field = e.target.name;
-    console.log("Field is:", field);
+
     switch (field) {
       case "email":
         // update email input state
@@ -64,9 +81,7 @@ export default function QuoteContactForm({
         break;
 
       case "phone":
-        // update phone input state
-        setPhone(e.target.value);
-        // update quoteData state
+        setPhone(formatPhoneNumber(e.target.value));
 
         if (isDisabled) {
           // enable submit button
