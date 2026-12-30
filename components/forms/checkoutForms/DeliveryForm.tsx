@@ -1,5 +1,6 @@
 import { useCheckoutContext } from "@/components/providers/CheckoutProvider";
 import ArrowRight from "@/components/shared/icons/ArrowRight";
+import { formatPhoneNumber } from "@/features/shared/utils/formatPhoneNumber";
 import {
   CheckoutReducerAction,
   VehicleDeliveryErrorAction,
@@ -222,8 +223,6 @@ export default function DeliveryForm() {
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const field = e.target.name;
 
-    console.log("Field is:", field);
-
     switch (field) {
       case "street-address":
         // update input state
@@ -258,7 +257,7 @@ export default function DeliveryForm() {
 
       case "pickup_contact_phone":
         // update input state
-        setAccompanyingPhone(e.target.value);
+        setAccompanyingPhone(formatPhoneNumber(e.target.value));
         // clear input errors
         clearFieldErrors({
           type: "CLEAR_ACCOMPANYING_PHONE_ERROR",
@@ -481,7 +480,7 @@ export default function DeliveryForm() {
                 <div className="w-full flex flex-col gap-1">
                   <label htmlFor="contact-phone">Phone number</label>
                   <input
-                    type="text"
+                    type="tel"
                     id="contact-phone"
                     name="pickup_contact_phone"
                     value={accompanyingPhone}

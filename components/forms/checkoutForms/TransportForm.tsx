@@ -2,6 +2,7 @@
 
 import { useCheckoutContext } from "@/components/providers/CheckoutProvider";
 import ArrowRight from "@/components/shared/icons/ArrowRight";
+import { formatPhoneNumber } from "@/features/shared/utils/formatPhoneNumber";
 import { CheckoutReducerAction } from "@/lib/definitions";
 import { ChangeEvent, useEffect, useState } from "react";
 
@@ -184,7 +185,6 @@ export default function TransportForm() {
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    console.log("target is:", e.target.name);
     const field = e.target.name;
 
     switch (field) {
@@ -228,7 +228,7 @@ export default function TransportForm() {
 
       case "phone":
         // update input state
-        setPhone(e.target.value);
+        setPhone(formatPhoneNumber(e.target.value));
         // clear input errors
         dispatchPickupError({
           type: "clear_phone_error",
@@ -351,7 +351,7 @@ export default function TransportForm() {
           <div className="w-full flex flex-col gap-1">
             <label htmlFor="contact-phone">Phone number</label>
             <input
-              type="text"
+              type="tel"
               id="contact-phone"
               name="phone"
               value={phone}
