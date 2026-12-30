@@ -1,5 +1,6 @@
 import { ChangeEvent, useState } from "react";
 import { ResetInputAction } from "@/lib/definitions";
+import { formatPhoneNumber } from "@/features/shared/utils/formatPhoneNumber";
 
 export const useEventHandling = (
   updateRecordData: (props: { field: string; inputValue: string }) => void,
@@ -83,7 +84,7 @@ export const useEventHandling = (
         // update record state
         updateRecordData({
           field: input_field, // phone
-          inputValue: input_value,
+          inputValue: formatPhoneNumber(input_value),
         });
         // clear input errors
         clearInputErrors({
