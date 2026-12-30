@@ -253,7 +253,7 @@ export default function QuoteSideBar({
                 <div className="w-full flex flex-col gap-1">
                   <label htmlFor="contact-phone">Phone number</label>
                   <input
-                    type="text"
+                    type="tel"
                     id="contact-phone"
                     name="phone"
                     placeholder="Phone number"

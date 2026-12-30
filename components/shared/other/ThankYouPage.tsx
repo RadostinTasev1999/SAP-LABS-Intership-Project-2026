@@ -8,7 +8,6 @@ export default function ThankYouPage() {
   const quote_id = searchParams.get("quoteId");
 
   const handleClick = () => {
-    router.refresh();
     router.push("/");
   };
 
@@ -43,15 +42,15 @@ export default function ThankYouPage() {
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <Link
             href={`/tracking?quoteId=${encodeURIComponent(quote_id ?? "")}`}
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-blue-600 px-6 py-3 text-xs font-bold text-blue-700 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:flex-1"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-blue-600 px-6 py-3 text-base font-semibold text-blue-700 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:flex-1"
           >
-            View full booking details
+            Booking Details
             <span aria-hidden="true">→</span>
           </Link>
 
           <button
             type="button"
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-xs font-bold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:flex-1"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:flex-1"
             onClick={handleClick}
           >
             Back to Main Page
