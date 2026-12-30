@@ -1,32 +1,23 @@
-import { Card, CardContent } from "@/components/shared/shadcn/card";
-
 import Link from "next/link";
 import { HeroCardTypes } from "@/lib/definitions";
 
-export default function HeroCard({
-  Icon,
-  title,
-  description,
-  link,
-  LinkIcon,
-}: HeroCardTypes) {
+export default function HeroCard({ Icon, title, description }: HeroCardTypes) {
   return (
-    <Card className="w-full max-w-xs">
-      <CardContent className="flex flex-col gap-3">
-        <div className="rounded-lg items-center justify-center">{Icon}</div>
-        <Link href="/" className="block text-sm leading-tight font-medium">
-          {title}
-        </Link>
-        <p className="text-xs leading-relaxed">{description}</p>
+    <div className="flex w-full max-w-xs items-start gap-3 py-2 sm:py-0">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+        {Icon}
+      </span>
+      <div>
         <Link
           href="/"
-          className="inline-flex items-center gap-1 text-xs font-medium hover:underline"
+          className="block text-sm font-semibold leading-tight text-slate-900"
         >
-          {link}
-          {/* icon */}
-          {LinkIcon}
+          {title}
         </Link>
-      </CardContent>
-    </Card>
+        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+          {description}
+        </p>
+      </div>
+    </div>
   );
 }
