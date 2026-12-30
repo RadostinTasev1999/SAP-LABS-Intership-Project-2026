@@ -4,6 +4,7 @@ import ApproximateEqualsIcon from "@/components/shared/icons/ApproximateEquals";
 import { useCalculateOffer } from "@/features/hooks/quoteDashboard/useCalculateOffer";
 import { QuoteOfferCardProps } from "@/lib/definitions";
 import { CheckCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
 /*
 {
     data: quoteRecordData,
@@ -16,9 +17,15 @@ export default function QuoteOfferCard({
   updateRecordOffer,
   confirmQuote,
 }: QuoteOfferCardProps) {
+  const router = useRouter();
+
   const { pickupLocation, deliveryLocation, miles, price } = recordData;
 
   useCalculateOffer(pickupLocation, deliveryLocation, updateRecordOffer);
+
+  const handleBackClick = () => {
+    router.back();
+  };
 
   return (
     <div className="w-full min-w-0 rounded-2xl border border-slate-300 bg-blue-100/80 p-5 backdrop-blur-xs sm:p-7">
@@ -147,7 +154,7 @@ export default function QuoteOfferCard({
       <button
         type="button"
         className="mt-2 w-full border-b border-slate-400 font-semibold text-slate-800 sm:border sm:border-slate-300 sm:rounded-xl sm:bg-white/80 px-3.5 py-2.5 text-base hover:bg-gray-50"
-        // onClick={handleRouteBack}
+        onClick={handleBackClick}
       >
         Back to Quote
       </button>
