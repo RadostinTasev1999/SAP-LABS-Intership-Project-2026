@@ -20,7 +20,7 @@ export default function PhoneInput({
       <input
         id={id}
         name={name}
-        type="text"
+        type="tel"
         placeholder={placeholder}
         className="border w-full rounded-[5px] border-gray-300 bg-gray-50 px-[14px] py-[11px] text-sm text-gray-800 outline-none transition-colors focus:border-blue-500"
         value={phone}
