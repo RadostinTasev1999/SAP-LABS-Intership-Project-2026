@@ -1,23 +1,21 @@
-import { QuoteContext } from "@/components/providers/QuoteProvider";
 import {
   ContactErrorState,
   ContactsAction,
   QuoteDataAction,
+  QuoteStateAction,
 } from "@/lib/definitions";
 import { stepperSteps } from "@/lib/placeholderdata";
 import { useRouter } from "next/navigation";
-import { useContext, useReducer, useState } from "react";
+import { useReducer, useState } from "react";
+
+import { useQuoteContext } from "@/components/providers/QuoteProvider";
 
 const initialErrors = {
   emailError: "",
   phoneError: "",
   submitError: "",
 };
-// { type: "EMPTY_EMAIL", field: "emailError", value: "Please enter email" }
-// { type: 'RESET_PHONE', field: 'phoneError', value: '' }
-// { type: 'SUBMIT_ERROR', field: 'submitError', value: 'Failed to submit Quote'}
-// { type: 'RESET_SUBMIT', field: 'submitError', value: ''}
-// {type: 'SUBMIT_ERROR', field: 'submitError', value: 'Could not retrieve api_url from environment variable'}
+
 const contactsReducer = (state: ContactErrorState, action: ContactsAction) => {
   switch (action.type) {
     case "SUBMIT_ERROR":
@@ -80,9 +78,12 @@ export const useSubmitQuote = (
   email: string,
   phone: string,
   priority: string,
+  resetInputsState: () => void,
   handleActiveStep: (state: number) => void,
+  hideQuoteForm: (action: QuoteStateAction) => void,
+  showQuoteForm: (action: QuoteStateAction) => void,
 ) => {
-  const { dispatchQuoteDataState, quoteDataState } = useContext(QuoteContext);
+  const { dispatchQuoteDataState, quoteDataState } = useQuoteContext();
 
   const router = useRouter();
 
@@ -219,10 +220,28 @@ export const useSubmitQuote = (
 
       // update active step
       handleActiveStep(stepperSteps.FOURTH);
+      // clear input fields
+      resetInputsState();
 
       const quote_id = encodeURIComponent(savedQuote.id);
-
       router.push(`/dashboard?quoteId=${quote_id}`);
+
+      setTimeout(() => {
+        // unmount the component
+        hideQuoteForm({
+          type: "HIDE_CONTACT",
+          field: "showContactForm",
+          value: false,
+        });
+        // mount the component
+        showQuoteForm({
+          type: "SHOW_DESTINATION",
+          field: "showDestinationForm",
+          value: true,
+        });
+        // update active step
+        handleActiveStep(stepperSteps.FIRST);
+      }, 5000);
     } catch (error) {
       setContactErrors({
         type: "SUBMIT_ERROR",
