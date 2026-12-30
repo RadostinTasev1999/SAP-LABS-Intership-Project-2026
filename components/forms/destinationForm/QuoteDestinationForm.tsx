@@ -233,6 +233,9 @@ export default function QuoteDestinationForm({
     });
     // Mark Destination Stepper as complete
     handleActiveStep(stepperSteps.SECOND);
+    // Clear input fields
+    setOrigin("");
+    setDelivery("");
     // Hide Destination form
     hideQuoteForm({
       type: "HIDE_DESTINATION",
