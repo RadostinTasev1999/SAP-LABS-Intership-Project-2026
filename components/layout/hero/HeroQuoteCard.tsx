@@ -192,7 +192,11 @@ export default function HeroQuoteCard() {
           />
         )}
         {quoteState.showContactForm && (
-          <QuoteContactForm handleActiveStep={handleActiveStep} />
+          <QuoteContactForm
+            handleActiveStep={handleActiveStep}
+            hideQuoteForm={hideQuoteForm}
+            showQuoteForm={showQuoteForm}
+          />
         )}
 
         {/* Stepper */}
