@@ -35,8 +35,10 @@ export const useFetchMakes = () => {
           (make: VehicleMake) => make.MakeName,
         );
 
+        const sorted_makes = vehicleMakes.sort();
+
         setMakes({
-          data: vehicleMakes,
+          data: sorted_makes,
           loading: false,
           error: { message: "" },
         });
