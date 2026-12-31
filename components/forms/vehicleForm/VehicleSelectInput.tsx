@@ -1,7 +1,5 @@
 import { VehicleSelectInputProps } from "@/lib/definitions";
-
-import { useContext } from "react";
-import { QuoteContext } from "@/components/providers/QuoteProvider";
+import { useQuoteContext } from "@/components/providers/QuoteProvider";
 
 export default function VehicleSelectInput({
   years,
@@ -13,7 +11,7 @@ export default function VehicleSelectInput({
   defaultValue,
   handleSelectChange,
 }: VehicleSelectInputProps) {
-  const { vehicleErrors } = useContext(QuoteContext);
+  const { vehicleErrors } = useQuoteContext();
 
   return (
     <div className="mb-4">

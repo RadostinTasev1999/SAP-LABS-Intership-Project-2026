@@ -29,7 +29,7 @@ export type DashboardStats = {
 };
 
 export type RecentBookings = {
-  order_id: number | null;
+  order_id: number;
   customer: string;
   pickup_location: string;
   delivery_location: string;
