@@ -1,10 +1,9 @@
 "use client";
 
-import PortalContext from "@/lib/context/AdminContext";
-import { useContext } from "react";
+import { usePortalContext } from "@/lib/context/AdminContext";
 
 export default function OperationsMenu() {
-  const { updatePortalState } = useContext(PortalContext);
+  const { updatePortalState } = usePortalContext();
 
   return (
     <section className="p-2">

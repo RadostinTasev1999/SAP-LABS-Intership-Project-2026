@@ -1,12 +1,11 @@
+import { usePortalContext } from "@/lib/context/AdminContext";
 import ConsoleHeader from "../Header/ConsoleHeader";
-import { useContext } from "react";
-import PortalContext from "@/lib/context/AdminContext";
 import DashboardView from "./DashboardView";
-import ShipmentsView from "./ShipmentsView";
 import QuotesView from "./QuotesView";
+import ShipmentsView from "./ShipmentsView";
 
 export default function AdminPortalMain() {
-  const { portalState } = useContext(PortalContext);
+  const { portalState } = usePortalContext();
 
   return (
     <div className="flex flex-col basis-full">
