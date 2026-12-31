@@ -3,6 +3,13 @@ import { JSX } from "react/jsx-runtime";
 import { DestinationResultState } from "@/components/forms/destinationForm/QuoteDestinationForm";
 import { LucideIcon } from "lucide-react";
 
+export type OriginRecord = {
+  id: string;
+  city: string;
+  state: string;
+  zip: string;
+};
+
 export type DashboardErrorProp = {
   errorMessage: string;
 };
@@ -209,10 +216,10 @@ export type QuotePickupInputProps = {
   pickupZip: InputProps;
   origin: string;
   handleOriginChange: (event: ChangeEvent<HTMLInputElement>) => void;
-  handleSelectOrigin: (data: SelectedLocation, field: string) => void;
+  handleSelectOrigin: (data: OriginRecord, field: string) => void;
   originResult: OriginResultState | null;
   showResult: boolean;
-  hideResult: (field: string) => void;
+  hideResult: (e: React.MouseEvent<HTMLInputElement>) => void;
   destinationErrors: ErrorState;
   updateOriginState: (newState: OriginResultState) => void;
 };
@@ -541,7 +548,7 @@ export type EmailInputProps = {
   name: string;
   placeholder: string;
   email: string;
-  handleInputChange: (e: ChangeEvent) => void;
+  handleInputChange: (e: ChangeEvent<HTMLInputElement>) => void;
   contactErrors: ContactErrorState;
 };
 
@@ -550,7 +557,7 @@ export type PhoneInputProps = {
   label: string;
   name: string;
   placeholder: string;
-  handleInputChange: (event: ChangeEvent) => void;
+  handleInputChange: (event: ChangeEvent<HTMLInputElement>) => void;
   phone: string;
   contactErrors: ContactErrorState;
 };
@@ -564,7 +571,7 @@ export type PriorityInputProps = {
   id: string;
   label: string;
   name: string;
-  handleInputChange: (event: ChangeEvent) => void;
+  handleInputChange: (event: ChangeEvent<HTMLSelectElement>) => void;
   priorityList: PriorityListType;
   priority: string;
 };
@@ -749,7 +756,7 @@ export type QuoteOfferCardProps = {
 };
 
 export type QuoteSideBarProps = {
-  recordData: QuoteRecordData | null;
+  recordData: QuoteRecordData;
   // updateRecordOffer: (price: number | null, miles?: string) => void
   updateRecordData: (props: { field: string; inputValue: string }) => void;
 };
