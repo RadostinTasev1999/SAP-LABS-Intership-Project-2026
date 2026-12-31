@@ -1,5 +1,6 @@
 "use client";
 
+import { OriginRecord } from "@/lib/definitions";
 import { OriginResultState } from "@/lib/definitions";
 import { useQuoteContext } from "@/components/providers/QuoteProvider";
 import {
@@ -92,13 +93,6 @@ const errorReducer = (state: ErrorState, action: DestinationAction) => {
 };
 
 const locationRegExp = /^[A-Za-z0-9]+(?:[ .'-][A-Za-z0-9]+)*, [A-Z]{2} \d{5}$/;
-
-type OriginRecord = {
-  id: string;
-  city: string;
-  state: string;
-  zip: string;
-};
 
 export type DestinationResultState = {
   id: number;
@@ -249,7 +243,14 @@ export default function QuoteDestinationForm({
       value: true,
     });
   };
-
+  /*
+   {
+ id: string;
+ city: string;
+ state: string;
+ zip: string;
+}
+*/
   const handleSelectOrigin = (data: OriginRecord) => {
     console.log(`${data.city}, ${data.state} ${data.zip}`);
     // hide select list
@@ -276,7 +277,13 @@ export default function QuoteDestinationForm({
     setIsDisabled(false);
   };
 
-  const hideResult = (field: string) => {
+  const hideResult = (e: React.MouseEvent<HTMLInputElement>) => {
+    const field = e.currentTarget.name;
+    console.log(
+      "Hide result in QuoteDestination form triggered with name:",
+      field,
+    );
+
     if (field === "origin") {
       setShowResult(false);
     } else if (field === "delivery") {
