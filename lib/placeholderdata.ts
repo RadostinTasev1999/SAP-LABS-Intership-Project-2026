@@ -7,6 +7,7 @@ import SteeringWheelIcon from "@/components/shared/icons/SteeringWheelIcon";
 // import TrailerIcon from '@/components/ui/TrailerIcon'
 import MapMarkerDistanceIcon from "@/components/shared/icons/MapMarkerDistance";
 import { PageDataType } from "@/lib/context/LandingPageContext";
+import type { FooterGridData } from "@/lib/definitions";
 import { HeroAboutType } from "@/features/hooks/landingPage/useAboutInfo";
 import { ServiceInfoType } from "@/features/hooks/landingPage/useFetchServiceInfo";
 import { CarFront, Check, ShieldCheck, MapPin } from "lucide-react";
@@ -46,17 +47,17 @@ export const appHeader = {
   mobileDrawer: [
     {
       id: 1,
-      url: "/",
+      url: "/#hero-services",
       text: "Services",
     },
     {
       id: 2,
-      url: "/",
+      url: "/#hero-timeline",
       text: "How it Works",
     },
     {
       id: 3,
-      url: "/",
+      url: "/#hero-about",
       text: "About",
     },
     {
@@ -99,19 +100,13 @@ export const appFooter = {
         items: [
           {
             id: 1,
-            name: "Open Transport",
+            url: "/#hero-services",
+            name: "Open car transport",
           },
           {
             id: 2,
-            name: "Enclosed Transport",
-          },
-          {
-            id: 3,
-            name: "Expedited Shipping",
-          },
-          {
-            id: 4,
-            name: "Motorcycle Transport",
+            url: "/#hero-services",
+            name: "Enclosed car transport",
           },
         ],
         heading: "Services",
@@ -121,19 +116,13 @@ export const appFooter = {
         items: [
           {
             id: 1,
+            url: "/#hero-about",
             name: "About Us",
           },
           {
             id: 2,
+            url: "/#hero-contact",
             name: "Contact",
-          },
-          {
-            id: 3,
-            name: "Careers",
-          },
-          {
-            id: 4,
-            name: "Blog",
           },
         ],
         heading: "Company",
@@ -143,25 +132,24 @@ export const appFooter = {
         items: [
           {
             id: 1,
+            url: "/#hero-contact",
             name: "(800) 951-2284",
           },
           {
             id: 2,
+            url: "/#hero-contact",
             name: "support@shippers.com",
           },
           {
             id: 3,
-            name: "Track My Order",
-          },
-          {
-            id: 4,
+            url: "/#hero-faq",
             name: "FAQ",
           },
         ],
         heading: "Support",
       },
     ],
-  },
+  } satisfies FooterGridData,
   footerDetails: {
     footerInfo: [
       {
