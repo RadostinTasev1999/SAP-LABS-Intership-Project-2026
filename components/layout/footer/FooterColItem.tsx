@@ -2,11 +2,11 @@ import Link from "next/link";
 
 import { FooterColItemProp } from "@/lib/definitions";
 
-export default function FooterColItem({ name }: FooterColItemProp) {
+export default function FooterColItem({ name, url }: FooterColItemProp) {
   return (
     <li>
       <Link
-        href="/"
+        href={url}
         className="text-slate-500 hover:text-slate-800 transition-colors"
       >
         {name}

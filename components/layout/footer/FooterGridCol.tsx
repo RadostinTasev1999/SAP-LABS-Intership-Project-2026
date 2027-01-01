@@ -10,7 +10,7 @@ export default function FooterGridCol({ heading, items }: FooterGridColProps) {
       </h4>
       <ul className="space-y-2.5 text-sm">
         {items.map((item) => (
-          <FooterColItem key={item.id} name={item.name} />
+          <FooterColItem key={item.id} name={item.name} url={item.url} />
         ))}
       </ul>
     </div>
