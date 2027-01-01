@@ -327,7 +327,7 @@ export type FooterGridOneProps = {
 
 type FooterGridSocial = {
   id: number;
-  icon: string;
+  icon: FooterGridRecord;
 }[];
 
 export type FooterGridColProps = {
@@ -343,11 +343,13 @@ type FooterGridCols = {
 
 type FooterGridItems = {
   id: number;
+  url: string;
   name: string;
 }[];
 
 export type FooterColItemProp = {
   name: string;
+  url: string;
 };
 
 export type FooterRightsData = {
@@ -912,6 +914,8 @@ export type RecordKeys =
 // -------------------------------------------------------------
 // RecordKeys for global types
 
+export type FooterGridRecord = "LinkedInIcon" | "FacebookIcon" | "TwitterIcon";
+
 export type RecordKeysType =
   | "CheckBadge"
   | "RouteIcon"
@@ -924,7 +928,10 @@ export type RecordKeysType =
   | "PlusIcon"
   | "SportCarIcon"
   | "SteeringWheelIcon"
-  | "MapMarkerDistanceIcon";
+  | "MapMarkerDistanceIcon"
+  | "LinkedInIcon"
+  | "FacebookIcon"
+  | "TwitterIcon";
 
 export type RecordValues = React.FC;
 
