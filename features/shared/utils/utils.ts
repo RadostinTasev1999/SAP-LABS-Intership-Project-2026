@@ -12,7 +12,9 @@ import PlusIcon from "@/components/shared/icons/PlusIcon";
 import SportCarIcon from "@/components/shared/icons/SportCarIcon";
 import SteeringWheelIcon from "@/components/shared/icons/SteeringWheelIcon";
 import MapMarkerDistanceIcon from "@/components/shared/icons/MapMarkerDistance";
-
+import LinkedInIcon from "@/components/shared/icons/LinkedIn";
+import FacebookIcon from "@/components/shared/icons/FacebookIcon";
+import TwitterIcon from "@/components/shared/icons/TwitterIcon";
 import { createElement } from "react";
 
 export const databaseTableIndex = {
@@ -34,7 +36,7 @@ export const id_mapper = {
 };
 
 export const getIcon = (icon: RecordKeysType): React.ReactNode => {
-  // DetailsDivider
+  // "LinkedInIcon"
   const reducer: Record<RecordKeysType, RecordValues> = {
     CheckBadge: CheckBadge,
     RouteIcon: RouteIcon,
@@ -48,6 +50,9 @@ export const getIcon = (icon: RecordKeysType): React.ReactNode => {
     SportCarIcon: SportCarIcon,
     SteeringWheelIcon: SteeringWheelIcon,
     MapMarkerDistanceIcon: MapMarkerDistanceIcon,
+    LinkedInIcon: LinkedInIcon,
+    FacebookIcon: FacebookIcon,
+    TwitterIcon: TwitterIcon,
   };
 
   const Icon = reducer[icon];

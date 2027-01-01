@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { FooterGridOneProps } from "@/lib/definitions";
+import { getIcon } from "@/features/shared/utils/utils";
 
 export default function FooterGridOne({
   Logo,
@@ -18,7 +19,8 @@ export default function FooterGridOne({
       {/* Social icons */}
       <div className="flex flex-wrap pt-2">
         {social.map((el) => {
-          const Icon = <el.icon />;
+          const Icon = getIcon(el.icon);
+
           return (
             <Link href="/" key={el.id} className="p-2">
               {Icon}
